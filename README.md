@@ -1,18 +1,24 @@
 # Knowledge Agent Harness
 
-**面向多项目团队的知识问答、规则确认与发布回归工作台。** 员工可以问「我这个项目在当时应该按哪份文件办」，查看答案用到的原文。证据不足时，系统补查或请人补充。有两份有效文件给出不同口径时，系统把分歧和原文交给负责人，并在收到回复后继续原任务。
+这是一个多项目团队使用的知识问答工作台。成员可以查某一天适用的规则，也可以核对某件事当时是否真的发生。每条回答附有原文。查不到站点的实际配置时，系统会继续检索。遇到两份同时生效却写法不同的批准件，就把两份原文放在同一条待办里，交给项目负责人确认。
 
 [参赛提交稿（PDF）](output/pdf/knowledge-agent-harness-submission.pdf) · [在线阅读](docs/SUBMISSION.md) · [架构与工作流](#架构与工作流) · [快速启动](#快速启动) · [演示](#演示) · [验收截图](#赛题验收截图) · [关键-prompt-与配置](#关键-prompt-与配置) · [样例资料](#样例资料) · [运行记录与测评](#运行记录与测评) · [演进规划](#演进规划)
 
 ## 架构与工作流
 
-![Agent Harness 架构图。问答、授权检索、知识发布和回归在一个 Spring Boot 进程中运行，回归复用线上问答编排。](docs/images/harness-architecture.svg)
+![Agent Harness 架构图。问答、授权检索、知识发布和回归在一个 Spring Boot 进程中运行，回归复用线上问答编排。](docs/images/harness-architecture.png)
 
-浏览器通过 REST 提问、提交澄清或负责人决定，通过 SSE 接收已提交的执行事件。后端是一个 Spring Boot 应用。中间的 `AgentWorkflow` 决定下一步走检索、补查、人工待办还是答案核验。右侧检索模块只返回当前用户、项目、业务时点和发布修订允许使用的证据。左侧的发布与回归模块用变更前后的知识快照复跑同一个工作流。 [完整参赛说明与实测](docs/SUBMISSION.md) · [问答编排源码](agent-runtime/src/main/java/cn/knowledgeharness/runtime/AgentWorkflow.java)
+浏览器通过 REST 提问、提交澄清或负责人决定，通过 SSE 接收已提交的执行事件。后端是一个 Spring Boot 应用。中间的 `AgentWorkflow` 决定下一步走检索、补查、人工待办还是答案核验。右侧检索模块只返回当前用户、项目、业务时点和发布修订允许使用的证据。左侧的发布与回归模块用变更前后的知识快照复跑同一个工作流。 [参赛报告](docs/SUBMISSION.md) · [项目代码](https://github.com/jsjcn/agent-knowledge-harness)
+
+### RAG 的知识库和检索
+
+上传的原件保存在 MinIO。后台按 PDF 页、Word 段落或表格行、Markdown 章节等提取正文，扫描页走 OCR。较长的正文块按最多 800 个字符分片，相邻长片重叠 80 个字符。每片记录所属空间、文档版本和原文位置。ICU 分词后的词项进入 PostgreSQL 全文索引，同一片段另存一份 bge-m3 生成的 1024 维向量。待索引就绪、版本审核发布后，相应权限范围内的用户才能检索。
+
+提问时，先限定当前用户可见的空间、知识修订和业务有效期。全文和向量检索各取最多 30 片，按片段编号合并，用 RRF 累加两路名次分数。每份文档最多保留 3 片。工作流再按问题所需的来源类型筛选最多 14 片，供模型选择支持结论的原文。Growth 上线题实测从 30 片缩到 14 片，最后引用实际部署记录第 15 行，给出三个站点及 40% 移动端账户的覆盖范围。 [该次运行记录](docs/evaluation/runs/harness-after-planning-r114.json)
 
 ### 每次问答怎么执行
 
-![单项目问答工作流。主线取证并核验，范围不明时请提问人选项目，缺证时改写检索词，口径冲突时请负责人确认。](docs/images/harness-workflow.svg)
+![单项目问答工作流。主线取证并核验，范围不明时请提问人选项目，缺证时改写检索词，口径冲突时请负责人确认。](docs/images/harness-workflow.png)
 
 | 步骤 | 输入与控制 | 结果 |
 | --- | --- | --- |
@@ -243,7 +249,7 @@ python scripts/verify_phase5.py --report agent-app/target/demo-feedback.json
 
 ## 关键 Prompt 与配置
 
-模型侧使用结构化 JSON 返回路由、证据编号和陈述。代码核对模型选择是否来自本次工具返回的候选，并在权限、版本、状态和持久化边界上作最终判定。下表归纳运行中的 Prompt 约束。 [运行时 Prompt 源码](agent-infrastructure/src/main/java/cn/knowledgeharness/infrastructure/indexing/ChatConfiguration.java)
+模型侧使用结构化 JSON 返回路由、证据编号和陈述。代码核对模型选择是否来自本次工具返回的候选，并在权限、版本、状态和持久化边界上作最终判定。下表归纳运行中的 Prompt 约束。
 
 | Prompt | 约束与输出 |
 | --- | --- |
@@ -343,7 +349,7 @@ Invoke-RestMethod @auth -Uri "$base$($result.eventsUrl)"
 | `POST /api/documents`、`POST /api/intakes` | 上传已知项目文档，或接收待归属资料。 |
 | `POST /api/evaluation/cases`、`GET /api/evaluation/regressions` | 登记回归用例，按项目和 `publicationRevision` 查询发布后的结果。 |
 
-澄清、确认与反馈请求头使用 `Idempotency-Key`。应用按任务归属及当前项目权限检查读取、原件下载和修改操作。 [接口实现](agent-app/src/main/java/cn/knowledgeharness/web/AgentController.java)
+澄清、确认与反馈请求头使用 `Idempotency-Key`。应用按任务归属及当前项目权限检查读取、原件下载和修改操作。
 
 ## 运行记录与测评
 
