@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 596" width="1080" height="596" role="img" aria-labelledby="title desc">
+  <title id="title">问答工作流与三种分支</title>
+  <desc id="desc">问答依次确定范围、检索、评估证据、生成并核验。项目不明时请用户选择，资料不足时改写查询并再检索，正式口径冲突时交负责人确认。有效人工回执恢复原任务。</desc>
+  <defs>
+    <marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#336861"/></marker>
+    <marker id="wait" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#875520"/></marker>
+    <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#193632}.t{font-size:24px;font-weight:700}.s{font-size:17px;fill:#3f5c57}.n text{fill:#fff;font-size:19px;font-weight:700}.e{fill:none;stroke:#336861;stroke-width:2.6;marker-end:url(#flow)}.w{fill:none;stroke:#875520;stroke-width:2.6;marker-end:url(#wait)}.h{fill:#75471f;font-size:17px}.b{font-size:19px}</style>
+  </defs>
+  <rect width="1080" height="596" rx="15" fill="#fafcfb"/>
+  <text x="30" y="43" font-size="30" font-weight="700">问答工作流</text><text x="1050" y="41" text-anchor="end" class="s">单项目问答 · StateGraph</text>
+
+  <g fill="#e7f2ed" stroke="#7eaa99" stroke-width="1.5">
+    <rect x="361" y="81" width="338" height="81" rx="8"/><rect x="361" y="211" width="338" height="81" rx="8"/><rect x="361" y="341" width="338" height="81" rx="8"/><rect x="361" y="471" width="338" height="81" rx="8"/>
+  </g>
+  <g fill="#155546"><circle cx="391" cy="108" r="15"/><circle cx="391" cy="238" r="15"/><circle cx="391" cy="368" r="15"/><circle cx="391" cy="498" r="15"/></g>
+  <g text-anchor="middle" class="n"><text x="391" y="115">1</text><text x="391" y="245">2</text><text x="391" y="375">3</text><text x="391" y="505">4</text></g>
+  <text x="416" y="117" class="t">确定项目和业务时点</text><text x="416" y="145" class="s">解析问题，固定知识修订</text>
+  <text x="416" y="247" class="t">检索可用证据</text><text x="416" y="275" class="s">查规则，或做全文与向量检索</text>
+  <text x="416" y="377" class="t">判断能回答哪些内容</text><text x="416" y="405" class="s">比对适用条件、来源与结论</text>
+  <text x="416" y="507" class="t">生成回答，逐条核验</text><text x="416" y="535" class="s">保留结论、适用条件和原文位置</text>
+  <path class="e" d="M530 163V208"/><text x="544" y="193" class="s">范围明确</text>
+  <path class="e" d="M530 293V338"/><text x="544" y="323" class="s">返回候选片段</text>
+  <path class="e" d="M530 423V468"/><text x="544" y="453" class="s">有可核实的内容</text>
+
+  <path class="w" d="M700 120H800"/><text x="750" y="107" text-anchor="middle" class="h">范围不明</text>
+  <rect x="805" y="73" width="244" height="102" rx="8" fill="#fff4e6" stroke="#c6a27a"/>
+  <text x="822" y="108" class="t">请提问人选项目</text><text x="822" y="137" class="b">只列可访问的范围</text><text x="822" y="161" class="h">收到回复 → 回到第 1 步</text>
+
+  <path class="e" d="M360 380H269"/><text x="313" y="368" text-anchor="middle" class="s">有缺项</text>
+  <rect x="31" y="332" width="233" height="102" rx="8" fill="#ffffff" stroke="#80a397"/>
+  <text x="49" y="367" class="t">改写检索词</text><text x="49" y="398" class="b">围绕缺少的事实补查</text><text x="49" y="422" class="s">最多两轮</text>
+  <path class="e" d="M148 331V251H357"/><text x="243" y="240" text-anchor="middle" class="s">用新查询再检索</text>
+  <path class="w" d="M700 380H800"/><text x="750" y="367" text-anchor="middle" class="h">口径冲突</text>
+  <rect x="805" y="332" width="244" height="102" rx="8" fill="#fff4e6" stroke="#c6a27a"/>
+  <text x="822" y="367" class="t">请项目负责人确认</text><text x="822" y="398" class="b">并列原文，建立待办</text><text x="822" y="422" class="h">收到回执 → 回到第 1 步</text>
+  <text x="31" y="582" class="s">绿色主线由程序推进，米色节点等待人工输入。补查后仍缺证据时，任务记录缺项，或仅回答有依据的部分。</text>
+</svg>
