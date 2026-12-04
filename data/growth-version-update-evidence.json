@@ -1,0 +1,33 @@
+{
+  "id": "wikimedia-growth-device-rollout-v1",
+  "spaces": {"B": "Wikimedia Growth 添加图片项目"},
+  "ruleKey": "article_image_pilot_desktop_web_available",
+  "windowStart": "2021-11-29T00:00:00Z",
+  "changeBoundary": "2022-01-28T00:00:00Z",
+  "windowEnd": "2022-02-16T00:00:00Z",
+  "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+  "documents": [
+    {
+      "id": "desktop-rollout-mobile-only",
+      "space": "B",
+      "title": "为条目添加图片的原三站点设备范围",
+      "sourceRole": "RELEASE",
+      "authority": "OFFICIAL_POLICY",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+      "sourceSection": "Update 2021-12-09: first weeks of Add an image",
+      "paragraphs": ["Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"],
+      "amount": 0
+    },
+    {
+      "id": "desktop-rollout-both-platforms",
+      "space": "B",
+      "title": "为条目添加图片的原三站点设备范围",
+      "sourceRole": "RELEASE",
+      "authority": "OFFICIAL_POLICY",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+      "sourceSection": "Update 2022-02-25: positive reinforcement project beginning → Add an image",
+      "paragraphs": ["Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。"],
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+name: knowledge-agent-harness
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-knowledge_harness}
+      POSTGRES_USER: ${POSTGRES_USER:-harness}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  minio:
+    image: knowledge-agent-harness/minio:RELEASE.2025-10-15T17-29-55Z
+    build:
+      context: ./docker/minio
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-19000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-19001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    profiles: ["cache"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-16379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  app:
+    image: knowledge-agent-harness/app:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-knowledge_harness}
+      POSTGRES_USER: ${POSTGRES_USER:-harness}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+      MINIO_BUCKET: ${MINIO_BUCKET:-knowledge-documents}
+      MINIO_AUTO_CREATE_BUCKET: ${MINIO_AUTO_CREATE_BUCKET:-true}
+      REDIS_ENABLED: ${REDIS_ENABLED:-false}
+      REDIS_HOST: redis
+      REDIS_CONNECTION_PORT: 6379
+      EMBEDDING_MODE: ${EMBEDDING_MODE:-mock}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.openai.com}
+      EMBEDDING_PATH: ${EMBEDDING_PATH:-/v1/embeddings}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      RULE_HINTS_ENABLED: ${RULE_HINTS_ENABLED:-true}
+      HARNESS_OCR_LANGUAGES: ${HARNESS_OCR_LANGUAGES:-chi_sim+eng}
+      CHAT_MODE: ${CHAT_MODE:-disabled}
+      CHAT_BASE_URL: ${CHAT_BASE_URL:-https://api.openai.com}
+      CHAT_PATH: ${CHAT_PATH:-/v1/chat/completions}
+      CHAT_API_KEY: ${CHAT_API_KEY:-}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      CHAT_READ_TIMEOUT: ${CHAT_READ_TIMEOUT:-35s}
+      HARNESS_DEMO_ENABLED: ${HARNESS_DEMO_ENABLED:-false}
+      DEMO_OWNER_PASSWORD: ${DEMO_OWNER_PASSWORD:-}
+      DEMO_ANALYST_PASSWORD: ${DEMO_ANALYST_PASSWORD:-}
+      DEMO_OTHER_PASSWORD: ${DEMO_OTHER_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-18085}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/actuator/health/readiness"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
+  knowledge-sync:
+    image: python:3.12-slim
+    profiles: ["knowledge-sync"]
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["python", "-B", "/work/scripts/sync_knowledge_directory.py"]
+    environment:
+      APP_PORT: 8080
+      KNOWLEDGE_SYNC_API_HOST: app
+      KNOWLEDGE_SYNC_ROOT: /source
+      KNOWLEDGE_SYNC_STATE: /state/sync.sqlite3
+      KNOWLEDGE_SYNC_SOURCE: ${KNOWLEDGE_SYNC_SOURCE:-local-files}
+      KNOWLEDGE_SYNC_PROJECT: ${KNOWLEDGE_SYNC_PROJECT:-}
+      KNOWLEDGE_SYNC_USER: ${KNOWLEDGE_SYNC_USER:-}
+      KNOWLEDGE_SYNC_PASSWORD: ${KNOWLEDGE_SYNC_PASSWORD:-}
+      KNOWLEDGE_SYNC_AUTHORITY: ${KNOWLEDGE_SYNC_AUTHORITY:-APPROVED_REFERENCE}
+      KNOWLEDGE_SYNC_AUTO_PUBLISH: ${KNOWLEDGE_SYNC_AUTO_PUBLISH:-false}
+      KNOWLEDGE_SYNC_INTERVAL_SECONDS: ${KNOWLEDGE_SYNC_INTERVAL_SECONDS:-10}
+    volumes:
+      - ./scripts:/work/scripts:ro
+      - type: bind
+        source: ${KNOWLEDGE_SYNC_HOST_DIR:-./data/knowledge-sync}
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
+      - knowledge-sync-data:/state
+
+volumes:
+  postgres-data:
+  minio-data:
+  knowledge-sync-data:

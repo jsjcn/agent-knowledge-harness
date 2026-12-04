@@ -1,0 +1,2075 @@
+[
+  {
+    "case_id": "Q005",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-ORI"
+    },
+    "http_status": 200,
+    "duration_ms": 12448,
+    "native_response": {
+      "taskId": "67a311fb-cd13-4138-9f62-e3f532202907",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "顾客在 11 月 23 日 09:59 领了星桥券。最高能减多少，满多少能用，能用几天？",
+      "projectKey": "CZQA-ORI",
+      "publicationRevision": 152,
+      "followUp": {
+        "id": "c1085440-c1f9-430e-ab0e-49a955d38f1e",
+        "kind": "MATERIAL",
+        "status": "OPEN",
+        "projectKey": "CZQA-ORI",
+        "assignee": "demo-owner",
+        "prompt": "核对原问题，补充能证明所问条件的项目资料。",
+        "createdAt": "2026-11-29T08:48:35.675788Z",
+        "expiresAt": "2026-12-01T08:48:35.675788Z"
+      },
+      "answer": {
+        "taskId": "67a311fb-cd13-4138-9f62-e3f532202907",
+        "status": "INSUFFICIENT",
+        "projectKey": "CZQA-ORI",
+        "options": [],
+        "asOf": "2026-11-23T01:59:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "回答未通过引用校验，暂时无法给出可核对的结论。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/67a311fb-cd13-4138-9f62-e3f532202907/events",
+        "stateVersion": 3,
+        "followUpId": "c1085440-c1f9-430e-ab0e-49a955d38f1e",
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "insufficient",
+    "answer": "回答未通过引用校验，暂时无法给出可核对的结论。",
+    "citations": [],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:37.708308Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 3578,
+        "occurredAt": "2026-11-29T08:45:41.287906Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:41.289248Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:41.29033Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:23.601147Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:23.605129Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 3913,
+        "occurredAt": "2026-11-29T08:48:27.519646Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:14",
+        "elapsedMs": 75,
+        "occurredAt": "2026-11-29T08:48:27.596654Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:27.5982Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 6857,
+        "occurredAt": "2026-11-29T08:48:34.454533Z"
+      },
+      {
+        "sequence": 11,
+        "node": "repair_draft",
+        "outcome": "INVALID_CITATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:34.456256Z"
+      },
+      {
+        "sequence": 12,
+        "node": "validate_citation",
+        "outcome": "REJECTED",
+        "elapsedMs": 1217,
+        "occurredAt": "2026-11-29T08:48:35.673706Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:35.675788Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q006",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-ORI"
+    },
+    "http_status": 200,
+    "duration_ms": 4105,
+    "native_response": {
+      "taskId": "49545f7d-301c-40c0-86b7-ee27de723ff8",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "顾客在 11 月 23 日 10:00 整领了星桥券。最高能减多少，满多少能用，能用几天？",
+      "projectKey": "CZQA-ORI",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "49545f7d-301c-40c0-86b7-ee27de723ff8",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-ORI",
+        "options": [],
+        "asOf": "2026-11-23T02:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "新领会员券最高减 45 元，订单满 199 元可用，领取后 5 个自然日内核销。已领取券按发放时的条款核销。",
+        "claims": [
+          {
+            "text": "新领会员券最高减 45 元，订单满 199 元可用，领取后 5 个自然日内核销。已领取券按发放时的条款核销。",
+            "evidenceId": "d53d0796-ca21-41bf-8638-947371444a4a",
+            "evidenceIds": [
+              "d53d0796-ca21-41bf-8638-947371444a4a"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "d53d0796-ca21-41bf-8638-947371444a4a",
+            "documentId": "68216741-03a0-42f6-86ad-0a6f828f8e9f",
+            "versionId": "fa0dc9a5-2d56-40f8-8a59-e478ae0af9c3",
+            "versionNo": 2,
+            "title": "星桥会员券试点变更单 v2.0 [ORI-R2]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-ORI",
+            "anchor": {
+              "pageNumber": null,
+              "section": "星桥会员券试点变更单 v2.0 / 新领券执行口径",
+              "lineStart": 17,
+              "lineEnd": 17,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/68216741-03a0-42f6-86ad-0a6f828f8e9f/versions/fa0dc9a5-2d56-40f8-8a59-e478ae0af9c3/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/orion/coupon-approved-v2.md",
+            "excerpt": "新领会员券最高减 45 元，订单满 199 元可用，领取后 5 个自然日内核销。已领取券按发放时的条款核销。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/49545f7d-301c-40c0-86b7-ee27de723ff8/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "新领会员券最高减 45 元，订单满 199 元可用，领取后 5 个自然日内核销。已领取券按发放时的条款核销。",
+    "citations": [
+      {
+        "doc_id": "ORI-R2",
+        "anchor_id": "amounts"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:41.695452Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 2604,
+        "occurredAt": "2026-11-29T08:45:44.30097Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:44.302569Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:44.303611Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:36.048364Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:36.051768Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 1868,
+        "occurredAt": "2026-11-29T08:48:37.920837Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:15",
+        "elapsedMs": 20,
+        "occurredAt": "2026-11-29T08:48:37.943172Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:37.944489Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 838,
+        "occurredAt": "2026-11-29T08:48:38.784579Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 1,
+        "occurredAt": "2026-11-29T08:48:38.787895Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "VERIFIED_EXCERPTS",
+        "elapsedMs": 963,
+        "occurredAt": "2026-11-29T08:48:39.752837Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:39.754337Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q008",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-ORI"
+    },
+    "http_status": 200,
+    "duration_ms": 2467,
+    "native_response": {
+      "taskId": "32fa5c08-498e-418d-a9f9-cebea59ad754",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "群里转了 60 元，广州琶洲江岸店今天能按那个口径发星桥券吗？",
+      "projectKey": "CZQA-ORI",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "32fa5c08-498e-418d-a9f9-cebea59ad754",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-ORI",
+        "options": [],
+        "asOf": "2026-11-24T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "门店编号 GZ-01。城市 广州。门店名称 琶洲江岸店。活动 星桥会员券。是否在试点 false。",
+        "claims": [
+          {
+            "text": "门店编号 GZ-01。城市 广州。门店名称 琶洲江岸店。活动 星桥会员券。是否在试点 false。",
+            "evidenceId": "0477e0bb-1542-428d-8084-0df415cea617",
+            "evidenceIds": [
+              "0477e0bb-1542-428d-8084-0df415cea617"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "0477e0bb-1542-428d-8084-0df415cea617",
+            "documentId": "f9a2db62-9b38-4758-aa1c-9afc0b5a6346",
+            "versionId": "7dc7242f-7b77-4af8-aee1-ed2c63266635",
+            "versionNo": 1,
+            "title": "星桥门店范围导出 [ORI-STORES]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-ORI",
+            "anchor": {
+              "pageNumber": null,
+              "section": "星桥门店范围导出 / GZ-01",
+              "lineStart": 81,
+              "lineEnd": 81,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/f9a2db62-9b38-4758-aa1c-9afc0b5a6346/versions/7dc7242f-7b77-4af8-aee1-ed2c63266635/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/orion/pilot-store-export.csv",
+            "excerpt": "门店编号 GZ-01。城市 广州。门店名称 琶洲江岸店。活动 星桥会员券。是否在试点 false。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/32fa5c08-498e-418d-a9f9-cebea59ad754/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "门店编号 GZ-01。城市 广州。门店名称 琶洲江岸店。活动 星桥会员券。是否在试点 false。",
+    "citations": [
+      {
+        "doc_id": "ORI-STORES",
+        "anchor_id": "GZ-01"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:44.686556Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 1532,
+        "occurredAt": "2026-11-29T08:45:46.220216Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:46.222532Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:46.223516Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:40.154097Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:40.15787Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RULE",
+        "elapsedMs": 1319,
+        "occurredAt": "2026-11-29T08:48:41.478552Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:19",
+        "elapsedMs": 25,
+        "occurredAt": "2026-11-29T08:48:41.504532Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:5",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:41.506048Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 553,
+        "occurredAt": "2026-11-29T08:48:42.061058Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:42.06336Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "VERIFIED_EXCERPTS",
+        "elapsedMs": 182,
+        "occurredAt": "2026-11-29T08:48:42.246931Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:42.247659Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q016",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-HBR"
+    },
+    "http_status": 200,
+    "duration_ms": 3480,
+    "native_response": {
+      "taskId": "8372d920-bd1a-4793-a5fb-a27a534d3182",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "冷库报警 HBR-6244 是谁签收的？隔了几分钟，算超时吗？",
+      "projectKey": "CZQA-HBR",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "8372d920-bd1a-4793-a5fb-a27a534d3182",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-HBR",
+        "options": [],
+        "asOf": "2026-11-24T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "冷库报警 HBR-6244 是由 RAR (Bai HEHE) 签收的。",
+        "claims": [
+          {
+            "text": "冷库报警 HBR-6244 是由 RAR (Bai HEHE) 签收的。",
+            "evidenceId": "69274a4c-ecce-4ea4-b8be-a37d612925f5",
+            "evidenceIds": [
+              "69274a4c-ecce-4ea4-b8be-a37d612925f5"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "69274a4c-ecce-4ea4-b8be-a37d612925f5",
+            "documentId": "5126204b-7864-4e62-bbda-59da88806d02",
+            "versionId": "4de02c62-d82d-45aa-bc7c-2ed788bf1311",
+            "versionNo": 1,
+            "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-HBR",
+            "anchor": {
+              "pageNumber": null,
+              "section": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "paragraphNumber": null,
+              "extraction": "OCR",
+              "confidence": 82.07142857142857,
+              "region": {
+                "x": 405,
+                "y": 721,
+                "width": 360,
+                "height": 127,
+                "imageWidth": 1860,
+                "imageHeight": 1200
+              }
+            },
+            "fileUrl": "/api/documents/5126204b-7864-4e62-bbda-59da88806d02/versions/4de02c62-d82d-45aa-bc7c-2ed788bf1311/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/harbor/alert-console-hbr6244.png",
+            "excerpt": "签收 和 RAR (Bai HEHE)\n签收 时 刻 2026-11-24 09:23:00\n件 状态 已 签收"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/8372d920-bd1a-4793-a5fb-a27a534d3182/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "冷库报警 HBR-6244 是由 RAR (Bai HEHE) 签收的。",
+    "citations": [
+      {
+        "doc_id": "HBR-EVENT",
+        "anchor_id": "ack"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:34.851636Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 2174,
+        "occurredAt": "2026-11-29T08:45:37.027539Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:37.030208Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:37.03139Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:42.62129Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:42.626264Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 1428,
+        "occurredAt": "2026-11-29T08:48:44.05543Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:18",
+        "elapsedMs": 19,
+        "occurredAt": "2026-11-29T08:48:44.07601Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:44.07747Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 849,
+        "occurredAt": "2026-11-29T08:48:44.927915Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:44.931199Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "GROUNDED_SUMMARY",
+        "elapsedMs": 796,
+        "occurredAt": "2026-11-29T08:48:45.729017Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:45.729694Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q018",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-HBR"
+    },
+    "http_status": 200,
+    "duration_ms": 4347,
+    "native_response": {
+      "taskId": "04618dbc-6f4e-40f6-af00-14281dcce6b6",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "宁波 NB-01 温度预警后无人签收，几分钟发短信给主管？",
+      "projectKey": "CZQA-HBR",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "04618dbc-6f4e-40f6-af00-14281dcce6b6",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-HBR",
+        "options": [],
+        "asOf": "2026-11-26T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "宁波 NB-01 温度预警后，如果 5 分钟内无人签收，会发送短信给区域值班主管。",
+        "claims": [
+          {
+            "text": "宁波 NB-01 温度预警后，如果 5 分钟内无人签收，会发送短信给区域值班主管。",
+            "evidenceId": "9504446a-c6aa-41c1-b09a-c092f676627e",
+            "evidenceIds": [
+              "9504446a-c6aa-41c1-b09a-c092f676627e"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "9504446a-c6aa-41c1-b09a-c092f676627e",
+            "documentId": "4b8e253f-a8d6-45ce-8a83-85a3734fcd60",
+            "versionId": "989f3607-c29a-4159-8001-f6b813266ebd",
+            "versionNo": 1,
+            "title": "宁波短信升级批准件 A · CHG-39A [HBR-SMS-A]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-HBR",
+            "anchor": {
+              "pageNumber": null,
+              "section": "宁波短信升级批准件 A · CHG-39A / 补发短信",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/4b8e253f-a8d6-45ce-8a83-85a3734fcd60/versions/989f3607-c29a-4159-8001-f6b813266ebd/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/harbor/sms-change-a.md",
+            "excerpt": "批准范围为宁波 NB-01 的温度预警。自 11 月 24 日 14:00 起，触发后 5 分钟仍未签收时补发短信给区域值班主管。文件由周临川签发。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/04618dbc-6f4e-40f6-af00-14281dcce6b6/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "宁波 NB-01 温度预警后，如果 5 分钟内无人签收，会发送短信给区域值班主管。",
+    "citations": [
+      {
+        "doc_id": "HBR-SMS-A",
+        "anchor_id": "sms"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:17.291274Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 3413,
+        "occurredAt": "2026-11-29T08:46:20.706695Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:20.70797Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:20.709106Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:46.119233Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:46.122683Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 2154,
+        "occurredAt": "2026-11-29T08:48:48.277954Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:26",
+        "elapsedMs": 24,
+        "occurredAt": "2026-11-29T08:48:48.303454Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:48.304965Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 965,
+        "occurredAt": "2026-11-29T08:48:49.2715Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 1,
+        "occurredAt": "2026-11-29T08:48:49.274816Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "GROUNDED_SUMMARY",
+        "elapsedMs": 797,
+        "occurredAt": "2026-11-29T08:48:50.074033Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:50.075588Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q057",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-HBR"
+    },
+    "http_status": 200,
+    "duration_ms": 2880,
+    "native_response": {
+      "taskId": "ddb9fa61-c48a-4caa-b07c-81ccda0edb05",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "冷库报警 HBR-6244 是谁签收的？隔了几分钟，算超时吗？",
+      "projectKey": "CZQA-HBR",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "ddb9fa61-c48a-4caa-b07c-81ccda0edb05",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-HBR",
+        "options": [],
+        "asOf": "2026-11-24T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "冷库报警 HBR-6244 是由 RAR (Bai HEHE) 签收的。",
+        "claims": [
+          {
+            "text": "冷库报警 HBR-6244 是由 RAR (Bai HEHE) 签收的。",
+            "evidenceId": "69274a4c-ecce-4ea4-b8be-a37d612925f5",
+            "evidenceIds": [
+              "69274a4c-ecce-4ea4-b8be-a37d612925f5"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "69274a4c-ecce-4ea4-b8be-a37d612925f5",
+            "documentId": "5126204b-7864-4e62-bbda-59da88806d02",
+            "versionId": "4de02c62-d82d-45aa-bc7c-2ed788bf1311",
+            "versionNo": 1,
+            "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-HBR",
+            "anchor": {
+              "pageNumber": null,
+              "section": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "paragraphNumber": null,
+              "extraction": "OCR",
+              "confidence": 82.07142857142857,
+              "region": {
+                "x": 405,
+                "y": 721,
+                "width": 360,
+                "height": 127,
+                "imageWidth": 1860,
+                "imageHeight": 1200
+              }
+            },
+            "fileUrl": "/api/documents/5126204b-7864-4e62-bbda-59da88806d02/versions/4de02c62-d82d-45aa-bc7c-2ed788bf1311/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/harbor/alert-console-hbr6244.png",
+            "excerpt": "签收 和 RAR (Bai HEHE)\n签收 时 刻 2026-11-24 09:23:00\n件 状态 已 签收"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/ddb9fa61-c48a-4caa-b07c-81ccda0edb05/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "冷库报警 HBR-6244 是由 RAR (Bai HEHE) 签收的。",
+    "citations": [
+      {
+        "doc_id": "HBR-EVENT",
+        "anchor_id": "ack"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:58.511847Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 2203,
+        "occurredAt": "2026-11-29T08:46:00.716286Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:00.718554Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:00.71981Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:50.449721Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:50.45285Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 1435,
+        "occurredAt": "2026-11-29T08:48:51.889421Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:18",
+        "elapsedMs": 24,
+        "occurredAt": "2026-11-29T08:48:51.914796Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:51.916086Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 279,
+        "occurredAt": "2026-11-29T08:48:52.196595Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 1,
+        "occurredAt": "2026-11-29T08:48:52.198872Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "GROUNDED_SUMMARY",
+        "elapsedMs": 756,
+        "occurredAt": "2026-11-29T08:48:52.956729Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:52.958449Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q073",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-HBR"
+    },
+    "http_status": 200,
+    "duration_ms": 4063,
+    "native_response": {
+      "taskId": "2f60bd46-6f43-49cc-98cb-ddc123d672a2",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "有 HBR-6244 签收记录吗？谁签收的？",
+      "projectKey": "CZQA-HBR",
+      "publicationRevision": 152,
+      "followUp": {
+        "id": "c4a4e23f-fabb-4732-ba16-002381f3965f",
+        "kind": "MATERIAL",
+        "status": "OPEN",
+        "projectKey": "CZQA-HBR",
+        "assignee": "demo-owner",
+        "prompt": "核对原问题，补充能证明所问条件的项目资料。",
+        "createdAt": "2026-11-29T08:48:57.022508Z",
+        "expiresAt": "2026-12-01T08:48:57.022508Z"
+      },
+      "answer": {
+        "taskId": "2f60bd46-6f43-49cc-98cb-ddc123d672a2",
+        "status": "INSUFFICIENT",
+        "projectKey": "CZQA-HBR",
+        "options": [],
+        "asOf": "2026-11-24T04:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/2f60bd46-6f43-49cc-98cb-ddc123d672a2/events",
+        "stateVersion": 3,
+        "followUpId": "c4a4e23f-fabb-4732-ba16-002381f3965f",
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "insufficient",
+    "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。",
+    "citations": [],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:30.524274Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 2231,
+        "occurredAt": "2026-11-29T08:45:32.753978Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:32.755714Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:45:32.756942Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:53.330537Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:53.333509Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 2182,
+        "occurredAt": "2026-11-29T08:48:55.516456Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:11",
+        "elapsedMs": 17,
+        "occurredAt": "2026-11-29T08:48:55.535022Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:11",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:55.536222Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 789,
+        "occurredAt": "2026-11-29T08:48:56.327272Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:56.329164Z"
+      },
+      {
+        "sequence": 12,
+        "node": "expand_query",
+        "outcome": "ROUND_1",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:56.330206Z"
+      },
+      {
+        "sequence": 13,
+        "node": "retrieve",
+        "outcome": "HYBRID:11",
+        "elapsedMs": 21,
+        "occurredAt": "2026-11-29T08:48:56.352639Z"
+      },
+      {
+        "sequence": 14,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:11",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:56.353856Z"
+      },
+      {
+        "sequence": 15,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 663,
+        "occurredAt": "2026-11-29T08:48:57.018348Z"
+      },
+      {
+        "sequence": 16,
+        "node": "validate_citation",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:57.02081Z"
+      },
+      {
+        "sequence": 17,
+        "node": "expand_query",
+        "outcome": "NO_DISTINCT_QUERY",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:57.021757Z"
+      },
+      {
+        "sequence": 18,
+        "node": "complete",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:57.022508Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q024",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-CNP"
+    },
+    "http_status": 200,
+    "duration_ms": 3954,
+    "native_response": {
+      "taskId": "6fcfa301-c25f-450b-a083-e1c4a085dde1",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "假设青禾标准线有笔单子 11 月 27 日 15:30 整交上去，检查通过，也没被风控卡住。最早哪天处理？",
+      "projectKey": "CZQA-CNP",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "6fcfa301-c25f-450b-a083-e1c4a085dde1",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-CNP",
+        "options": [],
+        "asOf": "2026-11-27T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "日期 2026-11-27。星期 周五。当日是否结算 true。原因 工作日。",
+        "claims": [
+          {
+            "text": "日期 2026-11-27。星期 周五。当日是否结算 true。原因 工作日。",
+            "evidenceId": "73aaf031-2a2e-4786-aecd-d75839c53439",
+            "evidenceIds": [
+              "73aaf031-2a2e-4786-aecd-d75839c53439"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "73aaf031-2a2e-4786-aecd-d75839c53439",
+            "documentId": "9d8756ce-8e89-483c-8944-238f2ab815c3",
+            "versionId": "6254c84a-b9bb-44bc-821f-75cc72373149",
+            "versionNo": 1,
+            "title": "青禾结算工作日日历 [CNP-CAL]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-CNP",
+            "anchor": {
+              "pageNumber": null,
+              "section": "青禾结算工作日日历 / 2026-11-27",
+              "lineStart": 15,
+              "lineEnd": 15,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/9d8756ce-8e89-483c-8944-238f2ab815c3/versions/6254c84a-b9bb-44bc-821f-75cc72373149/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/canopy/business-calendar.csv",
+            "excerpt": "日期 2026-11-27。星期 周五。当日是否结算 true。原因 工作日。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/6fcfa301-c25f-450b-a083-e1c4a085dde1/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "日期 2026-11-27。星期 周五。当日是否结算 true。原因 工作日。",
+    "citations": [
+      {
+        "doc_id": "CNP-CAL",
+        "anchor_id": "2026-11-27"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:44.308187Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 1964,
+        "occurredAt": "2026-11-29T08:46:46.273107Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:46.275397Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:46.276474Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:57.394314Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:57.396724Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 1829,
+        "occurredAt": "2026-11-29T08:48:59.22656Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:25",
+        "elapsedMs": 24,
+        "occurredAt": "2026-11-29T08:48:59.252186Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:59.253525Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 985,
+        "occurredAt": "2026-11-29T08:49:00.239686Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 1,
+        "occurredAt": "2026-11-29T08:49:00.242741Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "VERIFIED_EXCERPTS",
+        "elapsedMs": 707,
+        "occurredAt": "2026-11-29T08:49:00.951941Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:00.95298Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q025",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-CNP"
+    },
+    "http_status": 200,
+    "duration_ms": 3062,
+    "native_response": {
+      "taskId": "f380a52d-dc46-4391-aaeb-b010a0982c8d",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "帮我看一下队列截图里的 CNP-4832。它是几点交的，会排到哪天处理？怎么算的？",
+      "projectKey": "CZQA-CNP",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "f380a52d-dc46-4391-aaeb-b010a0982c8d",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-CNP",
+        "options": [],
+        "asOf": "2026-11-27T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "结算 队列 。 单据 CNP-4832\n业务 线 标准 线\n\n结算 队列 。 单据 CNP-4831\nBESS W338 ARES\n\n相关批次按结算工作日顺延。以青禾结算工作日日历导出为准。",
+        "claims": [
+          {
+            "text": "结算 队列 。 单据 CNP-4832\n业务 线 标准 线",
+            "evidenceId": "5e10c520-6107-46c2-b153-0061de8a3536",
+            "evidenceIds": [
+              "5e10c520-6107-46c2-b153-0061de8a3536"
+            ]
+          },
+          {
+            "text": "结算 队列 。 单据 CNP-4831\nBESS W338 ARES",
+            "evidenceId": "32fe1893-83e3-4d39-8485-9febac7166b4",
+            "evidenceIds": [
+              "32fe1893-83e3-4d39-8485-9febac7166b4"
+            ]
+          },
+          {
+            "text": "相关批次按结算工作日顺延。以青禾结算工作日日历导出为准。",
+            "evidenceId": "8da17798-08f4-45f8-bf54-0392a2644a98",
+            "evidenceIds": [
+              "8da17798-08f4-45f8-bf54-0392a2644a98"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "5e10c520-6107-46c2-b153-0061de8a3536",
+            "documentId": "39eef98e-ca15-42d3-b96c-ee49716d914e",
+            "versionId": "cf6340db-6643-4196-b94c-7dcb7d3b843c",
+            "versionNo": 1,
+            "title": "结算队列 · 11 月 27 日 [CNP-QUEUE]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-CNP",
+            "anchor": {
+              "pageNumber": null,
+              "section": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "paragraphNumber": null,
+              "extraction": "OCR",
+              "confidence": 76.77777777777777,
+              "region": {
+                "x": 405,
+                "y": 668,
+                "width": 353,
+                "height": 91,
+                "imageWidth": 1860,
+                "imageHeight": 1200
+              }
+            },
+            "fileUrl": "/api/documents/39eef98e-ca15-42d3-b96c-ee49716d914e/versions/cf6340db-6643-4196-b94c-7dcb7d3b843c/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/canopy/settlement-queue-1127.png",
+            "excerpt": "结算 队列 。 单据 CNP-4832\n业务 线 标准 线"
+          },
+          {
+            "evidenceId": "32fe1893-83e3-4d39-8485-9febac7166b4",
+            "documentId": "39eef98e-ca15-42d3-b96c-ee49716d914e",
+            "versionId": "cf6340db-6643-4196-b94c-7dcb7d3b843c",
+            "versionNo": 1,
+            "title": "结算队列 · 11 月 27 日 [CNP-QUEUE]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-CNP",
+            "anchor": {
+              "pageNumber": null,
+              "section": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "paragraphNumber": null,
+              "extraction": "OCR",
+              "confidence": 67.0,
+              "region": {
+                "x": 47,
+                "y": 366,
+                "width": 707,
+                "height": 96,
+                "imageWidth": 1860,
+                "imageHeight": 1200
+              }
+            },
+            "fileUrl": "/api/documents/39eef98e-ca15-42d3-b96c-ee49716d914e/versions/cf6340db-6643-4196-b94c-7dcb7d3b843c/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/canopy/settlement-queue-1127.png",
+            "excerpt": "结算 队列 。 单据 CNP-4831\nBESS W338 ARES"
+          },
+          {
+            "evidenceId": "8da17798-08f4-45f8-bf54-0392a2644a98",
+            "documentId": "a9fcb548-97a9-4f35-bb47-b161768f1629",
+            "versionId": "c5e73736-dca5-494e-a508-050264daf159",
+            "versionNo": 1,
+            "title": "清分协作通知 · 11 月 30 日渠道维护 [CNP-EMAIL]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-CNP",
+            "anchor": {
+              "pageNumber": null,
+              "section": "清分协作通知 · 11 月 30 日渠道维护 / calendar",
+              "lineStart": 19,
+              "lineEnd": 19,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/a9fcb548-97a9-4f35-bb47-b161768f1629/versions/c5e73736-dca5-494e-a508-050264daf159/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/canopy/bank-adjustment-1130.eml",
+            "excerpt": "相关批次按结算工作日顺延。以青禾结算工作日日历导出为准。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/f380a52d-dc46-4391-aaeb-b010a0982c8d/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "结算 队列 。 单据 CNP-4832\n业务 线 标准 线\n\n结算 队列 。 单据 CNP-4831\nBESS W338 ARES\n\n相关批次按结算工作日顺延。以青禾结算工作日日历导出为准。",
+    "citations": [
+      {
+        "doc_id": "CNP-EMAIL",
+        "anchor_id": "calendar"
+      },
+      {
+        "doc_id": "CNP-QUEUE",
+        "anchor_id": "m4831"
+      },
+      {
+        "doc_id": "CNP-QUEUE",
+        "anchor_id": "m4832"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:46.657653Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 1461,
+        "occurredAt": "2026-11-29T08:46:48.12Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:48.121231Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:48.122357Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:01.350611Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:01.353596Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 1461,
+        "occurredAt": "2026-11-29T08:49:02.812411Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:24",
+        "elapsedMs": 21,
+        "occurredAt": "2026-11-29T08:49:02.835034Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:02.836486Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 929,
+        "occurredAt": "2026-11-29T08:49:03.767328Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 3,
+        "occurredAt": "2026-11-29T08:49:03.77348Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "VERIFIED_EXCERPTS",
+        "elapsedMs": 258,
+        "occurredAt": "2026-11-29T08:49:04.033612Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:04.034378Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q026",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-CNP"
+    },
+    "http_status": 200,
+    "duration_ms": 3972,
+    "native_response": {
+      "taskId": "75f1fb73-fa52-4538-87b8-58d44cd4ce97",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "商家追问 CNP-4831 是不是 12 月 1 日结算。看了队列截图，我现在能答应他吗？",
+      "projectKey": "CZQA-CNP",
+      "publicationRevision": 152,
+      "followUp": {
+        "id": "09270983-fb9b-4232-bed9-a65bddfed1e8",
+        "kind": "MATERIAL",
+        "status": "OPEN",
+        "projectKey": "CZQA-CNP",
+        "assignee": "demo-owner",
+        "prompt": "核对原问题，补充能证明所问条件的项目资料。",
+        "createdAt": "2026-11-29T08:49:08.010586Z",
+        "expiresAt": "2026-12-01T08:49:08.010586Z"
+      },
+      "answer": {
+        "taskId": "75f1fb73-fa52-4538-87b8-58d44cd4ce97",
+        "status": "INSUFFICIENT",
+        "projectKey": "CZQA-CNP",
+        "options": [],
+        "asOf": "2026-11-27T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "回答未通过引用校验，暂时无法给出可核对的结论。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/75f1fb73-fa52-4538-87b8-58d44cd4ce97/events",
+        "stateVersion": 3,
+        "followUpId": "09270983-fb9b-4232-bed9-a65bddfed1e8",
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "insufficient",
+    "answer": "回答未通过引用校验，暂时无法给出可核对的结论。",
+    "citations": [],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:46.918674Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 3564,
+        "occurredAt": "2026-11-29T08:46:50.484326Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:50.485606Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:50.486636Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:04.410197Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:04.412536Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 1632,
+        "occurredAt": "2026-11-29T08:49:06.046012Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:23",
+        "elapsedMs": 20,
+        "occurredAt": "2026-11-29T08:49:06.068196Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:06.069766Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 1016,
+        "occurredAt": "2026-11-29T08:49:07.087398Z"
+      },
+      {
+        "sequence": 11,
+        "node": "repair_draft",
+        "outcome": "INVALID_CITATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:07.090226Z"
+      },
+      {
+        "sequence": 12,
+        "node": "validate_citation",
+        "outcome": "REJECTED",
+        "elapsedMs": 919,
+        "occurredAt": "2026-11-29T08:49:08.009189Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:08.010586Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q027",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-CNP"
+    },
+    "http_status": 200,
+    "duration_ms": 4424,
+    "native_response": {
+      "taskId": "f31a95ad-2b2e-41f9-8ce9-8f34b8b48a31",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "清分渠道收到一批结算单以后，最晚几点会回消息确认收到？商家收到钱也是这个时间吗？",
+      "projectKey": "CZQA-CNP",
+      "publicationRevision": 152,
+      "followUp": null,
+      "answer": {
+        "taskId": "f31a95ad-2b2e-41f9-8ce9-8f34b8b48a31",
+        "status": "ANSWERED",
+        "projectKey": "CZQA-CNP",
+        "options": [],
+        "asOf": "2026-11-27T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "清分渠道收到一批结算单后，最晚在结算工作日的17:20前会回消息确认收到。",
+        "claims": [
+          {
+            "text": "清分渠道收到一批结算单后，最晚在结算工作日的17:20前会回消息确认收到。",
+            "evidenceId": "abf521c5-ca41-4075-8666-e7a8b6e62cc9",
+            "evidenceIds": [
+              "abf521c5-ca41-4075-8666-e7a8b6e62cc9"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "abf521c5-ca41-4075-8666-e7a8b6e62cc9",
+            "documentId": "d427126f-5633-4b98-b6d2-8d62d15da775",
+            "versionId": "c0e6890e-790d-422f-b004-c84e1bda647c",
+            "versionNo": 1,
+            "title": "清分交接签认单 · 渠道回执 [CNP-SCAN]",
+            "scope": "PROJECT",
+            "projectKey": "CZQA-CNP",
+            "anchor": {
+              "pageNumber": 1,
+              "section": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "paragraphNumber": null,
+              "extraction": "OCR",
+              "confidence": 91.05128205128206,
+              "region": {
+                "x": 178,
+                "y": 964,
+                "width": 1109,
+                "height": 100,
+                "imageWidth": 1487,
+                "imageHeight": 2104
+              }
+            },
+            "fileUrl": "/api/documents/d427126f-5633-4b98-b6d2-8d62d15da775/versions/c0e6890e-790d-422f-b004-c84e1bda647c/file",
+            "originalUrl": null,
+            "sourceNote": "01_corpus/canopy/bank-intake-sla-scan.pdf",
+            "excerpt": "青 禾 清 分 渠道 接收 批 次 后 ， 于 当 个 结算 工作 日 17:20 前 返回 接收 回执 。 回 执 用 于 对 账 查证 ，\n到 账 时 间 另 查 银行 流水 。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/f31a95ad-2b2e-41f9-8ce9-8f34b8b48a31/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "answer",
+    "answer": "清分渠道收到一批结算单后，最晚在结算工作日的17:20前会回消息确认收到。",
+    "citations": [
+      {
+        "doc_id": "CNP-SCAN",
+        "anchor_id": "receipt"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:48.499673Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 4159,
+        "occurredAt": "2026-11-29T08:46:52.660285Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:52.662421Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:46:52.663679Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:08.394952Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:08.401072Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RESUMED",
+        "elapsedMs": 2262,
+        "occurredAt": "2026-11-29T08:49:10.664192Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:24",
+        "elapsedMs": 25,
+        "occurredAt": "2026-11-29T08:49:10.690535Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "CANDIDATES:14",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:10.692037Z"
+      },
+      {
+        "sequence": 10,
+        "node": "generate_answer",
+        "outcome": "MODEL_OUTPUT",
+        "elapsedMs": 907,
+        "occurredAt": "2026-11-29T08:49:11.601002Z"
+      },
+      {
+        "sequence": 11,
+        "node": "validate_citation",
+        "outcome": "ANSWERED",
+        "elapsedMs": 1,
+        "occurredAt": "2026-11-29T08:49:11.604755Z"
+      },
+      {
+        "sequence": 12,
+        "node": "present_answer",
+        "outcome": "GROUNDED_SUMMARY",
+        "elapsedMs": 802,
+        "occurredAt": "2026-11-29T08:49:12.408378Z"
+      },
+      {
+        "sequence": 13,
+        "node": "complete",
+        "outcome": "ANSWERED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:12.410015Z"
+      }
+    ]
+  },
+  {
+    "case_id": "Q063",
+    "mode": "resume_same_task",
+    "request": {
+      "expectedVersion": 1,
+      "projectKey": "CZQA-TEAM"
+    },
+    "http_status": 200,
+    "duration_ms": 1786,
+    "native_response": {
+      "taskId": "41221739-1e91-4450-97a6-129c394f711f",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "谁审批规则，谁负责维护索引，谁核对客服的话术？",
+      "projectKey": "CZQA-TEAM",
+      "publicationRevision": 152,
+      "followUp": {
+        "id": "f904e5da-01ce-4975-9d07-f54b646d8376",
+        "kind": "MATERIAL",
+        "status": "OPEN",
+        "projectKey": "CZQA-TEAM",
+        "assignee": "demo-owner",
+        "prompt": "核对原问题，补充能证明所问条件的项目资料。",
+        "createdAt": "2026-11-29T08:49:14.213559Z",
+        "expiresAt": "2026-12-01T08:49:14.213559Z"
+      },
+      "answer": {
+        "taskId": "41221739-1e91-4450-97a6-129c394f711f",
+        "status": "INSUFFICIENT",
+        "projectKey": "CZQA-TEAM",
+        "options": [],
+        "asOf": "2026-11-27T10:00:00Z",
+        "publicationRevision": 152,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "指定项目和时间范围内缺少已发布的相关证据。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/41221739-1e91-4450-97a6-129c394f711f/events",
+        "stateVersion": 3,
+        "followUpId": "f904e5da-01ce-4975-9d07-f54b646d8376",
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    },
+    "status": "insufficient",
+    "answer": "指定项目和时间范围内缺少已发布的相关证据。",
+    "citations": [],
+    "events": [
+      {
+        "sequence": 1,
+        "node": "entry",
+        "outcome": "NEW",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:03.380751Z"
+      },
+      {
+        "sequence": 2,
+        "node": "resolve_context",
+        "outcome": "AMBIGUOUS",
+        "elapsedMs": 3457,
+        "occurredAt": "2026-11-29T08:48:06.83895Z"
+      },
+      {
+        "sequence": 3,
+        "node": "clarify",
+        "outcome": "WAITING",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:06.840304Z"
+      },
+      {
+        "sequence": 4,
+        "node": "checkpoint",
+        "outcome": "WAITING_CLARIFICATION",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:48:06.84207Z"
+      },
+      {
+        "sequence": 5,
+        "node": "input_accepted",
+        "outcome": "CLARIFIED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:12.809091Z"
+      },
+      {
+        "sequence": 6,
+        "node": "entry",
+        "outcome": "CHECKPOINT_LOADED",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:12.811513Z"
+      },
+      {
+        "sequence": 7,
+        "node": "resume_context",
+        "outcome": "RULE",
+        "elapsedMs": 1357,
+        "occurredAt": "2026-11-29T08:49:14.169795Z"
+      },
+      {
+        "sequence": 8,
+        "node": "retrieve",
+        "outcome": "HYBRID:12",
+        "elapsedMs": 17,
+        "occurredAt": "2026-11-29T08:49:14.187962Z"
+      },
+      {
+        "sequence": 9,
+        "node": "evaluate_evidence",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:14.189428Z"
+      },
+      {
+        "sequence": 10,
+        "node": "expand_query",
+        "outcome": "ROUND_1",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:14.190546Z"
+      },
+      {
+        "sequence": 11,
+        "node": "retrieve",
+        "outcome": "HYBRID:13",
+        "elapsedMs": 19,
+        "occurredAt": "2026-11-29T08:49:14.210502Z"
+      },
+      {
+        "sequence": 12,
+        "node": "evaluate_evidence",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:14.211797Z"
+      },
+      {
+        "sequence": 13,
+        "node": "expand_query",
+        "outcome": "NO_DISTINCT_QUERY",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:14.212804Z"
+      },
+      {
+        "sequence": 14,
+        "node": "complete",
+        "outcome": "INSUFFICIENT",
+        "elapsedMs": 0,
+        "occurredAt": "2026-11-29T08:49:14.213559Z"
+      }
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: knowledge-agent-harness
+  config:
+    import: "optional:file:./.env[.properties]"
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:${POSTGRES_PORT:15432}/${POSTGRES_DB:knowledge_harness}}
+    username: ${POSTGRES_USER:harness}
+    password: ${POSTGRES_PASSWORD:}
+    hikari:
+      connection-timeout: 5000
+  task:
+    scheduling:
+      pool:
+        size: 2
+  flyway:
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_CONNECTION_PORT:${REDIS_PORT:16379}}
+      connect-timeout: 2s
+      timeout: 2s
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+
+server:
+  port: ${SERVER_PORT:${APP_PORT:18085}}
+  shutdown: graceful
+
+harness:
+  ingest:
+    rule-hints-enabled: ${RULE_HINTS_ENABLED:true}
+  chat:
+    mode: ${CHAT_MODE:disabled}
+    base-url: ${CHAT_BASE_URL:https://api.openai.com}
+    path: ${CHAT_PATH:/v1/chat/completions}
+    api-key: ${CHAT_API_KEY:}
+    model: ${CHAT_MODEL:}
+    read-timeout: ${CHAT_READ_TIMEOUT:35s}
+  embedding:
+    mode: ${EMBEDDING_MODE:mock}
+    base-url: ${EMBEDDING_BASE_URL:https://api.openai.com}
+    path: ${EMBEDDING_PATH:/v1/embeddings}
+    api-key: ${EMBEDDING_API_KEY:}
+    model: ${EMBEDDING_MODEL:text-embedding-3-small}
+  demo:
+    enabled: ${HARNESS_DEMO_ENABLED:false}
+    owner-password: ${DEMO_OWNER_PASSWORD:}
+    analyst-password: ${DEMO_ANALYST_PASSWORD:}
+    other-password: ${DEMO_OTHER_PASSWORD:}
+  storage:
+    endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:${MINIO_API_PORT:19000}}
+    access-key: ${MINIO_ROOT_USER:}
+    secret-key: ${MINIO_ROOT_PASSWORD:}
+    bucket: ${MINIO_BUCKET:knowledge-documents}
+    auto-create-bucket: ${MINIO_AUTO_CREATE_BUCKET:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: "*"
+          exclude: livenessState
+  health:
+    redis:
+      enabled: ${REDIS_ENABLED:false}

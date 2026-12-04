@@ -1,0 +1,319 @@
+{
+  "id": "wikimedia-growth-public-v1",
+  "verifiedOn": "2026-11-28",
+  "spaces": {
+    "GLOBAL": "Wikimedia Growth 团队共享空间",
+    "A": "Wikimedia Growth 的添加链接项目（Add a link）",
+    "B": "Wikimedia Growth 的添加图片项目（Add an image）"
+  },
+  "documents": [
+    {
+      "id": "growth-portfolio",
+      "space": "GLOBAL",
+      "title": "Wikimedia Growth 团队和新人编辑产品项目",
+      "sourceKind": "团队项目目录",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/en",
+      "sourceSection": "Growth features · Structured tasks",
+      "paragraphs": [
+        "Growth 团队的产品工作旨在帮助新编辑者开始参与维基百科并持续贡献。该团队在新人首页提供建议编辑，另有帮助面板和导师功能。",
+        "添加链接、为无图条目添加图片和为条目章节添加图片均列在同一团队的结构化任务下。三个条目分别链接到各自的项目资料。"
+      ]
+    },
+    {
+      "id": "growth-pilot-faq",
+      "space": "GLOBAL",
+      "title": "Growth 试点社区与社区大使的职责",
+      "sourceKind": "团队共享 FAQ",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/FAQ/en",
+      "sourceSection": "Can you clarify what “Pilot wikis”, “Control group wikis” and “Ambassadors” are?",
+      "paragraphs": [
+        "试点 Wiki 参与项目定义、早期评审和原型测试。团队在部分步骤也会与其他 Wiki 联络。社区大使来自相关社区，帮助产品团队与当地志愿者交流。",
+        "FAQ 给出的试点社区名单带有 2024-06-01 的时间限定，当时列出阿拉伯语和西班牙语维基百科。该名单只能用于回答该日期口径下的一般团队试点，具体历史功能的试点范围以各自发布记录为准。"
+      ]
+    },
+    {
+      "id": "growth-community-configuration",
+      "space": "GLOBAL",
+      "title": "Growth 社区配置权限与 Special:CommunityConfiguration 入口",
+      "sourceKind": "官方管理指南",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Help:Community_Configuration#Who_can_edit_the_configuration",
+      "sourceSection": "Configure the features → Who can edit the configuration",
+      "paragraphs": [
+        "社区可以通过本站点的 Special:CommunityConfiguration 查看功能配置。具备界面编辑权限的用户可以修改当地配置，这一权限默认由管理员和界面管理员持有，其他用户可以查看。",
+        "具体配置适用于所在维基站点。帮助页建议先在当地社区讨论，再保存选定的配置。要回答指定站点实际设了多少，需查看该站点的配置。"
+      ]
+    },
+    {
+      "id": "growth-structured-task-feedback",
+      "space": "GLOBAL",
+      "title": "社区巡查员对添加链接和添加图片的公开反馈",
+      "sourceKind": "跨项目社区反馈汇总",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Community_feedback",
+      "sourceSection": "Community feedback · main concerns",
+      "paragraphs": [
+        "Growth 团队汇总了阿拉伯语、西班牙语和俄语维基百科对添加链接及添加图片的讨论，原页链接到各社区的公开讨论。",
+        "社区希望更多参与编辑质量的判定，指出建议编辑增加巡查工作量，也对部分编辑的质量及价值提出疑虑。团队同时记录了添加链接实验发现的新人激活和回访收益。两类材料分别说明产品效果与运营负担。"
+      ]
+    },
+    {
+      "id": "growth-rollout-october-2023",
+      "space": "GLOBAL",
+      "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+      "sourceKind": "团队周报 · 已发布",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+      "sourceSection": "Update 2023-10-13: scaling Growth features & Community Configuration progress",
+      "originalDate": {
+        "label": "周报日期",
+        "value": "2023-10-13"
+      },
+      "paragraphs": [
+        "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。",
+        "同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。"
+      ]
+    },
+    {
+      "id": "growth-link-project",
+      "space": "A",
+      "title": "添加链接项目立项和内部链接推荐范围",
+      "sourceKind": "官方项目文档",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_a_link#Summary",
+      "sourceSection": "Current status · Summary",
+      "paragraphs": [
+        "Growth 团队与社区讨论后，将添加链接选为首项结构化任务。算法从条目中找到适合做维基内部链接的词语或短语，并提供候选目标，编辑者判断是否采用。",
+        "团队希望验证结构化任务能否吸引新人、能否在移动端完成、能否产生有价值的编辑，以及是否有助于新人持续贡献。项目页记录了后续实验与发布节点。"
+      ]
+    },
+    {
+      "id": "growth-link-help",
+      "space": "A",
+      "title": "添加链接用户操作指南和每次任务建议数量",
+      "sourceKind": "官方用户指南",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+      "sourceSection": "How does this system work? · Configuration",
+      "paragraphs": [
+        "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+        "帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。"
+      ]
+    },
+    {
+      "id": "growth-link-first-pilot",
+      "space": "A",
+      "title": "添加链接 2021 年 5 月四站点首轮上线周报",
+      "sourceKind": "团队周报 · 已发布",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+      "sourceSection": "Update 2021-06-01: “add a link” and “community configuration” releases",
+      "originalDate": {
+        "label": "周报日期",
+        "value": "2021-06-01"
+      },
+      "paragraphs": [
+        "2021-05-27，添加链接上线阿拉伯语、捷克语、越南语和孟加拉语维基百科。四个站点中，约一半新人默认获得结构化任务，另一半仍获得基于维护模板的旧任务。",
+        "周报将这个安排称为 A/B 实验，用来衡量新人参与情况。该记录描述首轮四站点的功能及实验分组。"
+      ]
+    },
+    {
+      "id": "growth-link-iteration-two",
+      "space": "A",
+      "title": "添加链接第二版改动和参考文献章节排除",
+      "sourceKind": "项目迭代变更记录",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_a_link/Iteration_2/en",
+      "sourceSection": "Observation / Improvement / Phabricator Task",
+      "originalDate": {
+        "label": "第二版完成日期（官方项目进度）",
+        "value": "2022-05-20"
+      },
+      "paragraphs": [
+        "首版发布后，Growth 团队结合社区反馈和使用数据完成第二次迭代。变更清单逐条对应实际问题、改动与负责的 Phabricator 工单。",
+        "其中一项改动针对推荐位置。首版偶尔在不适合添加内部链接的章节推荐链接，第二版调整算法，避开参考文献等通常不含内部链接的章节。"
+      ]
+    },
+    {
+      "id": "growth-link-experiment",
+      "space": "A",
+      "title": "添加链接结构化任务的新人激活和留存实验",
+      "sourceKind": "项目实验分析",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Special:MyLanguage/Growth/Personalized_first_day/Structured_tasks/Add_a_link/Experiment_analysis,_December_2021",
+      "sourceSection": "Summary of findings · Methodology",
+      "originalDate": {
+        "label": "官方项目页所列公开发布日期",
+        "value": "2022-06-19"
+      },
+      "paragraphs": [
+        "团队将样本随机分为三组，20% 未获得 Growth 功能，40% 默认获得结构化添加链接，40% 默认获得旧式非结构化任务。报表的分母包括未获得 Growth 功能的对照组。",
+        "团队报告该实验中结构化任务组更可能完成首次建设性编辑，也更可能在另一日返回并再次进行建设性编辑。结论对应报告所覆盖的实验样本。"
+      ]
+    },
+    {
+      "id": "growth-link-epic",
+      "space": "A",
+      "title": "添加链接首版项目 Phabricator 工单 T252822",
+      "sourceKind": "公开项目工单",
+      "publisher": "Wikimedia Phabricator · Growth 团队",
+      "source": "https://phabricator.wikimedia.org/T252822",
+      "sourceSection": "Description · Related Objects",
+      "originalDate": {
+        "label": "工单创建日期（UTC）",
+        "value": "2020-05-14"
+      },
+      "paragraphs": [
+        "T252822 汇总添加链接首版交付任务。公开条目列出社区大使征询意见、站点配置、生产数据库准备等子任务，并关联产品项目页。",
+        "首版工单已关闭并标为 Resolved。后续迭代有各自的追踪记录，其中 T300851 对应第二版。"
+      ]
+    },
+    {
+      "id": "growth-image-project",
+      "space": "B",
+      "title": "添加图片项目立项和 2021 年移动端首轮实际上线",
+      "sourceKind": "官方项目文档 · 已发布",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_an_image/en#Current_status",
+      "sourceSection": "开篇功能说明 · Current status · Iteration 1",
+      "originalDate": {
+        "label": "首次实际部署日期",
+        "value": "2021-11-29"
+      },
+      "paragraphs": [
+        "首轮添加图片为无图条目推荐来自 Wikimedia Commons 的一张图片。编辑者判断相关性，接受后撰写图注。2021 年 7 月，Growth 团队在做过概念验证和社区讨论后决定启动网页首版。",
+        "项目进度记录确认，2021-11-29 首版已部署到阿拉伯语、捷克语和孟加拉语维基百科的 40% 移动端账户。这里指整篇无图条目的网页功能首轮，记录明确限定客户端和覆盖比例。"
+      ]
+    },
+    {
+      "id": "growth-image-help",
+      "space": "B",
+      "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+      "sourceKind": "官方用户指南",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+      "sourceSection": "How does this system work? · How to add images",
+      "paragraphs": [
+        "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+        "编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。"
+      ]
+    },
+    {
+      "id": "growth-image-community-notes",
+      "space": "B",
+      "title": "添加图片早期多语言社区讨论纪要",
+      "sourceKind": "公开社区讨论纪要",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_an_image/en#Notes_from_community_discussions_2021-02-04",
+      "sourceSection": "Notes from community discussions 2021-02-04",
+      "originalDate": {
+        "label": "纪要公开日期",
+        "value": "2021-02-04"
+      },
+      "paragraphs": [
+        "团队从 2020 年 12 月起以英语、孟加拉语、阿拉伯语、越南语和捷克语讨论添加图片概念，共收集到 28 位社区成员的意见。原文链接到英文公开讨论。",
+        "这次讨论属于概念验证。项目记录说明社区意见影响后续设计，同时保留了对推荐偏差、错误添加和巡查负担的待解问题。"
+      ]
+    },
+    {
+      "id": "growth-image-public-discussion",
+      "space": "B",
+      "title": "添加图片讨论页 曾被移除的图片是否应再次推荐",
+      "sourceKind": "公开讨论原帖 · 建议",
+      "publisher": "MediaWiki 社区讨论页 · Growth 团队参与",
+      "source": "https://www.mediawiki.org/wiki/Talk:Growth/Personalized_first_day/Structured_tasks/Add_an_image",
+      "sourceSection": "NickK 与 MMiller (WMF) 于 2021-01-25 至 2021-01-29 的公开往返",
+      "originalDate": {
+        "label": "讨论开始日期（UTC）",
+        "value": "2021-01-25"
+      },
+      "paragraphs": [
+        "一位编辑者担忧，Commons 中被错误标识的图片可能在专家移除后再次推荐给新人。Growth 团队参与者提出，可考虑读取编辑历史来阻止这种重复推荐。",
+        "后续回复讨论了是否检查回退、是否加入破坏行为判断以及图注如何说明画面内容。这段交流提供了产品决策前的社区意见，原帖仅提出方案。"
+      ]
+    },
+    {
+      "id": "growth-image-user-research",
+      "space": "B",
+      "title": "添加图片 2021 年英文和西班牙文用户研究结果",
+      "sourceKind": "项目用户研究",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_an_image/en",
+      "sourceSection": "Iteration 1 → Design → User test results September 2021",
+      "originalDate": {
+        "label": "测试执行月份",
+        "value": "2021-08"
+      },
+      "paragraphs": [
+        "团队请 32 位维基编辑新手体验两个设计原型，两个原型各分配一半参与者。其中 11 位参加了西班牙语测试。",
+        "团队认为原型 B 总体表现更好，参与者更容易理解任务，也能查看更多图片信息来判断匹配程度和撰写图注。项目随后公布基于此轮研究的设计。"
+      ]
+    },
+    {
+      "id": "growth-image-first-pilot-plan",
+      "space": "B",
+      "title": "添加图片首轮试点上线前计划 2021 年 11 月周报",
+      "sourceKind": "团队周报 · 上线前计划",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+      "sourceSection": "Update 2021-11-23: upcoming release of “add an image”",
+      "originalDate": {
+        "label": "周报日期",
+        "value": "2021-11-23"
+      },
+      "paragraphs": [
+        "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。",
+        "团队计划观察约两周的初步数据与社区反馈，再决定是否向更多有意参与的社区扩展。此周报记录的是发布前计划和测试状态。"
+      ]
+    },
+    {
+      "id": "growth-image-section-pilot",
+      "space": "B",
+      "title": "章节级添加图片 2023 年 6 月四站点试点上线",
+      "sourceKind": "团队周报 · 已发布",
+      "publisher": "Wikimedia Foundation Growth 团队",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+      "sourceSection": "Update 2023-06-23: New “add an image” task released to Growth Pilot wikis!",
+      "originalDate": {
+        "label": "确认发布的周报日期",
+        "value": "2023-06-23"
+      },
+      "paragraphs": [
+        "截至 2023-06-23 团队更新，章节级添加图片已向阿拉伯语、孟加拉语、捷克语和西班牙语维基百科发布。",
+        "该任务使用 Structured Data Across Wikipedia 项目开发的 API。周报说明试点社区当时可以通过 Special:EditGrowthConfig 调整配置，整体使用情况可从 Growth 的 Grafana 看板跟踪。"
+      ]
+    },
+    {
+      "id": "growth-image-desktop-epic",
+      "space": "B",
+      "title": "添加图片网页桌面版交接与验证工单 T296700",
+      "sourceKind": "公开项目工单",
+      "publisher": "Wikimedia Phabricator · Growth 团队",
+      "source": "https://phabricator.wikimedia.org/T296700",
+      "sourceSection": "Description · Related Objects",
+      "originalDate": {
+        "label": "工单创建日期（UTC）",
+        "value": "2021-11-30"
+      },
+      "paragraphs": [
+        "T296700 记录桌面网页版本的产品工作。首轮项目已交付图片推荐后端与移动网页体验，桌面版复用相同后端。",
+        "该公开工单已关闭并标为 Resolved。它关联图片详情、图注、功能开关与埋点验证等子任务，也记录了一项把移动端质量门槛误显示给桌面用户的缺陷。"
+      ]
+    },
+    {
+      "id": "growth-image-template-exclusion",
+      "space": "B",
+      "title": "添加图片按任务类型排除模板和分类工单 T289216",
+      "sourceKind": "公开规则变更工单",
+      "publisher": "Wikimedia Phabricator · Growth 团队",
+      "source": "https://phabricator.wikimedia.org/T289216",
+      "sourceSection": "Description · Related Changes in Gerrit",
+      "paragraphs": [
+        "团队在 T289216 说明，原配置的排除分类和排除模板列表为建议编辑所共用。添加图片希望排除带信息框的条目，其他任务需要保留各自行为，因此要求按任务类型设置排除条件。",
+        "工单已标为 Resolved，链接到配置处理改动及合并记录。该工单证明规则变更的原因和交付记录，具体站点所选的排除模板仍取决于当地配置。"
+      ]
+    }
+  ]
+}

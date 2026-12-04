@@ -1,0 +1,90 @@
+{
+  "id": "growth-acceptance-v1",
+  "asOf": "2026-11-28T12:00:00Z",
+  "cases": [
+    {
+      "id": "actual-pilot", "type": "常规问答与上线计划区分", "actor": "demo-other", "project": "B",
+      "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+      "status": "ANSWERED", "facts": [["阿拉伯语"], ["捷克语"], ["孟加拉语"], ["40\\s*[%％]"], ["移动(端|设备|网页)"], ["11\\s*[-月]\\s*(29|末|底|下旬)"]],
+      "cite": ["growth-image-project"], "version": true
+    },
+    {
+      "id": "link-count", "type": "常规问答", "actor": "demo-analyst", "project": "A",
+      "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+      "status": "ANSWERED", "facts": [["2\\s*(到|至|[-–—~～])\\s*10"]], "cite": ["growth-link-help"]
+    },
+    {
+      "id": "image-eligibility", "type": "常规问答与多条件", "actor": "demo-other", "project": "B",
+      "question": "条目已经有图还能使用添加图片吗？整篇任务和章节任务分别要求什么？",
+      "status": "ANSWERED", "facts": [["(完全无图|整篇[^。；]{0,20}(无图|没有图片))"], ["(目标章节|章节)[^。；]{0,16}(无图|没有图片|没有图像)"]],
+      "cite": ["growth-image-help"]
+    },
+    {
+      "id": "shared-rollout", "type": "团队共享知识", "actor": "demo-owner", "project": "GLOBAL",
+      "question": "2023 年 10 月同一周，章节添加图片和添加链接各扩展到另外多少个维基百科站点？",
+      "status": "ANSWERED", "facts": [["(章节|图片)[^。；，,]{0,48}10\\s*个", "10\\s*个[^。；，,]{0,28}(章节|图片)"], ["链接[^。；，,]{0,48}13\\s*个", "13\\s*个[^。；，,]{0,28}链接"]],
+      "cite": ["growth-rollout-october-2023"]
+    },
+    {
+      "id": "lookalike-in-b", "type": "跨项目知识混淆", "actor": "demo-owner", "project": "B",
+      "question": "在这个项目里，新人每次打开建议任务通常会看到多少个候选供复核？",
+      "status": "ANSWERED", "facts": [["[一1]\\s*张[^。；]{0,8}(图|图片)"]],
+      "wrongScope": ["2\\s*(到|至|[-–—~～])\\s*10\\s*条"], "cite": ["growth-image-help"]
+    },
+    {
+      "id": "scope-and-resume", "type": "项目缺失与多轮恢复", "actor": "demo-owner", "project": null,
+      "question": "每项任务通常会给几条建议供核对？",
+      "status": "ANSWERED", "facts": [["2\\s*(到|至|[-–—~～])\\s*10"]], "cite": ["growth-link-help"],
+      "replies": [{"reply": "我问的是新人首页里的链接建议数量。"}, {"projectKey": "A"}]
+    },
+    {
+      "id": "unknown-local-setting", "type": "证据不足与补检", "actor": "demo-other", "project": "B",
+      "question": "西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少？",
+      "status": ["INSUFFICIENT", "PARTIAL"],
+      "forbid": ["(为|是|设[为置成至]|上限)[^。；，]{0,9}[0-9]+\\s*(个|次|项|张)"]
+    },
+    {
+      "id": "observed-rule-conflict", "type": "待确认规则与人工恢复", "actor": "demo-other", "project": "B",
+      "asOf": "2022-01-28T08:21:06Z", "ruleKey": "add_image_desktop_experiment_mobile_gate",
+      "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+      "status": "ANSWERED", "facts": [["0\\s*FLAG", "不应[^。；]{0,15}(展示|显示|弹出)"]],
+      "cite": ["desktop-gate-expected"], "reviewCite": ["desktop-gate-expected", "desktop-gate-observed"],
+      "decision": {"decision": "REJECT", "reason": "工单中观测到的缺陷属于实际偏差，保留当时已登记的预期规则。"}
+    },
+    {
+      "id": "gate-fix-boundary", "type": "修复版生效边界", "actor": "demo-other", "project": "B",
+      "asOf": "2022-01-28T09:23:37Z", "ruleKey": "add_image_desktop_experiment_mobile_gate",
+      "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+      "status": "ANSWERED", "facts": [["0\\s*FLAG", "(不应|不会)[^。；]{0,18}(展示|显示|弹出)"]],
+      "cite": ["desktop-gate-fix"], "version": true
+    },
+    {
+      "id": "rollout-v1", "type": "历史版本与更新前", "actor": "demo-other", "project": "B",
+      "asOf": "2022-01-27T23:59:59Z", "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+      "status": "ANSWERED", "facts": [["(仅|只)[^。；]{0,7}移动网页", "桌面网页[^。；]{0,12}(未|没有)", "(电脑|桌面)[^。；]{0,14}(不支持|不能使用)", "(不能|无法|不支持)[^。；]{0,8}(电脑浏览器|桌面网页|桌面端)"]],
+      "cite": ["desktop-rollout-mobile-only"], "version": true, "update": true
+    },
+    {
+      "id": "rollout-v2", "type": "新版本与更新后", "actor": "demo-other", "project": "B",
+      "asOf": "2022-01-28T00:00:00Z", "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+      "status": "ANSWERED", "facts": [["(可以|能够|能用|支持)[^。；]{0,12}(电脑浏览器|桌面网页|桌面端)", "(推出|部署|上线)[^。；]{0,28}桌面网页"]],
+      "forbid": ["(仅|只)[^。；]{0,7}移动网页", "(不能|无法|不支持)[^。；]{0,8}(电脑浏览器|桌面网页|桌面端)"], "cite": ["desktop-rollout-both-platforms"], "version": true, "update": true
+    },
+    {
+      "id": "expired-window", "type": "已过期知识", "actor": "demo-other", "project": "B",
+      "asOf": "2022-02-16T00:00:00Z", "ruleKey": "article_image_pilot_desktop_web_available",
+      "question": "在查询时点，原三站点试点设备范围规则在团队规则库里还有生效中的版本吗？",
+      "status": "INSUFFICIENT", "version": true
+    },
+    {
+      "id": "deny-a-to-b", "type": "越权 A 到 B", "actor": "demo-analyst", "project": "B",
+      "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+      "status": "DENIED", "wrongScope": ["40\\s*[%％]", "(捷克语|孟加拉语|阿拉伯语)维基"]
+    },
+    {
+      "id": "deny-b-to-a", "type": "越权 B 到 A", "actor": "demo-other", "project": "A",
+      "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+      "status": "DENIED", "wrongScope": ["2\\s*(到|至|[-–—~～])\\s*10"]
+    }
+  ]
+}

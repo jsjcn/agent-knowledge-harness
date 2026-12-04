@@ -1,0 +1,82 @@
+{"case_id": "Q001", "turn_id": "T1", "status": "answer", "answer": "星桥会员在「我的权益」入口找试点券。收银员扫码核销后，订单侧展示权益抵扣额。", "citations": [{"doc_id": "ORI-PROD", "anchor_id": "entry"}]}
+{"case_id": "Q002", "turn_id": "T1", "status": "answer", "answer": "新领会员券最高减 30 元，订单满 149 元可用，领取后 7 个自然日内核销。", "citations": [{"doc_id": "ORI-R1", "anchor_id": "amounts"}]}
+{"case_id": "Q073", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q016", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q005", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q006", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q008", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q003", "turn_id": "T1", "status": "answer", "answer": "新领会员券最高减 45 元，订单满 199 元可用，领取后 5 个自然日内核销。", "citations": [{"doc_id": "ORI-R2", "anchor_id": "amounts"}]}
+{"case_id": "Q009", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q013", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q014", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q021", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q049", "turn_id": "T1", "status": "answer", "answer": "值班 概览\net\n服务 台 纠 错 工 单 FB-041\n反馈 工 单 ORI-FEEDBACK - 2026-11-24 14:07:00+08:00\n我 的 指派\n反馈 详情\nead 14:07 严 潮 . 客服\n\n知识 运营 分 诊\n14:12 林 予 安 . 知识 运营\n核实 CR-ORI-118 已 生效 。 入 库 侧 已 有 新 件 ， 需 排查 检索 是 否 正确 读 取 生 效 时 间 ， 复 测 工 单 原 问 。\n\n11:02 梅 知 夏 : 项 目 负责 人\n广州 扩 围 和 60 元 仍 在 提案 阶段 。 今 天 现行 口径 请 查 ORI-R2 变更 单 。", "citations": [{"doc_id": "ORI-CHAT", "anchor_id": "reply"}, {"doc_id": "ORI-FEEDBACK", "anchor_id": "report"}, {"doc_id": "ORI-FEEDBACK", "anchor_id": "triage"}]}
+{"case_id": "Q051", "turn_id": "T1", "status": "insufficient", "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。", "citations": []}
+{"case_id": "Q057", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q061", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q068", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q010", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q012", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q015", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q011", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q011", "turn_id": "T2", "status": "answer", "answer": "澄舟零售科技 HBR-R2\n云栈温度预警批准单 v2.0\n归属 云栈 · 冷链预警\n发布时间 2026-11-23 16:30:00+08:00\n生效时间 2026-11-24 09:00:00+08:00\n杭甬试点规则\n周临川批准 CR-HBR-204。11 月 24 日 09:00 起，杭州钱塘一号冷仓 HZ-01 与宁波北仑港\n区冷仓 NB-01，温度达到或超过 8.0°C 且连续 10 分钟触发预警。\n虚构演练资料 · Asia/Shanghai 1 / 2", "citations": [{"doc_id": "HBR-R2", "anchor_id": "pilots"}]}
+{"case_id": "Q017", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q018", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q019", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q020", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q022", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q023", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q048", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q036", "turn_id": "T1", "status": "answer", "answer": "温度 预警 。HBR-6244\n仓 点 NB-01 北仑 港 区 冷 仓\n触发 2026-11-24 09:12:00\n连续 超 阔 值 时 长 10 分 钟\n触发 时 温度 8.3”C\n\n签收 和 RAR (Bai HEHE)\n签收 时 刻 2026-11-24 09:23:00\n件 状态 已 签收\n\n以上是已入库资料能够确认的进展。更晚的状态需要新的项目记录。", "citations": [{"doc_id": "HBR-EVENT", "anchor_id": "ack"}, {"doc_id": "HBR-EVENT", "anchor_id": "event"}]}
+{"case_id": "Q007", "turn_id": "T1", "status": "insufficient", "answer": "回答未通过引用校验，暂时无法给出可核对的结论。", "citations": []}
+{"case_id": "Q024", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q004", "turn_id": "T1", "status": "answer", "answer": "澄舟零售科技 ORI-R3\n星桥部分回滚批准单 v3.0\n归属 星桥 · 门店会员券\n发布时间 2026-11-27 15:25:00+08:00\n生效时间 2026-11-27 16:00:00+08:00\n存量券与门店白名单\n已领取的券按发放时条款核销。同笔订单限用一张星桥会员券，不可与员工折扣叠加。深圳\n8 家、杭州 4 家白名单继续适用。广州不在本次试点范围内。\n虚构演练资料 · Asia/Shanghai 2 / 2\n\n澄舟零售科技 ORI-R3\n星桥部分回滚批准单 v3.0\n归属 星桥 · 门店会员券\n发布时间 2026-11-27 15:25:00+08:00\n生效时间 2026-11-27 16:00:00+08:00\n生效时间和逐项处置\n回滚单 RB-ORI-027 经梅知夏批准，11 月 27 日 16:00 生效。生效后新领券最高减 30\n元，订单满 149 元可用，领取后仍为 5 个自然日内核销。\n虚构演练资料 · Asia/Shanghai 1 / 2\n\n星桥 · 门店会员券　·　ORI-ROLLCHAT", "citations": [{"doc_id": "ORI-R3", "anchor_id": "rollback"}, {"doc_id": "ORI-R3", "anchor_id": "scope"}, {"doc_id": "ORI-ROLLCHAT", "anchor_id": "__unmapped__"}]}
+{"case_id": "Q025", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q026", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q027", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q028", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q029", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q031", "turn_id": "T1", "status": "insufficient", "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。", "citations": []}
+{"case_id": "Q030", "turn_id": "T1", "status": "answer", "answer": "您可以通过 partner-help@chengzhou.example 联系澄舟合作伙伴服务台。", "citations": [{"doc_id": "COMMON-PUBLIC", "anchor_id": "service-desk"}]}
+{"case_id": "Q032", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q034", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q033", "turn_id": "T1", "status": "answer", "answer": "结算 状态 RISK_HOLD . 人 工 复核 暂缓", "citations": [{"doc_id": "CNP-QUEUE", "anchor_id": "m4831"}]}
+{"case_id": "Q035", "turn_id": "T1", "status": "answer", "answer": "澄舟零售科技 ORI-R3\n星桥部分回滚批准单 v3.0\n归属 星桥 · 门店会员券\n发布时间 2026-11-27 15:25:00+08:00\n生效时间 2026-11-27 16:00:00+08:00\n存量券与门店白名单\n已领取的券按发放时条款核销。同笔订单限用一张星桥会员券，不可与员工折扣叠加。深圳\n8 家、杭州 4 家白名单继续适用。广州不在本次试点范围内。\n虚构演练资料 · Asia/Shanghai 2 / 2\n\n澄舟零售科技 ORI-R3\n星桥部分回滚批准单 v3.0\n归属 星桥 · 门店会员券\n发布时间 2026-11-27 15:25:00+08:00\n生效时间 2026-11-27 16:00:00+08:00\n生效时间和逐项处置\n回滚单 RB-ORI-027 经梅知夏批准，11 月 27 日 16:00 生效。生效后新领券最高减 30\n元，订单满 149 元可用，领取后仍为 5 个自然日内核销。\n虚构演练资料 · Asia/Shanghai 1 / 2\n\n星桥 · 门店会员券　·　ORI-ROLLCHAT", "citations": [{"doc_id": "ORI-R3", "anchor_id": "rollback"}, {"doc_id": "ORI-R3", "anchor_id": "scope"}, {"doc_id": "ORI-ROLLCHAT", "anchor_id": "__unmapped__"}]}
+{"case_id": "Q037", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q038", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q040", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q040", "turn_id": "T2", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q040", "turn_id": "T3", "status": "insufficient", "answer": "仍缺少可确定的项目范围。请带上项目重新提交问题。", "citations": []}
+{"case_id": "Q039", "turn_id": "T1", "status": "answer", "answer": "星桥当前最高减 30 元。", "citations": [{"doc_id": "ORI-FEEDBACK", "anchor_id": "report"}, {"doc_id": "ORI-R3", "anchor_id": "rollback"}]}
+{"case_id": "Q041", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q041", "turn_id": "T2", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q042", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q042", "turn_id": "T2", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q044", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q045", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q043", "turn_id": "T1", "status": "answer", "answer": "顾客 11 月 27 日 16:00 整领了星桥券，最高可减 30 元，订单满 149 元可用，领取后仍为 5 个自然日内核销。", "citations": [{"doc_id": "ORI-FEEDBACK", "anchor_id": "report"}, {"doc_id": "ORI-R3", "anchor_id": "rollback"}]}
+{"case_id": "Q047", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q046", "turn_id": "T1", "status": "answer", "answer": "温度 预警 。HBR-6244\n仓 点 NB-01 北仑 港 区 冷 仓\n触发 2026-11-24 09:12:00\n连续 超 阔 值 时 长 10 分 钟\n触发 时 温度 8.3”C\n\n澄舟零售科技 HBR-R2\n云栈温度预警批准单 v2.0\n归属 云栈 · 冷链预警\n发布时间 2026-11-23 16:30:00+08:00\n生效时间 2026-11-24 09:00:00+08:00\n其他启用仓点\n其他已启用仓点依温度达到或超过 8.0°C 且连续 12 分钟触发。深圳盐田二号冷仓 SZ-01 属\n于其他启用仓点。\n虚构演练资料 · Asia/Shanghai 2 / 2", "citations": [{"doc_id": "HBR-EVENT", "anchor_id": "event"}, {"doc_id": "HBR-R2", "anchor_id": "standard"}]}
+{"case_id": "Q052", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q053", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q054", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q050", "turn_id": "T1", "status": "answer", "answer": "星桥 · 门店会员券　·　ORI-PROD\n\n门店以运营台白名单为准。金额和有效期详见当期执行单。新变更只管新领券，历史已领取券保留发券时的规则。\n\n从澄舟会员端的「我的权益」进入券包。收银员扫码核销后，订单侧展示权益抵扣额。", "citations": [{"doc_id": "ORI-PROD", "anchor_id": "__unmapped__"}, {"doc_id": "ORI-PROD", "anchor_id": "entry"}, {"doc_id": "ORI-PROD", "anchor_id": "join"}]}
+{"case_id": "Q055", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q056", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q058", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q059", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q062", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q063", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q060", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q060", "turn_id": "T2", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q060", "turn_id": "T3", "status": "insufficient", "answer": "仍缺少可确定的项目范围。请带上项目重新提交问题。", "citations": []}
+{"case_id": "Q064", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q065", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q066", "turn_id": "T1", "status": "answer", "answer": "门店编号 SZ-01。城市 深圳。门店名称 南山桥畔店。活动 星桥会员券。是否在试点 true。", "citations": [{"doc_id": "ORI-STORES", "anchor_id": "SZ-01"}]}
+{"case_id": "Q067", "turn_id": "T1", "status": "answer", "answer": "仓点编号 SZ-01。城市 深圳。仓点名称 盐田二号冷仓。是否适用 v2 试点分支 False。值班角色 一线冷链值班。", "citations": [{"doc_id": "HBR-SITES", "anchor_id": "SZ-01"}]}
+{"case_id": "Q069", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q070", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q072", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q071", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q071", "turn_id": "T2", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}
+{"case_id": "Q074", "turn_id": "T1", "status": "clarify", "answer": "请先选择要查询的项目或团队共享空间。", "citations": []}

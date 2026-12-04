@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "before": {
+    "taskId": "cb1a307a-82a9-4180-aba5-22e853fd8b85",
+    "status": "WAITING_CLARIFICATION",
+    "projectKey": null,
+    "options": [
+      {
+        "projectKey": "CZQA-HBR",
+        "displayName": "澄舟测试 · 云栈 (CZQA-HBR)",
+        "routing": {
+          "aliases": [
+            "云栈",
+            "冷库",
+            "冷仓",
+            "仓温",
+            "冷链",
+            "北仑仓",
+            "温度预警"
+          ],
+          "identifierPrefixes": [
+            "HBR-",
+            "NB-"
+          ],
+          "identifiers": [
+            "HZ-01",
+            "SZ-01"
+          ]
+        }
+      },
+      {
+        "projectKey": "CZQA-PUBLIC",
+        "displayName": "澄舟测试 · 合作伙伴服务 (CZQA-PUBLIC)",
+        "routing": {
+          "aliases": [
+            "外部合作方",
+            "合作伙伴服务台",
+            "合作方联系"
+          ],
+          "identifierPrefixes": [],
+          "identifiers": []
+        }
+      },
+      {
+        "projectKey": "CZQA-TEAM",
+        "displayName": "澄舟测试 · 内部协作 (CZQA-TEAM)",
+        "routing": {
+          "aliases": [
+            "内部协作",
+            "知识运营",
+            "团队制度",
+            "客服交接",
+            "分派",
+            "纠错流程"
+          ],
+          "identifierPrefixes": [
+            "COMMON-"
+          ],
+          "identifiers": []
+        }
+      }
+    ],
+    "asOf": "2026-11-24T18:00:00+08:00",
+    "publicationRevision": 27,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "请先选择要查询的项目或团队共享空间。",
+    "claims": [],
+    "citations": [],
+    "eventsUrl": "/api/agent/tasks/cb1a307a-82a9-4180-aba5-22e853fd8b85/events",
+    "stateVersion": 1,
+    "followUpId": "a28b3159-b5f5-4239-b598-b2d618f5e14d",
+    "ruleFact": null,
+    "projectKeys": []
+  },
+  "after": {
+    "taskId": "cb1a307a-82a9-4180-aba5-22e853fd8b85",
+    "status": "COMPLETED",
+    "stateVersion": 3,
+    "originalQuestion": "这次是谁签收的？",
+    "projectKey": "CZQA-HBR",
+    "publicationRevision": 27,
+    "followUp": null,
+    "answer": {
+      "taskId": "cb1a307a-82a9-4180-aba5-22e853fd8b85",
+      "status": "ANSWERED",
+      "projectKey": "CZQA-HBR",
+      "options": [],
+      "asOf": "2026-11-24T10:00:00Z",
+      "publicationRevision": 27,
+      "chatModel": "qwen2.5vl:7b",
+      "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+      "answer": "一线冷链值班自预警触发时刻起 15 分钟内（含第 15 分钟）在监控台签收。超时仍未签收时由区域值班主管接手。",
+      "claims": [
+        {
+          "text": "一线冷链值班自预警触发时刻起 15 分钟内（含第 15 分钟）在监控台签收。超时仍未签收时由区域值班主管接手。",
+          "evidenceId": "de5e9e6f-e275-4825-adf9-787c46fe05bb",
+          "evidenceIds": [
+            "de5e9e6f-e275-4825-adf9-787c46fe05bb"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "evidenceId": "de5e9e6f-e275-4825-adf9-787c46fe05bb",
+          "documentId": "d7b7cd92-0430-4387-8bcd-f59b1852b693",
+          "versionId": "e127f2b3-be52-4d61-b3cf-26575bd9069d",
+          "versionNo": 1,
+          "title": "云栈预警值班手册 v1.3 [HBR-RUN]",
+          "scope": "PROJECT",
+          "projectKey": "CZQA-HBR",
+          "anchor": {
+            "pageNumber": null,
+            "section": "云栈预警值班手册 v1.3 / 签收时限与升级",
+            "lineStart": 11,
+            "lineEnd": 11,
+            "paragraphNumber": null,
+            "extraction": "MARKDOWN",
+            "confidence": null,
+            "region": null
+          },
+          "fileUrl": "/api/documents/d7b7cd92-0430-4387-8bcd-f59b1852b693/versions/e127f2b3-be52-4d61-b3cf-26575bd9069d/file",
+          "originalUrl": null,
+          "sourceNote": "01_corpus/harbor/on-call-runbook.md",
+          "excerpt": "一线冷链值班自预警触发时刻起 15 分钟内（含第 15 分钟）在监控台签收。超时仍未签收时由区域值班主管接手。"
+        }
+      ],
+      "eventsUrl": "/api/agent/tasks/cb1a307a-82a9-4180-aba5-22e853fd8b85/events",
+      "stateVersion": 3,
+      "followUpId": null,
+      "ruleFact": null,
+      "projectKeys": []
+    }
+  },
+  "screenshot_revision": 28
+}

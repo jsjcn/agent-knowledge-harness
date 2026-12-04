@@ -1,0 +1,94 @@
+{
+  "verifiedAt": "2026-12-02T11:10:32+08:00",
+  "project": "rag-sync-demo",
+  "sourceMarker": "DS2efc06b5",
+  "documentId": "ff72bb9b-4ed6-47d0-b193-b3c3f04b7c21",
+  "checks": [
+    "new file reaches active version without a manual upload",
+    "unchanged SHA-256 stays idempotent across worker reopen",
+    "before switch serves v1, after switch serves v2, historical query still serves v1",
+    "registered before/after answer and citation checks both pass",
+    "missing directory leaves current knowledge available",
+    "confirmed removal excludes current keyword, vector and hybrid retrieval",
+    "same-content file restored after archive has a new version under the same document",
+    "interrupted upload resumes idempotently, official update waits for review"
+  ],
+  "before": {
+    "taskId": "141376d0-2f9e-45d8-887f-444a2c1476d3",
+    "status": "ANSWERED",
+    "answer": "在编号 DS2efc06b5 的调度台演练中，回执保留 32 分钟。",
+    "asOf": "2026-12-02T03:10:14.740633323Z",
+    "publicationRevision": 156,
+    "versions": [
+      "3908082c-5d0f-477a-a4b5-98eb44984838"
+    ]
+  },
+  "after": {
+    "taskId": "069fa5ca-5f5d-43f7-9838-b54d66a40343",
+    "status": "ANSWERED",
+    "answer": "在编号 DS2efc06b5 的调度台演练中，回执保留 47 分钟。",
+    "asOf": "2026-12-02T03:10:18.956092384Z",
+    "publicationRevision": 157,
+    "versions": [
+      "87465a1d-e508-4f25-b9a3-8d378e986670"
+    ]
+  },
+  "historical": {
+    "taskId": "9ebe6c19-10d3-44ad-b67a-214522458316",
+    "status": "ANSWERED",
+    "answer": "在编号 DS2efc06b5 的调度台演练中，回执保留 32 分钟。",
+    "asOf": "2026-12-02T03:10:14.691043Z",
+    "publicationRevision": 157,
+    "versions": [
+      "3908082c-5d0f-477a-a4b5-98eb44984838"
+    ]
+  },
+  "regressions": [
+    {
+      "phase": "BEFORE",
+      "status": "PASSED",
+      "expectedVersionId": "3908082c-5d0f-477a-a4b5-98eb44984838"
+    },
+    {
+      "phase": "AFTER",
+      "status": "PASSED",
+      "expectedVersionId": "87465a1d-e508-4f25-b9a3-8d378e986670"
+    }
+  ],
+  "runningService": {
+    "project": "rag-sync-demo",
+    "file": "data/knowledge-sync/北仓调度回执说明.md",
+    "question": "按照北仓调度回执说明，测试环境里调度回执保留多少分钟？",
+    "documentId": "8d66b710-e801-4b64-a041-117a3066a10d",
+    "before": {
+      "taskId": "a56963b5-79aa-44fc-9dfa-5b9a7f6180fd",
+      "status": "ANSWERED",
+      "answer": "测试环境里调度回执保留 32 分钟。",
+      "asOf": "2026-12-02T03:12:54.040749287Z",
+      "publicationRevision": 162,
+      "versions": [
+        "f1669797-9a13-4704-ba2f-5276298f7c1c"
+      ]
+    },
+    "after": {
+      "taskId": "ff50eeca-fb12-49ca-ae66-6c158524d101",
+      "status": "ANSWERED",
+      "answer": "测试环境里调度回执保留 47 分钟。",
+      "asOf": "2026-12-02T03:13:15.270527038Z",
+      "publicationRevision": 163,
+      "versions": [
+        "8c48c9e0-87f2-418f-b0f8-3b60277ad5e1"
+      ]
+    },
+    "historical": {
+      "taskId": "8f50aec3-f50a-4e42-bfb0-15e537d382be",
+      "status": "ANSWERED",
+      "answer": "测试环境里调度回执保留 32 分钟。",
+      "asOf": "2026-12-02T03:12:53.991486Z",
+      "publicationRevision": 163,
+      "versions": [
+        "f1669797-9a13-4704-ba2f-5276298f7c1c"
+      ]
+    }
+  }
+}

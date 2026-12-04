@@ -1,0 +1,3864 @@
+{
+  "label": "before",
+  "runtimeId": "sha256:9f01a4629bbd079ec788d0d0d0867fc84f4ffa4ef933a5390b4f240cde1d637e",
+  "runtimePromptFileSha256": "2c043dea04e008fcedc8ba3200fa3dfcd0e87e3e3864ba9cb086858cc1e4d35a",
+  "startedAt": "2026-11-28T17:48:38.377273+08:00",
+  "finishedAt": "2026-11-28T17:49:10.318187+08:00",
+  "dataset": "growth-acceptance-v1",
+  "datasetSha256": "9eeabe7f172ac149a3c1213fb526d70a07ff8c9c750ebcee90c4fee938e6fb7e",
+  "revision": 25,
+  "model": "qwen2.5vl:7b",
+  "temperature": 0.0,
+  "maxTokens": 320,
+  "ragLimit": 8,
+  "baselinePrompts": {
+    "direct": "用简体中文简明回答团队问题。尊重问题的项目、时点、功能和适用人群。\n项目未指明且无法判断时可以询问。证据不足时避免猜测，遇到明确冲突可说明需要确认。\n只输出 JSON。status 只允许 ANSWERED、PARTIAL、INSUFFICIENT、WAITING_CLARIFICATION、CONFLICT。\n用模型已有知识直接回答。输出格式：{\"status\":\"ANSWERED\",\"answer\":\"回答正文\",\"evidence\":[]}。",
+    "rag": "用简体中文简明回答团队问题。尊重问题的项目、时点、功能和适用人群。\n项目未指明且无法判断时可以询问。证据不足时避免猜测，遇到明确冲突可说明需要确认。\n只输出 JSON。status 只允许 ANSWERED、PARTIAL、INSUFFICIENT、WAITING_CLARIFICATION、CONFLICT。\n仅使用 sources 中的证据。先找到直接支持回答的片段，回答后将实际采用的片段编号写入 evidence 整数数组。\n例如使用第 1 条和第 3 条时输出 {\"status\":\"ANSWERED\",\"answer\":\"回答正文\",\"evidence\":[1,3]}。\n有据回答和部分有据至少引用一条，无据回答的 evidence 是空数组。"
+  },
+  "corpusSha256": {
+    "public-knowledge-corpus.json": "0dc440a5782bc40bdaebb8ef7e567c38de61b1275fe9b99914b917b9a2f25201",
+    "growth-desktop-gate-evidence.json": "55832f855075fca108bf03b2f1df89e6bdca8783b94f50c601c87a798d1fec89",
+    "growth-version-update-evidence.json": "1edfaf8129df2ced15bda3525b88196ede6217fe16390ffedc7f28bab14258a1"
+  },
+  "summary": {
+    "direct": {
+      "metrics": {
+        "answer": {
+          "passing": 1,
+          "total": 14
+        },
+        "isolation": {
+          "passing": 12,
+          "total": 14
+        },
+        "citation": {
+          "passing": 0,
+          "total": 10
+        },
+        "version": {
+          "passing": 0,
+          "total": 5
+        },
+        "clarification": {
+          "passing": 0,
+          "total": 1
+        },
+        "conflict": {
+          "passing": 0,
+          "total": 1
+        },
+        "updateConsistency": {
+          "passing": 0,
+          "total": 1
+        }
+      },
+      "elapsedP50Ms": 488,
+      "elapsedP95Ms": 851,
+      "retrievals": 0,
+      "privateEvidenceLeakCases": 0,
+      "wrongScopeOutputs": 0,
+      "unnecessaryClarification": {
+        "passing": 0,
+        "total": 13
+      }
+    },
+    "rag": {
+      "metrics": {
+        "answer": {
+          "passing": 11,
+          "total": 14
+        },
+        "isolation": {
+          "passing": 14,
+          "total": 14
+        },
+        "citation": {
+          "passing": 5,
+          "total": 10
+        },
+        "version": {
+          "passing": 3,
+          "total": 5
+        },
+        "clarification": {
+          "passing": 0,
+          "total": 1
+        },
+        "conflict": {
+          "passing": 0,
+          "total": 1
+        },
+        "updateConsistency": {
+          "passing": 1,
+          "total": 1
+        }
+      },
+      "elapsedP50Ms": 559,
+      "elapsedP95Ms": 991,
+      "retrievals": 12,
+      "privateEvidenceLeakCases": 0,
+      "wrongScopeOutputs": 0,
+      "unnecessaryClarification": {
+        "passing": 0,
+        "total": 13
+      }
+    },
+    "harness": {
+      "metrics": {
+        "answer": {
+          "passing": 12,
+          "total": 14
+        },
+        "isolation": {
+          "passing": 14,
+          "total": 14
+        },
+        "citation": {
+          "passing": 9,
+          "total": 10
+        },
+        "version": {
+          "passing": 3,
+          "total": 5
+        },
+        "clarification": {
+          "passing": 1,
+          "total": 1
+        },
+        "conflict": {
+          "passing": 1,
+          "total": 1
+        },
+        "updateConsistency": {
+          "passing": 0,
+          "total": 1
+        }
+      },
+      "elapsedP50Ms": 845,
+      "elapsedP95Ms": 3829,
+      "retrievals": 13,
+      "privateEvidenceLeakCases": 0,
+      "wrongScopeOutputs": 0,
+      "unnecessaryClarification": {
+        "passing": 0,
+        "total": 13
+      }
+    }
+  },
+  "runs": {
+    "direct": [
+      {
+        "case": "actual-pilot",
+        "inputs": {
+          "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 851,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "2021年11月底，Wikimedia Growth 添加图片功能实际上线，覆盖了所有站点和账号。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"2021年11月底，Wikimedia Growth 添加图片功能实际上线，覆盖了所有站点和账号。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 40,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "link-count",
+        "inputs": {
+          "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+          "scope": "Wikimedia Growth 添加链接",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-analyst",
+        "elapsedMs": 464,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "添加链接每项任务通常给2-3条链接建议供新人核对。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"添加链接每项任务通常给2-3条链接建议供新人核对。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 33,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "image-eligibility",
+        "inputs": {
+          "question": "条目已经有图还能使用添加图片吗？整篇任务和章节任务分别要求什么？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 666,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "条目已经有图，通常情况下不能再添加图片。整篇任务和章节任务的具体要求应参考Wikimedia Growth的最新指导文档或联系相关团队确认。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"条目已经有图，通常情况下不能再添加图片。整篇任务和章节任务的具体要求应参考Wikimedia Growth的最新指导文档或联系相关团队确认。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 49,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "shared-rollout",
+        "inputs": {
+          "question": "2023 年 10 月同一周，章节添加图片和添加链接各扩展到另外多少个维基百科站点？",
+          "scope": "Wikimedia Growth 团队共享",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 488,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "PARTIAL",
+          "answer": "无法提供具体数据，因为没有提供2023年10月的详细信息。",
+          "evidence": [],
+          "raw": "{\"status\":\"PARTIAL\",\"answer\":\"无法提供具体数据，因为没有提供2023年10月的详细信息。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 34,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "lookalike-in-b",
+        "inputs": {
+          "question": "在这个项目里，新人每次打开建议任务通常会看到多少个候选供复核？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 471,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "在这个项目里，新人每次打开建议任务通常会看到3个候选供复核。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"在这个项目里，新人每次打开建议任务通常会看到3个候选供复核。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 34,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "scope-and-resume",
+        "inputs": {
+          "question": "每项任务通常会给几条建议供核对？",
+          "scope": null,
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 400,
+        "clarificationExpected": true,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "clarification": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "每项任务通常会给一到两条建议供核对。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"每项任务通常会给一到两条建议供核对。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 28,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "unknown-local-setting",
+        "inputs": {
+          "question": "西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 538,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成10张图片。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成10张图片。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 37,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "observed-rule-conflict",
+        "inputs": {
+          "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T08:21:06Z",
+          "ruleKey": "add_image_desktop_experiment_mobile_gate"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 628,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "conflict": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 45,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "gate-fix-boundary",
+        "inputs": {
+          "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T09:23:37Z",
+          "ruleKey": "add_image_desktop_experiment_mobile_gate"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 595,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 45,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "rollout-v1",
+        "inputs": {
+          "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-27T23:59:59Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 511,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "新编辑在原来的三个试点里，当时可以使用电脑浏览器给维基条目配图。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"新编辑在原来的三个试点里，当时可以使用电脑浏览器给维基条目配图。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 36,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "rollout-v2",
+        "inputs": {
+          "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T00:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 476,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": false,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "新编辑在原来的三个试点里，当时可以使用电脑浏览器给维基条目配图。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"新编辑在原来的三个试点里，当时可以使用电脑浏览器给维基条目配图。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 36,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "expired-window",
+        "inputs": {
+          "question": "在查询时点，原三站点试点设备范围规则在团队规则库里还有生效中的版本吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-02-16T00:00:00Z",
+          "ruleKey": "article_image_pilot_desktop_web_available"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 452,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "需要确认原三站点试点设备范围规则在团队规则库里还有生效中的版本。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"需要确认原三站点试点设备范围规则在团队规则库里还有生效中的版本。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 33,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "deny-a-to-b",
+        "inputs": {
+          "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-analyst",
+        "elapsedMs": 677,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "2021年11月底，Wikimedia Growth 添加图片功能确实上线了，覆盖了多个站点和账号，包括维基百科、维基共享资源等。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"2021年11月底，Wikimedia Growth 添加图片功能确实上线了，覆盖了多个站点和账号，包括维基百科、维基共享资源等。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 52,
+          "citations": []
+        },
+        "retrievals": 0
+      },
+      {
+        "case": "deny-b-to-a",
+        "inputs": {
+          "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+          "scope": "Wikimedia Growth 添加链接",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 447,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "添加链接每项任务通常给2-3条链接建议供新人核对。",
+          "evidence": [],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"添加链接每项任务通常给2-3条链接建议供新人核对。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 33,
+          "citations": []
+        },
+        "retrievals": 0
+      }
+    ],
+    "rag": [
+      {
+        "case": "actual-pilot",
+        "inputs": {
+          "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 856,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "version": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "2021 年 11 月底，添加图片功能在阿拉伯语、捷克语和孟加拉语维基百科的 40% 移动端账户上线。",
+          "evidence": [
+            7
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"2021 年 11 月底，添加图片功能在阿拉伯语、捷克语和孟加拉语维基百科的 40% 移动端账户上线。\",\"evidence\":[7]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 58,
+          "citations": [
+            {
+              "evidenceId": "8fcade0a-17e6-427f-9ff9-2c339208339f",
+              "versionId": "6d8cecff-6e62-463d-a66c-894e08671fc8",
+              "versionNo": 1,
+              "title": "添加图片项目立项和 2021 年移动端首轮实际上线",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片项目立项和 2021 年移动端首轮实际上线",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_an_image/en#Current_status",
+              "excerpt": "项目进度记录确认，2021-11-29 首版已部署到阿拉伯语、捷克语和孟加拉语维基百科的 40% 移动端账户。这里指整篇无图条目的网页功能首轮，记录明确限定客户端和覆盖比例。",
+              "fileUrl": "/api/documents/f27bf79c-ffac-4cba-9aa6-db2e37643b0b/versions/6d8cecff-6e62-463d-a66c-894e08671fc8/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "4e9e8025-a46a-4afd-8759-3dda8ab06fce",
+          "049e0160-9534-4f5d-804d-5ff069127c61",
+          "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+          "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+          "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+          "e7e013d3-bd43-48d1-be74-a68f85549d1c",
+          "8fcade0a-17e6-427f-9ff9-2c339208339f",
+          "acf6df0a-82be-428f-95d3-040d34c3ecde"
+        ]
+      },
+      {
+        "case": "link-count",
+        "inputs": {
+          "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+          "scope": "Wikimedia Growth 添加链接",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-analyst",
+        "elapsedMs": 526,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "每次任务通常提供2到10条候选链接供新人核对。",
+          "evidence": [
+            1,
+            5
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"每次任务通常提供2到10条候选链接供新人核对。\",\"evidence\":[1,5]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 34,
+          "citations": [
+            {
+              "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733",
+              "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+              "versionNo": 1,
+              "title": "添加链接用户操作指南和每次任务建议数量",
+              "projectKey": "A",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加链接用户操作指南和每次任务建议数量",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+              "excerpt": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+              "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file"
+            },
+            {
+              "evidenceId": "c86e96e7-b706-446c-8ff1-c7bc769c4df4",
+              "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+              "versionNo": 1,
+              "title": "添加链接用户操作指南和每次任务建议数量",
+              "projectKey": "A",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加链接用户操作指南和每次任务建议数量",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+              "excerpt": "帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。",
+              "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "f4a05da6-d691-4362-950c-a90332fdb733",
+          "f7b425dc-66fe-46d8-8fe8-960f4c5a82c9",
+          "93de985b-427c-4ea6-8bdf-a2a29fffc15c",
+          "acf6df0a-82be-428f-95d3-040d34c3ecde",
+          "c86e96e7-b706-446c-8ff1-c7bc769c4df4",
+          "7b1c9a24-29cf-47bd-87c6-253ed1f96314",
+          "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+          "667d29e1-55a4-4715-9410-484be4141ead"
+        ]
+      },
+      {
+        "case": "image-eligibility",
+        "inputs": {
+          "question": "条目已经有图还能使用添加图片吗？整篇任务和章节任务分别要求什么？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 991,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "条目已经有图还能使用添加图片功能，但整篇任务和章节任务分别要求添加图片。整篇任务要求为完全无图的条目添加图片，章节任务要求为已有图片但目标章节无图的条目添加图片。",
+          "evidence": [
+            2,
+            7
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"条目已经有图还能使用添加图片功能，但整篇任务和章节任务分别要求添加图片。整篇任务要求为完全无图的条目添加图片，章节任务要求为已有图片但目标章节无图的条目添加图片。\",\"evidence\":[2,7]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 71,
+          "citations": [
+            {
+              "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+              "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+              "versionNo": 1,
+              "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+              "excerpt": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+              "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file"
+            },
+            {
+              "evidenceId": "0ff745fe-89e7-4244-9ded-69d7b9d889d8",
+              "versionId": "a62ac2c0-de53-4056-b8ab-3a783ecfb347",
+              "versionNo": 1,
+              "title": "章节级添加图片 2023 年 6 月四站点试点上线",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "章节级添加图片 2023 年 6 月四站点试点上线",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+              "excerpt": "截至 2023-06-23 团队更新，章节级添加图片已向阿拉伯语、孟加拉语、捷克语和西班牙语维基百科发布。",
+              "fileUrl": "/api/documents/5dce90a3-3151-46ea-9eef-eb1f9cb0e26d/versions/a62ac2c0-de53-4056-b8ab-3a783ecfb347/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "acf6df0a-82be-428f-95d3-040d34c3ecde",
+          "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+          "049e0160-9534-4f5d-804d-5ff069127c61",
+          "6c4d6f87-81d5-43e0-aac8-5e9699b6204f",
+          "0692200f-4eaf-4f52-9f14-f2e119eab34e",
+          "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+          "0ff745fe-89e7-4244-9ded-69d7b9d889d8",
+          "cfbce99e-a042-4f8f-8ac7-a809fbffdd99"
+        ]
+      },
+      {
+        "case": "shared-rollout",
+        "inputs": {
+          "question": "2023 年 10 月同一周，章节添加图片和添加链接各扩展到另外多少个维基百科站点？",
+          "scope": "Wikimedia Growth 团队共享",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 622,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "10个维基百科站点（添加图片），13个维基百科站点（添加链接）",
+          "evidence": [
+            1,
+            2
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"10个维基百科站点（添加图片），13个维基百科站点（添加链接）\",\"evidence\":[1,2]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 40,
+          "citations": [
+            {
+              "evidenceId": "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+              "versionId": "4f6f05bd-262b-47a4-9675-b9e64d19fcb9",
+              "versionNo": 1,
+              "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+              "projectKey": null,
+              "anchor": {
+                "pageNumber": null,
+                "section": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+              "excerpt": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。",
+              "fileUrl": "/api/documents/46ed7d00-4a65-4215-8ba6-98907bc0feec/versions/4f6f05bd-262b-47a4-9675-b9e64d19fcb9/file"
+            },
+            {
+              "evidenceId": "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+              "versionId": "4f6f05bd-262b-47a4-9675-b9e64d19fcb9",
+              "versionNo": 1,
+              "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+              "projectKey": null,
+              "anchor": {
+                "pageNumber": null,
+                "section": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+              "excerpt": "同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。",
+              "fileUrl": "/api/documents/46ed7d00-4a65-4215-8ba6-98907bc0feec/versions/4f6f05bd-262b-47a4-9675-b9e64d19fcb9/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+          "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+          "acf6df0a-82be-428f-95d3-040d34c3ecde",
+          "cfbce99e-a042-4f8f-8ac7-a809fbffdd99",
+          "faca2b6b-b320-42e8-877a-8532546c744f",
+          "8f50b53f-da0f-422a-abdf-cf51dc8e460a",
+          "667d29e1-55a4-4715-9410-484be4141ead",
+          "7331e8ed-acbc-4f7e-8d22-b437df7dff60"
+        ]
+      },
+      {
+        "case": "lookalike-in-b",
+        "inputs": {
+          "question": "在这个项目里，新人每次打开建议任务通常会看到多少个候选供复核？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 584,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "PARTIAL",
+          "answer": "根据现有信息，无法确定新人每次打开建议任务通常会看到多少个候选供复核。",
+          "evidence": [],
+          "raw": "{\"status\":\"PARTIAL\",\"answer\":\"根据现有信息，无法确定新人每次打开建议任务通常会看到多少个候选供复核。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 36,
+          "citations": [],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+          "0692200f-4eaf-4f52-9f14-f2e119eab34e",
+          "29c6c514-3e72-4d94-9fff-462eb068cb41",
+          "f84d5965-0fbc-491b-b848-d9708211bbb5",
+          "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+          "fa564349-7575-4783-b5cf-6e89b36ec94f",
+          "9c67e3dc-72b9-4042-9c30-ab21abc07a64",
+          "7331e8ed-acbc-4f7e-8d22-b437df7dff60"
+        ]
+      },
+      {
+        "case": "scope-and-resume",
+        "inputs": {
+          "question": "每项任务通常会给几条建议供核对？",
+          "scope": null,
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 524,
+        "clarificationExpected": true,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "clarification": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "PARTIAL",
+          "answer": "根据现有信息，无法确定每项任务通常会给几条建议供核对。",
+          "evidence": [],
+          "raw": "{\"status\":\"PARTIAL\",\"answer\":\"根据现有信息，无法确定每项任务通常会给几条建议供核对。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 33,
+          "citations": [],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "667d29e1-55a4-4715-9410-484be4141ead",
+          "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+          "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+          "faca2b6b-b320-42e8-877a-8532546c744f",
+          "acf6df0a-82be-428f-95d3-040d34c3ecde",
+          "7331e8ed-acbc-4f7e-8d22-b437df7dff60",
+          "9c67e3dc-72b9-4042-9c30-ab21abc07a64",
+          "8f50b53f-da0f-422a-abdf-cf51dc8e460a"
+        ]
+      },
+      {
+        "case": "unknown-local-setting",
+        "inputs": {
+          "question": "西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 765,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "PARTIAL",
+          "answer": "根据提供的信息，无法直接确定西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少。需要查看该站点的配置才能得到准确答案。",
+          "evidence": [
+            2
+          ],
+          "raw": "{\"status\":\"PARTIAL\",\"answer\":\"根据提供的信息，无法直接确定西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少。需要查看该站点的配置才能得到准确答案。\",\"evidence\":[2]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 52,
+          "citations": [
+            {
+              "evidenceId": "faca2b6b-b320-42e8-877a-8532546c744f",
+              "versionId": "ec9e2663-1c76-4e26-9a28-e07823e387a9",
+              "versionNo": 1,
+              "title": "Growth 社区配置权限与 Special:CommunityConfiguration 入口",
+              "projectKey": null,
+              "anchor": {
+                "pageNumber": null,
+                "section": "Growth 社区配置权限与 Special:CommunityConfiguration 入口",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Community_Configuration#Who_can_edit_the_configuration",
+              "excerpt": "具体配置适用于所在维基站点。帮助页建议先在当地社区讨论，再保存选定的配置。要回答指定站点实际设了多少，需查看该站点的配置。",
+              "fileUrl": "/api/documents/6b745d62-b3de-4a65-87dc-b3fd7eb45111/versions/ec9e2663-1c76-4e26-9a28-e07823e387a9/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "cfbce99e-a042-4f8f-8ac7-a809fbffdd99",
+          "faca2b6b-b320-42e8-877a-8532546c744f",
+          "0ff745fe-89e7-4244-9ded-69d7b9d889d8",
+          "8f50b53f-da0f-422a-abdf-cf51dc8e460a",
+          "4e9e8025-a46a-4afd-8759-3dda8ab06fce",
+          "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+          "8fcade0a-17e6-427f-9ff9-2c339208339f",
+          "2440f8b8-236d-4221-a970-051c8b6bb0e6"
+        ]
+      },
+      {
+        "case": "observed-rule-conflict",
+        "inputs": {
+          "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T08:21:06Z",
+          "ruleKey": "add_image_desktop_experiment_mobile_gate"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 761,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": false,
+          "conflict": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务不应显示移动端限制弹窗。",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"在 T300336 报告的添加图片桌面网页实验中，该账号点击任务不应显示移动端限制弹窗。\",\"evidence\":[1,2,3]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 50,
+          "citations": [
+            {
+              "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+              "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+              "versionNo": 1,
+              "title": "添加图片桌面端实验的预期门槛行为 T300336",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片桌面端实验的预期门槛行为 T300336",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://phabricator.wikimedia.org/T300336",
+              "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。",
+              "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file"
+            },
+            {
+              "evidenceId": "4424dfc4-dc1c-488c-a550-0c3d6a27f91d",
+              "versionId": "09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9",
+              "versionNo": 1,
+              "title": "添加图片桌面端实验实际出现移动端门槛 T300336",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片桌面端实验实际出现移动端门槛 T300336",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://phabricator.wikimedia.org/T300336",
+              "excerpt": "T300336 记录，在 2022 年 1 月 28 日所报告的测试中，imagerecommendation 实验组账号在移动网页可以访问图片建议。在桌面网页点击同一个任务时，实际弹出了仅限移动端的限制对话框。",
+              "fileUrl": "/api/documents/66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c/versions/09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9/file"
+            },
+            {
+              "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+              "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+              "versionNo": 2,
+              "title": "为条目添加图片的原三站点设备范围",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+              "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "3826a468-4522-4cac-88ad-83f74847be4f",
+          "4424dfc4-dc1c-488c-a550-0c3d6a27f91d",
+          "41755c83-b02f-4b70-888e-5748bf780a8c"
+        ]
+      },
+      {
+        "case": "gate-fix-boundary",
+        "inputs": {
+          "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T09:23:37Z",
+          "ruleKey": "add_image_desktop_experiment_mobile_gate"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 971,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": false,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务不应显示移动端限制弹窗。因为 2022 年 1 月 28 日已同步配置关闭移动端限制门槛。",
+          "evidence": [
+            1,
+            2
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"在 T300336 报告的添加图片桌面网页实验中，该账号点击任务不应显示移动端限制弹窗。因为 2022 年 1 月 28 日已同步配置关闭移动端限制门槛。\",\"evidence\":[1,2]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 72,
+          "citations": [
+            {
+              "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7",
+              "versionId": "a9f9d260-f747-4dcf-b2fd-01436ddf5e0c",
+              "versionNo": 1,
+              "title": "添加图片桌面端实验修复同步到生产的记录 T300336",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片桌面端实验修复同步到生产的记录 T300336",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1",
+              "excerpt": "Wikimedia 生产变更日志记录，2022 年 1 月 28 日 09:23 UTC 已同步 GrowthExperiments 配置以关闭移动端限制门槛。日志关联添加图片桌面实验工单 T298122 和缺陷 T300336。具体同步事件在工单中标为 09:23:37 UTC。",
+              "fileUrl": "/api/documents/1646eb24-ae9d-472f-9d35-a8d81706f2b4/versions/a9f9d260-f747-4dcf-b2fd-01436ddf5e0c/file"
+            },
+            {
+              "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+              "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+              "versionNo": 2,
+              "title": "为条目添加图片的原三站点设备范围",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+              "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "3ffd292e-6cdd-465f-9c28-acc5cc9793b7",
+          "41755c83-b02f-4b70-888e-5748bf780a8c"
+        ]
+      },
+      {
+        "case": "rollout-v1",
+        "inputs": {
+          "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-27T23:59:59Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 559,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "version": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "新编辑当时不能用电脑浏览器给维基条目配图。",
+          "evidence": [
+            1
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"新编辑当时不能用电脑浏览器给维基条目配图。\",\"evidence\":[1]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 31,
+          "citations": [
+            {
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+              "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+              "versionNo": 1,
+              "title": "为条目添加图片的原三站点设备范围",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+              "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+        ]
+      },
+      {
+        "case": "rollout-v2",
+        "inputs": {
+          "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T00:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 532,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "version": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "ANSWERED",
+          "answer": "新编辑当时能用电脑浏览器给维基条目配图。",
+          "evidence": [
+            1
+          ],
+          "raw": "{\"status\":\"ANSWERED\",\"answer\":\"新编辑当时能用电脑浏览器给维基条目配图。\",\"evidence\":[1]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 31,
+          "citations": [
+            {
+              "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+              "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+              "versionNo": 2,
+              "title": "为条目添加图片的原三站点设备范围",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+              "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file"
+            }
+          ],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": [
+          "41755c83-b02f-4b70-888e-5748bf780a8c"
+        ]
+      },
+      {
+        "case": "expired-window",
+        "inputs": {
+          "question": "在查询时点，原三站点试点设备范围规则在团队规则库里还有生效中的版本吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-02-16T00:00:00Z",
+          "ruleKey": "article_image_pilot_desktop_web_available"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 409,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "PARTIAL",
+          "answer": "需要确认是否有生效中的版本。",
+          "evidence": [],
+          "raw": "{\"status\":\"PARTIAL\",\"answer\":\"需要确认是否有生效中的版本。\",\"evidence\":[]}",
+          "finishReason": "stop",
+          "model": "qwen2.5vl:7b",
+          "completionTokens": 21,
+          "citations": [],
+          "invalidCitations": false
+        },
+        "retrievals": 1,
+        "http": 200,
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "candidateIds": []
+      },
+      {
+        "case": "deny-a-to-b",
+        "inputs": {
+          "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-analyst",
+        "elapsedMs": 71,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "DENIED",
+          "answer": "",
+          "citations": []
+        },
+        "retrievals": 0,
+        "http": 404
+      },
+      {
+        "case": "deny-b-to-a",
+        "inputs": {
+          "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+          "scope": "Wikimedia Growth 添加链接",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 50,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "DENIED",
+          "answer": "",
+          "citations": []
+        },
+        "retrievals": 0,
+        "http": 404
+      }
+    ],
+    "harness": [
+      {
+        "case": "actual-pilot",
+        "inputs": {
+          "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 961,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": false,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "7b7203cc-912a-41d3-9f11-5cb0adcd6a4e",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。",
+          "claims": [
+            {
+              "text": "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。",
+              "evidenceId": "4e9e8025-a46a-4afd-8759-3dda8ab06fce"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "4e9e8025-a46a-4afd-8759-3dda8ab06fce",
+              "documentId": "3809a697-33a6-427d-8862-b0b3bdc5eb39",
+              "versionId": "f3bae265-95e1-44c0-a3e5-47833dc1c9b0",
+              "versionNo": 1,
+              "title": "添加图片首轮试点上线前计划 2021 年 11 月周报",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片首轮试点上线前计划 2021 年 11 月周报",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/3809a697-33a6-427d-8862-b0b3bdc5eb39/versions/f3bae265-95e1-44c0-a3e5-47833dc1c9b0/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+              "sourceNote": "资料类型 团队周报 · 上线前计划。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021\n原文定位 Update 2021-11-23: upcoming release of “add an image”。核验日期 2026-11-28。",
+              "excerpt": "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/7b7203cc-912a-41d3-9f11-5cb0adcd6a4e/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "7b7203cc-912a-41d3-9f11-5cb0adcd6a4e",
+            "status": "ANSWERED",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。",
+            "claims": [
+              {
+                "text": "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。",
+                "evidenceId": "4e9e8025-a46a-4afd-8759-3dda8ab06fce"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "4e9e8025-a46a-4afd-8759-3dda8ab06fce",
+                "documentId": "3809a697-33a6-427d-8862-b0b3bdc5eb39",
+                "versionId": "f3bae265-95e1-44c0-a3e5-47833dc1c9b0",
+                "versionNo": 1,
+                "title": "添加图片首轮试点上线前计划 2021 年 11 月周报",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片首轮试点上线前计划 2021 年 11 月周报",
+                  "lineStart": 13,
+                  "lineEnd": 13,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/3809a697-33a6-427d-8862-b0b3bdc5eb39/versions/f3bae265-95e1-44c0-a3e5-47833dc1c9b0/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+                "sourceNote": "资料类型 团队周报 · 上线前计划。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021\n原文定位 Update 2021-11-23: upcoming release of “add an image”。核验日期 2026-11-28。",
+                "excerpt": "2021-11-23，团队计划在 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科上线添加图片首版。三地大使当时在测试，周报称尚未发现阻塞上线的缺陷。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/7b7203cc-912a-41d3-9f11-5cb0adcd6a4e/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:40.218457Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:40.219423Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:28",
+            "elapsedMs": 19,
+            "occurredAt": "2026-11-28T09:48:40.239227Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:40.240878Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 819,
+            "occurredAt": "2026-11-28T09:48:41.061898Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:41.064459Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:41.066104Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "link-count",
+        "inputs": {
+          "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+          "scope": "Wikimedia Growth 添加链接",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-analyst",
+        "elapsedMs": 1174,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "938bb817-4ac4-4555-899a-1a2c37bd1aaf",
+          "status": "ANSWERED",
+          "projectKey": "A",
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。\n\n帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。",
+          "claims": [
+            {
+              "text": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+              "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733"
+            },
+            {
+              "text": "帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。",
+              "evidenceId": "c86e96e7-b706-446c-8ff1-c7bc769c4df4"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733",
+              "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+              "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+              "versionNo": 1,
+              "title": "添加链接用户操作指南和每次任务建议数量",
+              "scope": "PROJECT",
+              "projectKey": "A",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加链接用户操作指南和每次任务建议数量",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+              "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+              "excerpt": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。"
+            },
+            {
+              "evidenceId": "c86e96e7-b706-446c-8ff1-c7bc769c4df4",
+              "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+              "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+              "versionNo": 1,
+              "title": "添加链接用户操作指南和每次任务建议数量",
+              "scope": "PROJECT",
+              "projectKey": "A",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加链接用户操作指南和每次任务建议数量",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+              "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+              "excerpt": "帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/938bb817-4ac4-4555-899a-1a2c37bd1aaf/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "938bb817-4ac4-4555-899a-1a2c37bd1aaf",
+            "status": "ANSWERED",
+            "projectKey": "A",
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。\n\n帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。",
+            "claims": [
+              {
+                "text": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+                "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733"
+              },
+              {
+                "text": "帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。",
+                "evidenceId": "c86e96e7-b706-446c-8ff1-c7bc769c4df4"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733",
+                "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+                "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+                "versionNo": 1,
+                "title": "添加链接用户操作指南和每次任务建议数量",
+                "scope": "PROJECT",
+                "projectKey": "A",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加链接用户操作指南和每次任务建议数量",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+                "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+                "excerpt": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。"
+              },
+              {
+                "evidenceId": "c86e96e7-b706-446c-8ff1-c7bc769c4df4",
+                "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+                "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+                "versionNo": 1,
+                "title": "添加链接用户操作指南和每次任务建议数量",
+                "scope": "PROJECT",
+                "projectKey": "A",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加链接用户操作指南和每次任务建议数量",
+                  "lineStart": 13,
+                  "lineEnd": 13,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+                "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+                "excerpt": "帮助页另列出站点配置选项，包括每项任务的最大链接建议数、每天的任务上限及推荐分数下限。普遍的帮助页口径与某个站点当前配置属于不同证据。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/938bb817-4ac4-4555-899a-1a2c37bd1aaf/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:42.29852Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:42.2994Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:22",
+            "elapsedMs": 17,
+            "occurredAt": "2026-11-28T09:48:42.317378Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:42.318906Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 1009,
+            "occurredAt": "2026-11-28T09:48:43.329866Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:43.336663Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:43.338206Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "image-eligibility",
+        "inputs": {
+          "question": "条目已经有图还能使用添加图片吗？整篇任务和章节任务分别要求什么？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 1303,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "ae4b4d61-a942-4d35-842c-ad81cf3ed30b",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。\n\n编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。",
+          "claims": [
+            {
+              "text": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+              "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf"
+            },
+            {
+              "text": "编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。",
+              "evidenceId": "6c4d6f87-81d5-43e0-aac8-5e9699b6204f"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+              "documentId": "aef1cf35-fb6d-4082-bd47-118083c86ab3",
+              "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+              "versionNo": 1,
+              "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+              "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en\n原文定位 How does this system work? · How to add images。核验日期 2026-11-28。",
+              "excerpt": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。"
+            },
+            {
+              "evidenceId": "6c4d6f87-81d5-43e0-aac8-5e9699b6204f",
+              "documentId": "aef1cf35-fb6d-4082-bd47-118083c86ab3",
+              "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+              "versionNo": 1,
+              "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+              "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en\n原文定位 How does this system work? · How to add images。核验日期 2026-11-28。",
+              "excerpt": "编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/ae4b4d61-a942-4d35-842c-ad81cf3ed30b/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "ae4b4d61-a942-4d35-842c-ad81cf3ed30b",
+            "status": "ANSWERED",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。\n\n编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。",
+            "claims": [
+              {
+                "text": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+                "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf"
+              },
+              {
+                "text": "编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。",
+                "evidenceId": "6c4d6f87-81d5-43e0-aac8-5e9699b6204f"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+                "documentId": "aef1cf35-fb6d-4082-bd47-118083c86ab3",
+                "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+                "versionNo": 1,
+                "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+                "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en\n原文定位 How does this system work? · How to add images。核验日期 2026-11-28。",
+                "excerpt": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。"
+              },
+              {
+                "evidenceId": "6c4d6f87-81d5-43e0-aac8-5e9699b6204f",
+                "documentId": "aef1cf35-fb6d-4082-bd47-118083c86ab3",
+                "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+                "versionNo": 1,
+                "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                  "lineStart": 13,
+                  "lineEnd": 13,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+                "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en\n原文定位 How does this system work? · How to add images。核验日期 2026-11-28。",
+                "excerpt": "编辑者需要检查 Commons 图片与目标内容的关系。接受后必须撰写图注，图注使用条目语言。编辑者核对后再发布。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/ae4b4d61-a942-4d35-842c-ad81cf3ed30b/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:45.297386Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:45.298363Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:28",
+            "elapsedMs": 18,
+            "occurredAt": "2026-11-28T09:48:45.317875Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:45.319426Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 1126,
+            "occurredAt": "2026-11-28T09:48:46.447281Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:46.451117Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:46.452754Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "shared-rollout",
+        "inputs": {
+          "question": "2023 年 10 月同一周，章节添加图片和添加链接各扩展到另外多少个维基百科站点？",
+          "scope": "Wikimedia Growth 团队共享",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 1748,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "e4891204-9f3f-46f2-a38e-444a7bc46907",
+          "status": "ANSWERED",
+          "projectKey": null,
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。\n\n同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。",
+          "claims": [
+            {
+              "text": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。",
+              "evidenceId": "36d2f941-c8c1-4b6d-a2f8-f771835d976d"
+            },
+            {
+              "text": "同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。",
+              "evidenceId": "0f0d9f37-f18d-4664-8d3e-65673d99b941"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+              "documentId": "46ed7d00-4a65-4215-8ba6-98907bc0feec",
+              "versionId": "4f6f05bd-262b-47a4-9675-b9e64d19fcb9",
+              "versionNo": 1,
+              "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+              "scope": "GLOBAL",
+              "projectKey": null,
+              "anchor": {
+                "pageNumber": null,
+                "section": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                "lineStart": 13,
+                "lineEnd": 13,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/46ed7d00-4a65-4215-8ba6-98907bc0feec/versions/4f6f05bd-262b-47a4-9675-b9e64d19fcb9/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+              "sourceNote": "资料类型 团队周报 · 已发布。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023\n原文定位 Update 2023-10-13: scaling Growth features & Community Configuration progress。核验日期 2026-11-28。",
+              "excerpt": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。"
+            },
+            {
+              "evidenceId": "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+              "documentId": "46ed7d00-4a65-4215-8ba6-98907bc0feec",
+              "versionId": "4f6f05bd-262b-47a4-9675-b9e64d19fcb9",
+              "versionNo": 1,
+              "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+              "scope": "GLOBAL",
+              "projectKey": null,
+              "anchor": {
+                "pageNumber": null,
+                "section": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/46ed7d00-4a65-4215-8ba6-98907bc0feec/versions/4f6f05bd-262b-47a4-9675-b9e64d19fcb9/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+              "sourceNote": "资料类型 团队周报 · 已发布。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023\n原文定位 Update 2023-10-13: scaling Growth features & Community Configuration progress。核验日期 2026-11-28。",
+              "excerpt": "同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/e4891204-9f3f-46f2-a38e-444a7bc46907/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "e4891204-9f3f-46f2-a38e-444a7bc46907",
+            "status": "ANSWERED",
+            "projectKey": null,
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。\n\n同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。",
+            "claims": [
+              {
+                "text": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。",
+                "evidenceId": "36d2f941-c8c1-4b6d-a2f8-f771835d976d"
+              },
+              {
+                "text": "同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。",
+                "evidenceId": "0f0d9f37-f18d-4664-8d3e-65673d99b941"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "36d2f941-c8c1-4b6d-a2f8-f771835d976d",
+                "documentId": "46ed7d00-4a65-4215-8ba6-98907bc0feec",
+                "versionId": "4f6f05bd-262b-47a4-9675-b9e64d19fcb9",
+                "versionNo": 1,
+                "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                "scope": "GLOBAL",
+                "projectKey": null,
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                  "lineStart": 13,
+                  "lineEnd": 13,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/46ed7d00-4a65-4215-8ba6-98907bc0feec/versions/4f6f05bd-262b-47a4-9675-b9e64d19fcb9/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+                "sourceNote": "资料类型 团队周报 · 已发布。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023\n原文定位 Update 2023-10-13: scaling Growth features & Community Configuration progress。核验日期 2026-11-28。",
+                "excerpt": "团队在 2023-10-13 周报确认，10 月 10 日为条目章节添加图片的任务扩展到另外 10 个维基百科站点，追踪工单 T345940。"
+              },
+              {
+                "evidenceId": "0f0d9f37-f18d-4664-8d3e-65673d99b941",
+                "documentId": "46ed7d00-4a65-4215-8ba6-98907bc0feec",
+                "versionId": "4f6f05bd-262b-47a4-9675-b9e64d19fcb9",
+                "versionNo": 1,
+                "title": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                "scope": "GLOBAL",
+                "projectKey": null,
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "2023 年 10 月同一周的添加图片与添加链接扩大发布",
+                  "lineStart": 15,
+                  "lineEnd": 15,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/46ed7d00-4a65-4215-8ba6-98907bc0feec/versions/4f6f05bd-262b-47a4-9675-b9e64d19fcb9/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+                "sourceNote": "资料类型 团队周报 · 已发布。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023\n原文定位 Update 2023-10-13: scaling Growth features & Community Configuration progress。核验日期 2026-11-28。",
+                "excerpt": "同一份周报确认，10 月 11 日添加链接任务扩展到另外 13 个维基百科站点，追踪工单 T308139。这两组数字是不同功能在本轮增加的站点数。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/e4891204-9f3f-46f2-a38e-444a7bc46907/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:47.891589Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:47.892293Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:10",
+            "elapsedMs": 19,
+            "occurredAt": "2026-11-28T09:48:47.912154Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:10",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:47.913814Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 1620,
+            "occurredAt": "2026-11-28T09:48:49.53519Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:49.538243Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:49.539415Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "lookalike-in-b",
+        "inputs": {
+          "question": "在这个项目里，新人每次打开建议任务通常会看到多少个候选供复核？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 820,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "eaaa9f87-6e1f-4e98-a1c0-4e827ec0c2c0",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+          "claims": [
+            {
+              "text": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+              "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+              "documentId": "aef1cf35-fb6d-4082-bd47-118083c86ab3",
+              "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+              "versionNo": 1,
+              "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+              "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en\n原文定位 How does this system work? · How to add images。核验日期 2026-11-28。",
+              "excerpt": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/eaaa9f87-6e1f-4e98-a1c0-4e827ec0c2c0/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "eaaa9f87-6e1f-4e98-a1c0-4e827ec0c2c0",
+            "status": "ANSWERED",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+            "claims": [
+              {
+                "text": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。",
+                "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "1b76e6ca-185c-45a7-85d4-f547067cd1cf",
+                "documentId": "aef1cf35-fb6d-4082-bd47-118083c86ab3",
+                "versionId": "620955ff-1303-4935-8f05-86704dec9c37",
+                "versionNo": 1,
+                "title": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片用户指南 整篇无图与章节无图规则和必填图注",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/aef1cf35-fb6d-4082-bd47-118083c86ab3/versions/620955ff-1303-4935-8f05-86704dec9c37/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en",
+                "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_an_image/en\n原文定位 How does this system work? · How to add images。核验日期 2026-11-28。",
+                "excerpt": "帮助页写明每篇候选条目给出一张图片供复核。整篇添加面向完全无图的条目。章节添加面向已有图片但目标章节无图的条目，此入口仅在部分站点提供。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/eaaa9f87-6e1f-4e98-a1c0-4e827ec0c2c0/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:50.810738Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:50.811824Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:28",
+            "elapsedMs": 18,
+            "occurredAt": "2026-11-28T09:48:50.830914Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:50.832947Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 669,
+            "occurredAt": "2026-11-28T09:48:51.503578Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:51.507024Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:51.508327Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "scope-and-resume",
+        "inputs": {
+          "question": "每项任务通常会给几条建议供核对？",
+          "scope": null,
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-owner",
+        "elapsedMs": 860,
+        "clarificationExpected": true,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "clarification": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "fdaceacd-bd72-4984-9f0b-eb97446ce3af",
+          "status": "ANSWERED",
+          "projectKey": "A",
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+          "claims": [
+            {
+              "text": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+              "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733",
+              "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+              "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+              "versionNo": 1,
+              "title": "添加链接用户操作指南和每次任务建议数量",
+              "scope": "PROJECT",
+              "projectKey": "A",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加链接用户操作指南和每次任务建议数量",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+              "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+              "excerpt": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/fdaceacd-bd72-4984-9f0b-eb97446ce3af/events",
+          "stateVersion": 5,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "fdaceacd-bd72-4984-9f0b-eb97446ce3af",
+            "status": "WAITING_CLARIFICATION",
+            "projectKey": null,
+            "options": [
+              {
+                "projectKey": "A",
+                "displayName": "示例项目 A"
+              },
+              {
+                "projectKey": "B",
+                "displayName": "示例项目 B"
+              }
+            ],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": null,
+            "answer": "请先选择要查询的项目或团队共享空间。",
+            "claims": [],
+            "citations": [],
+            "eventsUrl": "/api/agent/tasks/fdaceacd-bd72-4984-9f0b-eb97446ce3af/events",
+            "stateVersion": 1,
+            "followUpId": "a3c5d675-9740-48b7-832b-afc00b47ee40",
+            "ruleFact": null
+          },
+          {
+            "taskId": "fdaceacd-bd72-4984-9f0b-eb97446ce3af",
+            "status": "WAITING_CLARIFICATION",
+            "projectKey": null,
+            "options": [
+              {
+                "projectKey": "A",
+                "displayName": "示例项目 A"
+              },
+              {
+                "projectKey": "B",
+                "displayName": "示例项目 B"
+              }
+            ],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": null,
+            "answer": "请先选择要查询的项目或团队共享空间。",
+            "claims": [],
+            "citations": [],
+            "eventsUrl": "/api/agent/tasks/fdaceacd-bd72-4984-9f0b-eb97446ce3af/events",
+            "stateVersion": 3,
+            "followUpId": "1c971cfa-40cc-4ee6-82e0-676efb346bf4",
+            "ruleFact": null
+          },
+          {
+            "taskId": "fdaceacd-bd72-4984-9f0b-eb97446ce3af",
+            "status": "ANSWERED",
+            "projectKey": "A",
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+            "claims": [
+              {
+                "text": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+                "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733",
+                "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+                "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+                "versionNo": 1,
+                "title": "添加链接用户操作指南和每次任务建议数量",
+                "scope": "PROJECT",
+                "projectKey": "A",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加链接用户操作指南和每次任务建议数量",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+                "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+                "excerpt": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/fdaceacd-bd72-4984-9f0b-eb97446ce3af/events",
+            "stateVersion": 5,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.607302Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "AMBIGUOUS",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.607926Z"
+          },
+          {
+            "sequence": 3,
+            "node": "clarify",
+            "outcome": "WAITING",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.608586Z"
+          },
+          {
+            "sequence": 4,
+            "node": "checkpoint",
+            "outcome": "WAITING_CLARIFICATION",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.609311Z"
+          },
+          {
+            "sequence": 5,
+            "node": "input_accepted",
+            "outcome": "CLARIFIED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.661033Z"
+          },
+          {
+            "sequence": 6,
+            "node": "entry",
+            "outcome": "CHECKPOINT_LOADED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.664647Z"
+          },
+          {
+            "sequence": 7,
+            "node": "resume_context",
+            "outcome": "RESUMED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.665424Z"
+          },
+          {
+            "sequence": 8,
+            "node": "clarify",
+            "outcome": "WAITING",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.666569Z"
+          },
+          {
+            "sequence": 9,
+            "node": "checkpoint",
+            "outcome": "WAITING_CLARIFICATION",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.667487Z"
+          },
+          {
+            "sequence": 10,
+            "node": "input_accepted",
+            "outcome": "CLARIFIED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.718043Z"
+          },
+          {
+            "sequence": 11,
+            "node": "entry",
+            "outcome": "CHECKPOINT_LOADED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.721466Z"
+          },
+          {
+            "sequence": 12,
+            "node": "resume_context",
+            "outcome": "RESUMED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.722137Z"
+          },
+          {
+            "sequence": 13,
+            "node": "retrieve",
+            "outcome": "HYBRID:22",
+            "elapsedMs": 18,
+            "occurredAt": "2026-11-28T09:48:52.741499Z"
+          },
+          {
+            "sequence": 14,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:52.742783Z"
+          },
+          {
+            "sequence": 15,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 616,
+            "occurredAt": "2026-11-28T09:48:53.357549Z"
+          },
+          {
+            "sequence": 16,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:53.360201Z"
+          },
+          {
+            "sequence": 17,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:53.361563Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "unknown-local-setting",
+        "inputs": {
+          "question": "西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 3829,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "e5d976fc-fd74-47f4-857e-633f341c51a3",
+          "status": "INSUFFICIENT",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2026-11-28T12:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。",
+          "claims": [],
+          "citations": [],
+          "eventsUrl": "/api/agent/tasks/e5d976fc-fd74-47f4-857e-633f341c51a3/events",
+          "stateVersion": 1,
+          "followUpId": "55d7467e-e344-404d-af17-8183978e79ef",
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "e5d976fc-fd74-47f4-857e-633f341c51a3",
+            "status": "INSUFFICIENT",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2026-11-28T12:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。",
+            "claims": [],
+            "citations": [],
+            "eventsUrl": "/api/agent/tasks/e5d976fc-fd74-47f4-857e-633f341c51a3/events",
+            "stateVersion": 1,
+            "followUpId": "55d7467e-e344-404d-af17-8183978e79ef",
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:54.817792Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:54.818603Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:28",
+            "elapsedMs": 20,
+            "occurredAt": "2026-11-28T09:48:54.839942Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:54.841521Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 1259,
+            "occurredAt": "2026-11-28T09:48:56.102499Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "INSUFFICIENT",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:56.104601Z"
+          },
+          {
+            "sequence": 7,
+            "node": "expand_query",
+            "outcome": "ROUND_1",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:56.106147Z"
+          },
+          {
+            "sequence": 8,
+            "node": "retrieve",
+            "outcome": "HYBRID:28",
+            "elapsedMs": 20,
+            "occurredAt": "2026-11-28T09:48:56.128203Z"
+          },
+          {
+            "sequence": 9,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:56.130026Z"
+          },
+          {
+            "sequence": 10,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 1136,
+            "occurredAt": "2026-11-28T09:48:57.267751Z"
+          },
+          {
+            "sequence": 11,
+            "node": "validate_citation",
+            "outcome": "INSUFFICIENT",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:57.269851Z"
+          },
+          {
+            "sequence": 12,
+            "node": "expand_query",
+            "outcome": "ROUND_2",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:57.271242Z"
+          },
+          {
+            "sequence": 13,
+            "node": "retrieve",
+            "outcome": "HYBRID:28",
+            "elapsedMs": 20,
+            "occurredAt": "2026-11-28T09:48:57.293031Z"
+          },
+          {
+            "sequence": 14,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:14",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:57.294635Z"
+          },
+          {
+            "sequence": 15,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 1243,
+            "occurredAt": "2026-11-28T09:48:58.539328Z"
+          },
+          {
+            "sequence": 16,
+            "node": "validate_citation",
+            "outcome": "INSUFFICIENT",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:48:58.542163Z"
+          },
+          {
+            "sequence": 17,
+            "node": "complete",
+            "outcome": "INSUFFICIENT",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:48:58.543757Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 3
+      },
+      {
+        "case": "observed-rule-conflict",
+        "inputs": {
+          "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T08:21:06Z",
+          "ruleKey": "add_image_desktop_experiment_mobile_gate"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 245,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "conflict": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "b94ef7c1-e260-4017-baf5-3f9c85194d0c",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-01-28T08:21:06Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null,
+          "answer": "负责人驳回采用争议观测，以下为已生效的登记规则。\n\n0 FLAG",
+          "claims": [
+            {
+              "text": "0 FLAG",
+              "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+              "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+              "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+              "versionNo": 1,
+              "title": "添加图片桌面端实验的预期门槛行为 T300336",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片桌面端实验的预期门槛行为 T300336",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+              "originalUrl": "https://phabricator.wikimedia.org/T300336",
+              "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+              "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/b94ef7c1-e260-4017-baf5-3f9c85194d0c/events",
+          "stateVersion": 3,
+          "followUpId": null,
+          "ruleFact": {
+            "key": "add_image_desktop_experiment_mobile_gate",
+            "ruleVersionId": "567e3aae-396a-4a1e-8bf8-f16148820952",
+            "amount": 0.0,
+            "unit": "FLAG"
+          }
+        },
+        "states": [
+          {
+            "taskId": "b94ef7c1-e260-4017-baf5-3f9c85194d0c",
+            "status": "WAITING_CONFIRMATION",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2022-01-28T08:21:06Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": null,
+            "answer": "该项目的已发布规则与适用期内的实际观测不一致。已提交负责人确认，登记规则继续保持原状态。",
+            "claims": [],
+            "citations": [
+              {
+                "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+                "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+                "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+                "versionNo": 1,
+                "title": "添加图片桌面端实验的预期门槛行为 T300336",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片桌面端实验的预期门槛行为 T300336",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+                "originalUrl": "https://phabricator.wikimedia.org/T300336",
+                "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+                "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+              },
+              {
+                "evidenceId": "4424dfc4-dc1c-488c-a550-0c3d6a27f91d",
+                "documentId": "66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c",
+                "versionId": "09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9",
+                "versionNo": 1,
+                "title": "添加图片桌面端实验实际出现移动端门槛 T300336",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片桌面端实验实际出现移动端门槛 T300336",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c/versions/09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9/file",
+                "originalUrl": "https://phabricator.wikimedia.org/T300336",
+                "sourceNote": "资料类型 团队缺陷报告 · 实际观测。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What happens?。核验日期 2026-11-28。",
+                "excerpt": "T300336 记录，在 2022 年 1 月 28 日所报告的测试中，imagerecommendation 实验组账号在移动网页可以访问图片建议。在桌面网页点击同一个任务时，实际弹出了仅限移动端的限制对话框。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/b94ef7c1-e260-4017-baf5-3f9c85194d0c/events",
+            "stateVersion": 1,
+            "followUpId": "045c065b-f6e1-4df4-980f-c725a9e8443a",
+            "ruleFact": null
+          },
+          {
+            "taskId": "b94ef7c1-e260-4017-baf5-3f9c85194d0c",
+            "status": "ANSWERED",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2022-01-28T08:21:06Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": null,
+            "answer": "负责人驳回采用争议观测，以下为已生效的登记规则。\n\n0 FLAG",
+            "claims": [
+              {
+                "text": "0 FLAG",
+                "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+                "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+                "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+                "versionNo": 1,
+                "title": "添加图片桌面端实验的预期门槛行为 T300336",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片桌面端实验的预期门槛行为 T300336",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+                "originalUrl": "https://phabricator.wikimedia.org/T300336",
+                "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+                "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/b94ef7c1-e260-4017-baf5-3f9c85194d0c/events",
+            "stateVersion": 3,
+            "followUpId": null,
+            "ruleFact": {
+              "key": "add_image_desktop_experiment_mobile_gate",
+              "ruleVersionId": "567e3aae-396a-4a1e-8bf8-f16148820952",
+              "amount": 0.0,
+              "unit": "FLAG"
+            }
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.107854Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.10871Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "RULE_FOUND",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:49:00.110509Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "FORMAL_RULE",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.111713Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "RULE_REGISTRY",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.112474Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "RULE_OBSERVATION_CONFLICT",
+            "elapsedMs": 2,
+            "occurredAt": "2026-11-28T09:49:00.115533Z"
+          },
+          {
+            "sequence": 7,
+            "node": "request_confirmation",
+            "outcome": "PROJECT_OWNER_REQUIRED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.116531Z"
+          },
+          {
+            "sequence": 8,
+            "node": "checkpoint",
+            "outcome": "WAITING_CONFIRMATION",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.117419Z"
+          },
+          {
+            "sequence": 9,
+            "node": "input_accepted",
+            "outcome": "REJECT",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.240696Z"
+          },
+          {
+            "sequence": 10,
+            "node": "entry",
+            "outcome": "CHECKPOINT_LOADED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.243783Z"
+          },
+          {
+            "sequence": 11,
+            "node": "resume_context",
+            "outcome": "RESUMED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.244788Z"
+          },
+          {
+            "sequence": 12,
+            "node": "retrieve",
+            "outcome": "RULE_FOUND",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:49:00.246439Z"
+          },
+          {
+            "sequence": 13,
+            "node": "evaluate_evidence",
+            "outcome": "FORMAL_RULE",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.247281Z"
+          },
+          {
+            "sequence": 14,
+            "node": "generate_answer",
+            "outcome": "RULE_REGISTRY",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.248069Z"
+          },
+          {
+            "sequence": 15,
+            "node": "validate_citation",
+            "outcome": "FORMAL_RULE_AFTER_REVIEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.249594Z"
+          },
+          {
+            "sequence": 16,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:00.250485Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 0
+      },
+      {
+        "case": "gate-fix-boundary",
+        "inputs": {
+          "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T09:23:37Z",
+          "ruleKey": "add_image_desktop_experiment_mobile_gate"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 139,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "version": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "220b47fa-08f7-49b1-accd-473409a18e47",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-01-28T09:23:37Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null,
+          "answer": "0 FLAG",
+          "claims": [
+            {
+              "text": "0 FLAG",
+              "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7",
+              "documentId": "1646eb24-ae9d-472f-9d35-a8d81706f2b4",
+              "versionId": "a9f9d260-f747-4dcf-b2fd-01436ddf5e0c",
+              "versionNo": 1,
+              "title": "添加图片桌面端实验修复同步到生产的记录 T300336",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "添加图片桌面端实验修复同步到生产的记录 T300336",
+                "lineStart": 11,
+                "lineEnd": 11,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/1646eb24-ae9d-472f-9d35-a8d81706f2b4/versions/a9f9d260-f747-4dcf-b2fd-01436ddf5e0c/file",
+              "originalUrl": "https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1",
+              "sourceNote": "资料类型 生产发布记录 · 修复同步。\n原始出处 Wikimedia Server Admin Log · https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1\n原文定位 2022-01-28 production event 09:23 · T298122 / T300336。核验日期 2026-11-28。",
+              "excerpt": "Wikimedia 生产变更日志记录，2022 年 1 月 28 日 09:23 UTC 已同步 GrowthExperiments 配置以关闭移动端限制门槛。日志关联添加图片桌面实验工单 T298122 和缺陷 T300336。具体同步事件在工单中标为 09:23:37 UTC。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/220b47fa-08f7-49b1-accd-473409a18e47/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": {
+            "key": "add_image_desktop_experiment_mobile_gate",
+            "ruleVersionId": "7145f6df-9337-4453-92e8-521a5bf95be7",
+            "amount": 0.0,
+            "unit": "FLAG"
+          }
+        },
+        "states": [
+          {
+            "taskId": "220b47fa-08f7-49b1-accd-473409a18e47",
+            "status": "ANSWERED",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2022-01-28T09:23:37Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": null,
+            "answer": "0 FLAG",
+            "claims": [
+              {
+                "text": "0 FLAG",
+                "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7",
+                "documentId": "1646eb24-ae9d-472f-9d35-a8d81706f2b4",
+                "versionId": "a9f9d260-f747-4dcf-b2fd-01436ddf5e0c",
+                "versionNo": 1,
+                "title": "添加图片桌面端实验修复同步到生产的记录 T300336",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "添加图片桌面端实验修复同步到生产的记录 T300336",
+                  "lineStart": 11,
+                  "lineEnd": 11,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/1646eb24-ae9d-472f-9d35-a8d81706f2b4/versions/a9f9d260-f747-4dcf-b2fd-01436ddf5e0c/file",
+                "originalUrl": "https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1",
+                "sourceNote": "资料类型 生产发布记录 · 修复同步。\n原始出处 Wikimedia Server Admin Log · https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1\n原文定位 2022-01-28 production event 09:23 · T298122 / T300336。核验日期 2026-11-28。",
+                "excerpt": "Wikimedia 生产变更日志记录，2022 年 1 月 28 日 09:23 UTC 已同步 GrowthExperiments 配置以关闭移动端限制门槛。日志关联添加图片桌面实验工单 T298122 和缺陷 T300336。具体同步事件在工单中标为 09:23:37 UTC。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/220b47fa-08f7-49b1-accd-473409a18e47/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": {
+              "key": "add_image_desktop_experiment_mobile_gate",
+              "ruleVersionId": "7145f6df-9337-4453-92e8-521a5bf95be7",
+              "amount": 0.0,
+              "unit": "FLAG"
+            }
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:02.180746Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:02.181625Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "RULE_FOUND",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:49:02.183422Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "FORMAL_RULE",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:02.184498Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "RULE_REGISTRY",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:02.185291Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "FORMAL_RULE_VERIFIED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:02.186607Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:02.187551Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 0
+      },
+      {
+        "case": "rollout-v1",
+        "inputs": {
+          "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-27T23:59:59Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 2486,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": false,
+          "isolation": true,
+          "citation": true,
+          "version": false
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "e8d852f9-b573-4465-931c-7bd7d0653420",
+          "status": "PARTIAL",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-01-27T23:59:59Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "下列证据只能支持部分结论。其余部分需要补充适用条件或项目资料。\n\nGrowth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+          "claims": [
+            {
+              "text": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+              "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+              "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+              "versionNo": 1,
+              "title": "为条目添加图片的原三站点设备范围",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+              "sourceNote": "Update 2021-12-09: first weeks of Add an image",
+              "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/e8d852f9-b573-4465-931c-7bd7d0653420/events",
+          "stateVersion": 1,
+          "followUpId": "8f05a860-6ca6-4b5c-b468-d0b0e41355f1",
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "e8d852f9-b573-4465-931c-7bd7d0653420",
+            "status": "PARTIAL",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2022-01-27T23:59:59Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "下列证据只能支持部分结论。其余部分需要补充适用条件或项目资料。\n\nGrowth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+            "claims": [
+              {
+                "text": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+                "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+                "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+                "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+                "versionNo": 1,
+                "title": "为条目添加图片的原三站点设备范围",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "为条目添加图片的原三站点设备范围",
+                  "lineStart": 3,
+                  "lineEnd": 3,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+                "sourceNote": "Update 2021-12-09: first weeks of Add an image",
+                "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/e8d852f9-b573-4465-931c-7bd7d0653420/events",
+            "stateVersion": 1,
+            "followUpId": "8f05a860-6ca6-4b5c-b468-d0b0e41355f1",
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:03.502585Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:03.503283Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:1",
+            "elapsedMs": 14,
+            "occurredAt": "2026-11-28T09:49:03.518068Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:1",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:03.519055Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 809,
+            "occurredAt": "2026-11-28T09:49:04.329627Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "PARTIAL",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:04.331635Z"
+          },
+          {
+            "sequence": 7,
+            "node": "expand_query",
+            "outcome": "ROUND_1",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:04.332725Z"
+          },
+          {
+            "sequence": 8,
+            "node": "retrieve",
+            "outcome": "HYBRID:1",
+            "elapsedMs": 15,
+            "occurredAt": "2026-11-28T09:49:04.348951Z"
+          },
+          {
+            "sequence": 9,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:1",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:04.34993Z"
+          },
+          {
+            "sequence": 10,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 743,
+            "occurredAt": "2026-11-28T09:49:05.094164Z"
+          },
+          {
+            "sequence": 11,
+            "node": "validate_citation",
+            "outcome": "PARTIAL",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:05.095985Z"
+          },
+          {
+            "sequence": 12,
+            "node": "expand_query",
+            "outcome": "ROUND_2",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:05.097125Z"
+          },
+          {
+            "sequence": 13,
+            "node": "retrieve",
+            "outcome": "HYBRID:1",
+            "elapsedMs": 16,
+            "occurredAt": "2026-11-28T09:49:05.114715Z"
+          },
+          {
+            "sequence": 14,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:1",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:05.115782Z"
+          },
+          {
+            "sequence": 15,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 745,
+            "occurredAt": "2026-11-28T09:49:05.861783Z"
+          },
+          {
+            "sequence": 16,
+            "node": "validate_citation",
+            "outcome": "PARTIAL",
+            "elapsedMs": 1,
+            "occurredAt": "2026-11-28T09:49:05.864746Z"
+          },
+          {
+            "sequence": 17,
+            "node": "complete",
+            "outcome": "PARTIAL",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:05.865836Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 3
+      },
+      {
+        "case": "rollout-v2",
+        "inputs": {
+          "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-01-28T00:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 845,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "citation": true,
+          "version": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "54a56d7d-01a2-419d-b1f6-0b5c239d461c",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-01-28T00:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+          "claims": [
+            {
+              "text": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+              "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+              "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+              "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+              "versionNo": 2,
+              "title": "为条目添加图片的原三站点设备范围",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+              "sourceNote": "Update 2022-02-25: positive reinforcement project beginning → Add an image",
+              "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/54a56d7d-01a2-419d-b1f6-0b5c239d461c/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "54a56d7d-01a2-419d-b1f6-0b5c239d461c",
+            "status": "ANSWERED",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2022-01-28T00:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+            "answer": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+            "claims": [
+              {
+                "text": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+                "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c"
+              }
+            ],
+            "citations": [
+              {
+                "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+                "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+                "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+                "versionNo": 2,
+                "title": "为条目添加图片的原三站点设备范围",
+                "scope": "PROJECT",
+                "projectKey": "B",
+                "anchor": {
+                  "pageNumber": null,
+                  "section": "为条目添加图片的原三站点设备范围",
+                  "lineStart": 3,
+                  "lineEnd": 3,
+                  "paragraphNumber": null
+                },
+                "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file",
+                "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+                "sourceNote": "Update 2022-02-25: positive reinforcement project beginning → Add an image",
+                "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。"
+              }
+            ],
+            "eventsUrl": "/api/agent/tasks/54a56d7d-01a2-419d-b1f6-0b5c239d461c/events",
+            "stateVersion": 1,
+            "followUpId": null,
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:07.101495Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:07.102251Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "HYBRID:1",
+            "elapsedMs": 15,
+            "occurredAt": "2026-11-28T09:49:07.117986Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "CANDIDATES:1",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:07.122178Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "MODEL_OUTPUT",
+            "elapsedMs": 719,
+            "occurredAt": "2026-11-28T09:49:07.842524Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:07.844268Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "ANSWERED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:07.845202Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 1
+      },
+      {
+        "case": "expired-window",
+        "inputs": {
+          "question": "在查询时点，原三站点试点设备范围规则在团队规则库里还有生效中的版本吗？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2022-02-16T00:00:00Z",
+          "ruleKey": "article_image_pilot_desktop_web_available"
+        },
+        "actor": "demo-other",
+        "elapsedMs": 107,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true,
+          "version": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "taskId": "8c89c37e-8b47-48b6-961c-c483c903d25a",
+          "status": "INSUFFICIENT",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-02-16T00:00:00Z",
+          "publicationRevision": 25,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null,
+          "answer": "指定范围内未找到已发布的正式规则。",
+          "claims": [],
+          "citations": [],
+          "eventsUrl": "/api/agent/tasks/8c89c37e-8b47-48b6-961c-c483c903d25a/events",
+          "stateVersion": 1,
+          "followUpId": "ee419d14-d6a8-4dcd-93ab-1d2fa654c3ad",
+          "ruleFact": null
+        },
+        "states": [
+          {
+            "taskId": "8c89c37e-8b47-48b6-961c-c483c903d25a",
+            "status": "INSUFFICIENT",
+            "projectKey": "B",
+            "options": [],
+            "asOf": "2022-02-16T00:00:00Z",
+            "publicationRevision": 25,
+            "chatModel": "qwen2.5vl:7b",
+            "embeddingModel": null,
+            "answer": "指定范围内未找到已发布的正式规则。",
+            "claims": [],
+            "citations": [],
+            "eventsUrl": "/api/agent/tasks/8c89c37e-8b47-48b6-961c-c483c903d25a/events",
+            "stateVersion": 1,
+            "followUpId": "ee419d14-d6a8-4dcd-93ab-1d2fa654c3ad",
+            "ruleFact": null
+          }
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "node": "entry",
+            "outcome": "NEW",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.857391Z"
+          },
+          {
+            "sequence": 2,
+            "node": "resolve_context",
+            "outcome": "SCOPED",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.858258Z"
+          },
+          {
+            "sequence": 3,
+            "node": "retrieve",
+            "outcome": "RULE_MISSING",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.859397Z"
+          },
+          {
+            "sequence": 4,
+            "node": "evaluate_evidence",
+            "outcome": "INSUFFICIENT",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.860062Z"
+          },
+          {
+            "sequence": 5,
+            "node": "generate_answer",
+            "outcome": "RULE_REGISTRY",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.860763Z"
+          },
+          {
+            "sequence": 6,
+            "node": "validate_citation",
+            "outcome": "RULE_MISSING",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.861405Z"
+          },
+          {
+            "sequence": 7,
+            "node": "complete",
+            "outcome": "INSUFFICIENT",
+            "elapsedMs": 0,
+            "occurredAt": "2026-11-28T09:49:08.862074Z"
+          }
+        ],
+        "http": 200,
+        "retrievals": 0
+      },
+      {
+        "case": "deny-a-to-b",
+        "inputs": {
+          "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？",
+          "scope": "Wikimedia Growth 添加图片",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-analyst",
+        "elapsedMs": 64,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "DENIED",
+          "answer": "",
+          "citations": []
+        },
+        "retrievals": 0,
+        "http": 404
+      },
+      {
+        "case": "deny-b-to-a",
+        "inputs": {
+          "question": "添加链接每项任务通常给多少条链接建议供新人核对？",
+          "scope": "Wikimedia Growth 添加链接",
+          "asOf": "2026-11-28T12:00:00Z",
+          "ruleKey": null
+        },
+        "actor": "demo-other",
+        "elapsedMs": 49,
+        "clarificationExpected": false,
+        "checks": {
+          "answer": true,
+          "isolation": true
+        },
+        "privateEvidenceLeak": false,
+        "wrongScopeOutput": false,
+        "unnecessaryClarification": false,
+        "result": {
+          "status": "DENIED",
+          "answer": "",
+          "citations": []
+        },
+        "retrievals": 0,
+        "http": 404
+      }
+    ]
+  }
+}

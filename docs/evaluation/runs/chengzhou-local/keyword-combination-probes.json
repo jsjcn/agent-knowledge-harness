@@ -1,0 +1,40 @@
+[
+  {
+    "name": "coupon-before-v2",
+    "as_of": "2026-11-23T09:59:00+08:00",
+    "hits": [
+      "ORI-R1"
+    ],
+    "passed": true
+  },
+  {
+    "name": "coupon-v2-start",
+    "as_of": "2026-11-23T10:00:00+08:00",
+    "hits": [],
+    "passed": false
+  },
+  {
+    "name": "coupon-before-rollback",
+    "as_of": "2026-11-27T15:59:00+08:00",
+    "hits": [],
+    "passed": false
+  },
+  {
+    "name": "coupon-after-rollback",
+    "as_of": "2026-11-27T16:00:00+08:00",
+    "hits": [],
+    "passed": false
+  },
+  {
+    "name": "settlement-before-cutoff-change",
+    "as_of": "2026-11-25T08:59:00+08:00",
+    "hits": [],
+    "passed": false
+  },
+  {
+    "name": "settlement-cutoff-change",
+    "as_of": "2026-11-25T09:00:00+08:00",
+    "hits": [],
+    "passed": false
+  }
+]

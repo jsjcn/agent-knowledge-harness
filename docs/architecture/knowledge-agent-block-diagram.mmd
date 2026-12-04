@@ -1,0 +1,79 @@
+---
+title: 多项目知识问答 Agent Harness
+config:
+  theme: base
+  fontFamily: Microsoft YaHei, Segoe UI, sans-serif
+  themeVariables:
+    fontFamily: Microsoft YaHei, Segoe UI, sans-serif
+    fontSize: 19px
+    lineColor: '#546780'
+    textColor: '#152540'
+    edgeLabelBackground: '#ffffff'
+  themeCSS: |
+    .flowchartTitleText { font-size: 28px; font-weight: 700; }
+    .cluster-label { font-size: 20px; font-weight: 700; }
+    .edgeLabel { font-size: 16px; }
+    .node > rect, .node > path, .cluster > rect { filter: none !important; }
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 270
+    nodeSpacing: 24
+    rankSpacing: 24
+    diagramPadding: 20
+    curve: basis
+---
+flowchart TB
+    subgraph ENTRY[用户与应用入口]
+        direction LR
+        UI["<b>团队工作台 · Vue 3</b><br/>提问、上传资料、处理待办"]
+        API["<b>应用入口 · Spring Boot</b><br/>身份认证 · REST API · SSE 进度"]
+        UI --> API
+    end
+
+    subgraph INGEST[资料入库]
+        direction LR
+        IN["<b>接收资料</b><br/>PDF、Markdown、截图等<br/>确认项目或共享空间"]
+        INDEX["<b>解析与建索引</b><br/>OCR · 切片 · 全文索引<br/>BGE-M3 生成向量"]
+        PUBLISH["<b>审批发布</b><br/>登记版本与生效时间<br/>触发自动回归"]
+        IN --> INDEX --> PUBLISH
+    end
+
+    DB[("<b>PostgreSQL + pgvector</b><br/>已发布知识、规则与检索索引<br/>项目权限、任务进度与运行记录")]
+    MINIO[("<b>MinIO</b><br/>资料原件")]
+
+    subgraph QA[在线问答 · Spring AI Alibaba StateGraph]
+        direction LR
+        PLAN["<b>定位查询范围</b><br/>项目权限、业务时点<br/>与知识发布修订"]
+        SEARCH["<b>检索可用证据</b><br/>查正式规则登记<br/>或融合全文和向量检索"]
+        JUDGE["<b>筛选并判断证据</b><br/>检查是否适用、<br/>是否充分、有无冲突"]
+        GENERATE["<b>Qwen 写回答</b><br/>结合原问题、上下文<br/>和筛选后的证据"]
+        VERIFY["<b>核验并返回</b><br/>程序检查引用与数值<br/>模型复核，附原文引用"]
+        PLAN --> SEARCH --> JUDGE --> GENERATE --> VERIFY
+        JUDGE -. 缺证据，最多补检两轮 .-> SEARCH
+    end
+
+    FOLLOW["<b>挂起，等待人工输入</b><br/>项目不清，请提问人补充<br/>口径冲突，请负责人确认"]
+
+    ENTRY -->|上传和审批| INGEST
+    ENTRY -->|提问| QA
+    INGEST -.->|保存原件| MINIO
+    INGEST -->|发布可检索版本| DB
+    DB <-->|查知识 / 记进度| QA
+    QA -.->|需人工输入| FOLLOW
+    FOLLOW -.->|输入提交后恢复原任务| QA
+
+    classDef interface fill:#e8f0ff,stroke:#4076c8,color:#152540,stroke-width:1.5px;
+    classDef ingest fill:#eef9f6,stroke:#408b7c,color:#173c38,stroke-width:1.3px;
+    classDef runtime fill:#f1f5ff,stroke:#6483c2,color:#19294c,stroke-width:1.3px;
+    classDef model fill:#ede9ff,stroke:#7557c6,color:#302159,stroke-width:2px;
+    classDef branch fill:#fff3df,stroke:#b87a25,color:#543410,stroke-width:1.5px;
+    classDef storage fill:#f2f5f9,stroke:#6a809c,color:#1f3854,stroke-width:1.4px;
+    class UI,API interface;
+    class IN,INDEX,PUBLISH ingest;
+    class PLAN,SEARCH,JUDGE,VERIFY runtime;
+    class GENERATE model;
+    class FOLLOW branch;
+    class MINIO,DB storage;
+    style ENTRY fill:#f8faff,stroke:#b2c5ec,color:#2e497b
+    style INGEST fill:#f7fcfa,stroke:#abd0c6,color:#225b51
+    style QA fill:#f8faff,stroke:#b2c5ec,color:#2e497b

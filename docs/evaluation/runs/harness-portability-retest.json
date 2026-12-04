@@ -1,0 +1,665 @@
+{
+  "corpus": "platform-gitops-portability-v1",
+  "runs": [
+    {
+      "case": "workload-overview",
+      "input": "我们现在选的这个项目，主要替平台团队解决了什么？",
+      "answer": {
+        "taskId": "e017dbe7-aa96-48a3-91e1-52de0dd8e357",
+        "status": "ANSWERED",
+        "projectKey": "release-platform",
+        "options": [],
+        "asOf": "2026-11-28T22:18:34.156008413Z",
+        "publicationRevision": 4,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "这个项目主要替平台团队解决了部署和更新Pod和ReplicaSet的期望状态的问题。",
+        "claims": [
+          {
+            "text": "这个项目主要替平台团队解决了部署和更新Pod和ReplicaSet的期望状态的问题。",
+            "evidenceId": "5bd00a79-8dc8-46e0-98e9-fa4320cd823f",
+            "evidenceIds": [
+              "5bd00a79-8dc8-46e0-98e9-fa4320cd823f"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "5bd00a79-8dc8-46e0-98e9-fa4320cd823f",
+            "documentId": "a8cccb44-efbe-4ce3-9faf-97d1bfadb5c4",
+            "versionId": "0b2ffaa8-cc12-4e61-81cb-ae1c7fb01f6d",
+            "versionNo": 1,
+            "title": "Kubernetes Deployment 工作负载发布与更新",
+            "scope": "PROJECT",
+            "projectKey": "release-platform",
+            "anchor": {
+              "pageNumber": null,
+              "section": "Kubernetes Deployment 工作负载发布与更新",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/a8cccb44-efbe-4ce3-9faf-97d1bfadb5c4/versions/0b2ffaa8-cc12-4e61-81cb-ae1c7fb01f6d/file",
+            "originalUrl": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+            "sourceNote": "Deployments → Use Case",
+            "excerpt": "Kubernetes Deployment 用来声明 Pod 和 ReplicaSet 的期望状态。Deployment 控制器负责逐步调整副本和版本，使实际状态接近期望状态，并支持滚动更新与回滚。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/e017dbe7-aa96-48a3-91e1-52de0dd8e357/events",
+        "stateVersion": 1,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 6,
+          "occurredAt": "2026-11-28T22:18:34.190372Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "PROJECT_OVERVIEW",
+          "elapsedMs": 1281,
+          "occurredAt": "2026-11-28T22:18:35.475409Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "HYBRID:3",
+          "elapsedMs": 28,
+          "occurredAt": "2026-11-28T22:18:35.506302Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:2",
+          "elapsedMs": 5,
+          "occurredAt": "2026-11-28T22:18:35.514561Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 450,
+          "occurredAt": "2026-11-28T22:18:35.968112Z"
+        },
+        {
+          "sequence": 6,
+          "node": "validate_citation",
+          "outcome": "ANSWERED",
+          "elapsedMs": 8,
+          "occurredAt": "2026-11-28T22:18:35.97965Z"
+        },
+        {
+          "sequence": 7,
+          "node": "present_answer",
+          "outcome": "GROUNDED_SUMMARY",
+          "elapsedMs": 665,
+          "occurredAt": "2026-11-28T22:18:36.652893Z"
+        },
+        {
+          "sequence": 8,
+          "node": "complete",
+          "outcome": "ANSWERED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:36.654588Z"
+        }
+      ]
+    },
+    {
+      "case": "release-history-default",
+      "input": "为了以后能撤回更新，旧发布默认留多少份？",
+      "answer": {
+        "taskId": "2cbb8eec-0205-4b00-bc56-4796dbad8587",
+        "status": "ANSWERED",
+        "projectKey": "release-platform",
+        "options": [],
+        "asOf": "2026-11-28T22:18:36.867665794Z",
+        "publicationRevision": 4,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。",
+        "claims": [
+          {
+            "text": "Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。",
+            "evidenceId": "dbd439e2-a921-40a1-850a-27500ea06a74",
+            "evidenceIds": [
+              "dbd439e2-a921-40a1-850a-27500ea06a74"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "dbd439e2-a921-40a1-850a-27500ea06a74",
+            "documentId": "47661195-93de-42cf-bde1-cafcdb7a8ca5",
+            "versionId": "b0cbac3c-3536-444f-beb1-3b9143827e00",
+            "versionNo": 1,
+            "title": "Deployment 旧修订历史保留与回滚条件",
+            "scope": "PROJECT",
+            "projectKey": "release-platform",
+            "anchor": {
+              "pageNumber": null,
+              "section": "Deployment 旧修订历史保留与回滚条件",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/47661195-93de-42cf-bde1-cafcdb7a8ca5/versions/b0cbac3c-3536-444f-beb1-3b9143827e00/file",
+            "originalUrl": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#revision-history-limit",
+            "sourceNote": "Revision History Limit",
+            "excerpt": "Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/2cbb8eec-0205-4b00-bc56-4796dbad8587/events",
+        "stateVersion": 1,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:36.86995Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "SCOPED",
+          "elapsedMs": 1032,
+          "occurredAt": "2026-11-28T22:18:37.904183Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "HYBRID:3",
+          "elapsedMs": 21,
+          "occurredAt": "2026-11-28T22:18:37.927073Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:3",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:37.929209Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 375,
+          "occurredAt": "2026-11-28T22:18:38.306111Z"
+        },
+        {
+          "sequence": 6,
+          "node": "validate_citation",
+          "outcome": "ANSWERED",
+          "elapsedMs": 2,
+          "occurredAt": "2026-11-28T22:18:38.31014Z"
+        },
+        {
+          "sequence": 7,
+          "node": "present_answer",
+          "outcome": "VERIFIED_EXCERPTS",
+          "elapsedMs": 378,
+          "occurredAt": "2026-11-28T22:18:38.69242Z"
+        },
+        {
+          "sequence": 8,
+          "node": "complete",
+          "outcome": "ANSWERED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:38.693332Z"
+        }
+      ]
+    },
+    {
+      "case": "automated-rollback",
+      "input": "自动同步一直开着，出了问题还能直接把应用退回上一版吗？",
+      "answer": {
+        "taskId": "08b9cc64-f5d8-4a3e-9609-bd67326a13ac",
+        "status": "ANSWERED",
+        "projectKey": "gitops-delivery",
+        "options": [],
+        "asOf": "2026-11-28T22:18:38.851773264Z",
+        "publicationRevision": 4,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "对已启用自动同步的 Argo CD 应用，不能使用应用回滚操作；这是自动同步的行为约束。",
+        "claims": [
+          {
+            "text": "对已启用自动同步的 Argo CD 应用，不能使用应用回滚操作；这是自动同步的行为约束。",
+            "evidenceId": "d60d21e0-526c-48b0-bc26-957b121ae716",
+            "evidenceIds": [
+              "d60d21e0-526c-48b0-bc26-957b121ae716"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "d60d21e0-526c-48b0-bc26-957b121ae716",
+            "documentId": "eac82832-1aac-4393-ac7a-426ea86d088e",
+            "versionId": "38bf9f85-93c9-4c5d-81dc-96deb3f51802",
+            "versionNo": 1,
+            "title": "Argo CD 自动同步、删除与回滚条件",
+            "scope": "PROJECT",
+            "projectKey": "gitops-delivery",
+            "anchor": {
+              "pageNumber": null,
+              "section": "Argo CD 自动同步、删除与回滚条件",
+              "lineStart": 5,
+              "lineEnd": 5,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/eac82832-1aac-4393-ac7a-426ea86d088e/versions/38bf9f85-93c9-4c5d-81dc-96deb3f51802/file",
+            "originalUrl": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+            "sourceNote": "Automatic Pruning · Automated Sync Semantics",
+            "excerpt": "对已启用自动同步的 Argo CD 应用，不能使用应用回滚操作；这是自动同步的行为约束。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/08b9cc64-f5d8-4a3e-9609-bd67326a13ac/events",
+        "stateVersion": 1,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:38.853938Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "SCOPED",
+          "elapsedMs": 1190,
+          "occurredAt": "2026-11-28T22:18:40.045318Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "HYBRID:3",
+          "elapsedMs": 25,
+          "occurredAt": "2026-11-28T22:18:40.073192Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:3",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:40.075083Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 362,
+          "occurredAt": "2026-11-28T22:18:40.438564Z"
+        },
+        {
+          "sequence": 6,
+          "node": "validate_citation",
+          "outcome": "ANSWERED",
+          "elapsedMs": 2,
+          "occurredAt": "2026-11-28T22:18:40.442343Z"
+        },
+        {
+          "sequence": 7,
+          "node": "present_answer",
+          "outcome": "VERIFIED_EXCERPTS",
+          "elapsedMs": 164,
+          "occurredAt": "2026-11-28T22:18:40.608117Z"
+        },
+        {
+          "sequence": 8,
+          "node": "complete",
+          "outcome": "ANSWERED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:40.608998Z"
+        }
+      ]
+    },
+    {
+      "case": "shared-gitops",
+      "input": "按 OpenGitOps 原则，期望状态的存放记录应有什么特性？",
+      "answer": {
+        "taskId": "329b27e0-2d16-4b03-9928-41478fc9422e",
+        "status": "ANSWERED",
+        "projectKey": null,
+        "options": [],
+        "asOf": "2026-11-28T22:18:40.818624Z",
+        "publicationRevision": 4,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "期望状态的存放记录应保持不可变性、版本和完整历史。",
+        "claims": [
+          {
+            "text": "期望状态的存放记录应保持不可变性、版本和完整历史。",
+            "evidenceId": "019b3d97-22d8-485c-9ce0-7ace1104d168",
+            "evidenceIds": [
+              "019b3d97-22d8-485c-9ce0-7ace1104d168"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "019b3d97-22d8-485c-9ce0-7ace1104d168",
+            "documentId": "f475d837-f8b0-4479-9db0-b1843caebd7b",
+            "versionId": "6ae9f1f6-bf6d-453f-a0a5-07e23d9d103f",
+            "versionNo": 1,
+            "title": "OpenGitOps 四项原则",
+            "scope": "GLOBAL",
+            "projectKey": null,
+            "anchor": {
+              "pageNumber": null,
+              "section": "OpenGitOps 四项原则",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/f475d837-f8b0-4479-9db0-b1843caebd7b/versions/6ae9f1f6-bf6d-453f-a0a5-07e23d9d103f/file",
+            "originalUrl": "https://opengitops.dev/#principles",
+            "sourceNote": "GitOps Principles v1.0.0",
+            "excerpt": "OpenGitOps 将 GitOps 原则分为声明式、版本化且不可变、自动拉取、持续协调。期望状态应保存在能够保持不可变性、版本和完整历史的系统中。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/329b27e0-2d16-4b03-9928-41478fc9422e/events",
+        "stateVersion": 1,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:40.820777Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "RULE",
+          "elapsedMs": 890,
+          "occurredAt": "2026-11-28T22:18:41.711865Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "HYBRID:1",
+          "elapsedMs": 18,
+          "occurredAt": "2026-11-28T22:18:41.731456Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:1",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:41.733353Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 311,
+          "occurredAt": "2026-11-28T22:18:42.046399Z"
+        },
+        {
+          "sequence": 6,
+          "node": "validate_citation",
+          "outcome": "ANSWERED",
+          "elapsedMs": 2,
+          "occurredAt": "2026-11-28T22:18:42.050519Z"
+        },
+        {
+          "sequence": 7,
+          "node": "present_answer",
+          "outcome": "GROUNDED_SUMMARY",
+          "elapsedMs": 603,
+          "occurredAt": "2026-11-28T22:18:42.655037Z"
+        },
+        {
+          "sequence": 8,
+          "node": "complete",
+          "outcome": "ANSWERED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:42.655922Z"
+        }
+      ]
+    },
+    {
+      "case": "unknown-site-setting",
+      "input": "本团队生产集群 payroll-prod 的账务 Deployment 实际把旧修订保留上限设成多少？",
+      "answer": {
+        "taskId": "cea50aee-b2bb-444c-b68f-94b7b04449b3",
+        "status": "INSUFFICIENT",
+        "projectKey": "release-platform",
+        "options": [],
+        "asOf": "2026-11-28T22:18:42.828674985Z",
+        "publicationRevision": 4,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "已发布资料不足以支持这个结论。需要能够直接证明所问条件的项目记录。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/cea50aee-b2bb-444c-b68f-94b7b04449b3/events",
+        "stateVersion": 1,
+        "followUpId": "cdef4164-fd5e-4117-930d-37d3b5215940",
+        "ruleFact": null,
+        "projectKeys": []
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:42.830554Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "SCOPED",
+          "elapsedMs": 1215,
+          "occurredAt": "2026-11-28T22:18:44.047734Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "HYBRID:3",
+          "elapsedMs": 22,
+          "occurredAt": "2026-11-28T22:18:44.073346Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:3",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:44.075016Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 363,
+          "occurredAt": "2026-11-28T22:18:44.439597Z"
+        },
+        {
+          "sequence": 6,
+          "node": "validate_citation",
+          "outcome": "INSUFFICIENT",
+          "elapsedMs": 1,
+          "occurredAt": "2026-11-28T22:18:44.441851Z"
+        },
+        {
+          "sequence": 7,
+          "node": "expand_query",
+          "outcome": "ROUND_1",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:44.443951Z"
+        },
+        {
+          "sequence": 8,
+          "node": "retrieve",
+          "outcome": "HYBRID:3",
+          "elapsedMs": 21,
+          "occurredAt": "2026-11-28T22:18:44.466741Z"
+        },
+        {
+          "sequence": 9,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:3",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:44.468421Z"
+        },
+        {
+          "sequence": 10,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 225,
+          "occurredAt": "2026-11-28T22:18:44.695475Z"
+        },
+        {
+          "sequence": 11,
+          "node": "validate_citation",
+          "outcome": "INSUFFICIENT",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:44.697584Z"
+        },
+        {
+          "sequence": 12,
+          "node": "expand_query",
+          "outcome": "NO_DISTINCT_QUERY",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:44.699356Z"
+        },
+        {
+          "sequence": 13,
+          "node": "complete",
+          "outcome": "INSUFFICIENT",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T22:18:44.7007Z"
+        }
+      ]
+    }
+  ],
+  "clarification": [
+    {
+      "taskId": "20e85400-a612-410b-b949-0586e5860425",
+      "status": "WAITING_CLARIFICATION",
+      "projectKey": null,
+      "options": [
+        {
+          "projectKey": "A",
+          "displayName": "示例项目 A"
+        },
+        {
+          "projectKey": "B",
+          "displayName": "示例项目 B"
+        },
+        {
+          "projectKey": "gitops-delivery",
+          "displayName": "Argo CD GitOps 应用交付"
+        },
+        {
+          "projectKey": "release-platform",
+          "displayName": "Kubernetes Deployment 工作负载发布"
+        }
+      ],
+      "asOf": "2026-11-28T22:18:44.805740454Z",
+      "publicationRevision": 4,
+      "chatModel": "qwen2.5vl:7b",
+      "embeddingModel": null,
+      "answer": "请先选择要查询的项目或团队共享空间。",
+      "claims": [],
+      "citations": [],
+      "eventsUrl": "/api/agent/tasks/20e85400-a612-410b-b949-0586e5860425/events",
+      "stateVersion": 1,
+      "followUpId": "26fa2a42-2ba9-48bd-a851-d9d0f6f2a32f",
+      "ruleFact": null,
+      "projectKeys": []
+    },
+    {
+      "taskId": "20e85400-a612-410b-b949-0586e5860425",
+      "status": "COMPLETED",
+      "stateVersion": 3,
+      "originalQuestion": "旧发布默认留多少份，方便以后撤回更新？",
+      "projectKey": "release-platform",
+      "publicationRevision": 4,
+      "followUp": null,
+      "answer": {
+        "taskId": "20e85400-a612-410b-b949-0586e5860425",
+        "status": "ANSWERED",
+        "projectKey": "release-platform",
+        "options": [],
+        "asOf": "2026-11-28T22:18:45.82182Z",
+        "publicationRevision": 4,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。",
+        "claims": [
+          {
+            "text": "Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。",
+            "evidenceId": "dbd439e2-a921-40a1-850a-27500ea06a74",
+            "evidenceIds": [
+              "dbd439e2-a921-40a1-850a-27500ea06a74"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "dbd439e2-a921-40a1-850a-27500ea06a74",
+            "documentId": "47661195-93de-42cf-bde1-cafcdb7a8ca5",
+            "versionId": "b0cbac3c-3536-444f-beb1-3b9143827e00",
+            "versionNo": 1,
+            "title": "Deployment 旧修订历史保留与回滚条件",
+            "scope": "PROJECT",
+            "projectKey": "release-platform",
+            "anchor": {
+              "pageNumber": null,
+              "section": "Deployment 旧修订历史保留与回滚条件",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "paragraphNumber": null,
+              "extraction": "MARKDOWN",
+              "confidence": null,
+              "region": null
+            },
+            "fileUrl": "/api/documents/47661195-93de-42cf-bde1-cafcdb7a8ca5/versions/b0cbac3c-3536-444f-beb1-3b9143827e00/file",
+            "originalUrl": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#revision-history-limit",
+            "sourceNote": "Revision History Limit",
+            "excerpt": "Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/20e85400-a612-410b-b949-0586e5860425/events",
+        "stateVersion": 3,
+        "followUpId": null,
+        "ruleFact": null,
+        "projectKeys": []
+      }
+    }
+  ],
+  "bidirectionalDenials": 2
+}

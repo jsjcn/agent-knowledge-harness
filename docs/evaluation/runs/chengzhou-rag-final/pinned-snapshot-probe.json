@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "before": {
+    "taskId": "848016ef-ab30-42aa-a8ff-2ccf4a0169a2",
+    "status": "WAITING_CLARIFICATION",
+    "projectKey": null,
+    "options": [
+      {
+        "projectKey": "CZQA-HBR",
+        "displayName": "澄舟测试 · 云栈 (CZQA-HBR)",
+        "routing": {
+          "aliases": [
+            "云栈",
+            "冷库",
+            "冷仓",
+            "仓温",
+            "冷链",
+            "北仑仓",
+            "温度预警"
+          ],
+          "identifierPrefixes": [
+            "HBR-",
+            "NB-"
+          ],
+          "identifiers": [
+            "HZ-01",
+            "SZ-01"
+          ]
+        }
+      },
+      {
+        "projectKey": "CZQA-PUBLIC",
+        "displayName": "澄舟测试 · 合作伙伴服务 (CZQA-PUBLIC)",
+        "routing": {
+          "aliases": [
+            "外部合作方",
+            "合作伙伴服务台",
+            "合作方联系"
+          ],
+          "identifierPrefixes": [],
+          "identifiers": []
+        }
+      },
+      {
+        "projectKey": "CZQA-TEAM",
+        "displayName": "澄舟测试 · 内部协作 (CZQA-TEAM)",
+        "routing": {
+          "aliases": [
+            "内部协作",
+            "知识运营",
+            "团队制度",
+            "客服交接",
+            "分派",
+            "纠错流程"
+          ],
+          "identifierPrefixes": [
+            "COMMON-"
+          ],
+          "identifiers": []
+        }
+      }
+    ],
+    "asOf": "2026-11-24T18:00:00+08:00",
+    "publicationRevision": 27,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "请先选择要查询的项目或团队共享空间。",
+    "claims": [],
+    "citations": [],
+    "eventsUrl": "/api/agent/tasks/848016ef-ab30-42aa-a8ff-2ccf4a0169a2/events",
+    "stateVersion": 1,
+    "followUpId": "8964af30-6366-4cc0-9bce-7474fd9d1727",
+    "ruleFact": null,
+    "projectKeys": []
+  },
+  "after": {
+    "taskId": "848016ef-ab30-42aa-a8ff-2ccf4a0169a2",
+    "status": "COMPLETED",
+    "stateVersion": 3,
+    "originalQuestion": "这次是谁签收的？",
+    "projectKey": "CZQA-HBR",
+    "publicationRevision": 27,
+    "followUp": {
+      "id": "83fb6245-9764-4983-be3e-aa234641b4f3",
+      "kind": "MATERIAL",
+      "status": "OPEN",
+      "projectKey": "CZQA-HBR",
+      "assignee": "demo-owner",
+      "prompt": "核对原问题，补充能证明所问条件的项目资料。",
+      "createdAt": "2026-11-29T09:27:18.041552Z",
+      "expiresAt": "2026-12-01T09:27:18.041552Z"
+    },
+    "answer": {
+      "taskId": "848016ef-ab30-42aa-a8ff-2ccf4a0169a2",
+      "status": "INSUFFICIENT",
+      "projectKey": "CZQA-HBR",
+      "options": [],
+      "asOf": "2026-11-24T10:00:00Z",
+      "publicationRevision": 27,
+      "chatModel": "qwen2.5vl:7b",
+      "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+      "answer": "未找到编号 HBR-6244 对应的记录。请补充相关截图、台账或原始记录。",
+      "claims": [],
+      "citations": [],
+      "eventsUrl": "/api/agent/tasks/848016ef-ab30-42aa-a8ff-2ccf4a0169a2/events",
+      "stateVersion": 3,
+      "followUpId": "83fb6245-9764-4983-be3e-aa234641b4f3",
+      "ruleFact": null,
+      "projectKeys": []
+    }
+  },
+  "screenshot_revision": 28
+}

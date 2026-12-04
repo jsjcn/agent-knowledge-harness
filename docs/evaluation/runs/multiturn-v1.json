@@ -1,0 +1,229 @@
+{
+  "verifiedAt": "2026-12-02T10:27:27+08:00",
+  "conversationId": "4f8566ba-64a0-4a48-8a2e-c9283c394364",
+  "questions": [
+    {
+      "question": "那用了多久？",
+      "taskId": "45390e23-194f-4156-92fe-5e49805e1a39",
+      "status": "WAITING_CLARIFICATION",
+      "projectKey": null,
+      "answer": "请先选择要查询的项目或团队共享空间。",
+      "asOf": "2026-12-02T02:27:09.822150031Z",
+      "revision": 154,
+      "chatModel": "qwen2.5vl:7b",
+      "citations": [],
+      "events": [
+        {
+          "node": "entry",
+          "outcome": "NEW"
+        },
+        {
+          "node": "resolve_context",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "node": "clarify",
+          "outcome": "WAITING"
+        },
+        {
+          "node": "checkpoint",
+          "outcome": "WAITING_CLARIFICATION"
+        }
+      ]
+    },
+    {
+      "question": "冷库报警 HBR-6244 是谁签收的？",
+      "taskId": "bb04842b-88e7-4785-aae5-713cd8a5ae84",
+      "status": "ANSWERED",
+      "projectKey": "CZQA-HBR",
+      "answer": "冷库报警 HBR-6244 是由余禾签收的。",
+      "asOf": "2026-12-02T02:27:16.844391336Z",
+      "revision": 154,
+      "chatModel": "qwen2.5vl:7b",
+      "citations": [
+        {
+          "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+          "versionId": "a3f318c3-3980-47f8-85b6-9981ed63aded",
+          "projectKey": "CZQA-HBR"
+        }
+      ],
+      "events": [
+        {
+          "node": "entry",
+          "outcome": "NEW"
+        },
+        {
+          "node": "resolve_context",
+          "outcome": "SCOPE_INFERRED"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "HYBRID:30"
+        },
+        {
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:14"
+        },
+        {
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT"
+        },
+        {
+          "node": "validate_citation",
+          "outcome": "ANSWERED"
+        },
+        {
+          "node": "present_answer",
+          "outcome": "GROUNDED_SUMMARY"
+        },
+        {
+          "node": "complete",
+          "outcome": "ANSWERED"
+        }
+      ]
+    },
+    {
+      "question": "那用了多久？",
+      "taskId": "dcdfbf2c-fdaf-40f6-8b45-cc47a6c81825",
+      "status": "ANSWERED",
+      "projectKey": "CZQA-HBR",
+      "answer": "从 2026-11-24 09:12:00 到 2026-11-24 09:23:00，相隔 11 分钟。",
+      "asOf": "2026-12-02T02:27:22.539536451Z",
+      "revision": 154,
+      "chatModel": "qwen2.5vl:7b",
+      "citations": [
+        {
+          "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+          "versionId": "a3f318c3-3980-47f8-85b6-9981ed63aded",
+          "projectKey": "CZQA-HBR"
+        },
+        {
+          "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+          "versionId": "a3f318c3-3980-47f8-85b6-9981ed63aded",
+          "projectKey": "CZQA-HBR"
+        }
+      ],
+      "events": [
+        {
+          "node": "entry",
+          "outcome": "NEW"
+        },
+        {
+          "node": "resolve_context",
+          "outcome": "CONVERSATION_CONTEXT_INHERITED"
+        },
+        {
+          "node": "lookup_record",
+          "outcome": "EXACT_MATCH:6"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "HYBRID:33"
+        },
+        {
+          "node": "calculate_duration",
+          "outcome": "VERIFIED"
+        },
+        {
+          "node": "evaluate_evidence",
+          "outcome": "VERIFIED_DURATION"
+        },
+        {
+          "node": "complete",
+          "outcome": "ANSWERED"
+        }
+      ]
+    },
+    {
+      "question": "换到青禾，商户结算队列有哪些处理线？",
+      "taskId": "f95e2df0-950d-4bfc-85fb-02cf60a932f2",
+      "status": "ANSWERED",
+      "projectKey": "CZQA-CNP",
+      "answer": "商户结算队列有标准线和专属协议线两种处理线。",
+      "asOf": "2026-12-02T02:27:24.297652929Z",
+      "revision": 154,
+      "chatModel": "qwen2.5vl:7b",
+      "citations": [
+        {
+          "title": "青禾标准线结算口径 v2.0 [CNP-R2]",
+          "versionId": "1ab6af16-2ad5-42b6-bf43-9d79d32ece85",
+          "projectKey": "CZQA-CNP"
+        },
+        {
+          "title": "青禾标准线结算口径 v2.0 [CNP-R2]",
+          "versionId": "1ab6af16-2ad5-42b6-bf43-9d79d32ece85",
+          "projectKey": "CZQA-CNP"
+        }
+      ],
+      "events": [
+        {
+          "node": "entry",
+          "outcome": "NEW"
+        },
+        {
+          "node": "resolve_context",
+          "outcome": "SCOPE_INFERRED"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "HYBRID:24"
+        },
+        {
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:14"
+        },
+        {
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT"
+        },
+        {
+          "node": "validate_citation",
+          "outcome": "ANSWERED"
+        },
+        {
+          "node": "present_answer",
+          "outcome": "GROUNDED_SUMMARY"
+        },
+        {
+          "node": "complete",
+          "outcome": "ANSWERED"
+        }
+      ]
+    },
+    {
+      "question": "那用了多久？",
+      "taskId": "1b4bfb3e-17b7-4728-abf6-ce223506502f",
+      "status": "WAITING_CLARIFICATION",
+      "projectKey": null,
+      "answer": "你指的是哪个事项？请补充项目名、记录编号或具体问题。",
+      "asOf": "2026-12-02T02:27:27.643842065Z",
+      "revision": 154,
+      "chatModel": "qwen2.5vl:7b",
+      "citations": [],
+      "events": [
+        {
+          "node": "entry",
+          "outcome": "NEW"
+        },
+        {
+          "node": "resolve_context",
+          "outcome": "CONVERSATION_CONTEXT_NEEDED"
+        },
+        {
+          "node": "checkpoint",
+          "outcome": "WAITING_CLARIFICATION"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "single-question baseline asks for context",
+    "follow-up inherits an authorized record",
+    "each turn has a separate task",
+    "append rejects a stale turn number",
+    "another account cannot load or append",
+    "explicit topic change uses its own project",
+    "conversation reload returns turns in order",
+    "new conversation starts without that topic"
+  ]
+}

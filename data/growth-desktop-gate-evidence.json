@@ -1,0 +1,49 @@
+{
+  "id": "wikimedia-growth-desktop-gate-v1",
+  "verifiedOn": "2026-11-28",
+  "spaces": {"B": "Wikimedia Growth 添加图片项目的历史测试"},
+  "ruleKey": "add_image_desktop_experiment_mobile_gate",
+  "reportedAt": "2022-01-28T08:21:06Z",
+  "deployedAt": "2022-01-28T09:23:37Z",
+  "closedAt": "2022-02-11T21:35:53Z",
+  "documents": [
+    {
+      "id": "desktop-gate-expected",
+      "space": "B",
+      "title": "添加图片桌面端实验的预期门槛行为 T300336",
+      "authority": "OFFICIAL_POLICY",
+      "sourceKind": "团队工单 · 预期行为",
+      "publisher": "Wikimedia Phabricator · Growth 团队",
+      "source": "https://phabricator.wikimedia.org/T300336",
+      "sourceSection": "Description → What should have happened instead?",
+      "paragraphs": ["T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"],
+      "amount": 0,
+      "evidenceRole": "PROPOSED"
+    },
+    {
+      "id": "desktop-gate-observed",
+      "space": "B",
+      "title": "添加图片桌面端实验实际出现移动端门槛 T300336",
+      "sourceKind": "团队缺陷报告 · 实际观测",
+      "publisher": "Wikimedia Phabricator · Growth 团队",
+      "source": "https://phabricator.wikimedia.org/T300336",
+      "sourceSection": "Description → What happens?",
+      "paragraphs": ["T300336 记录，在 2022 年 1 月 28 日所报告的测试中，imagerecommendation 实验组账号在移动网页可以访问图片建议。在桌面网页点击同一个任务时，实际弹出了仅限移动端的限制对话框。"],
+      "amount": 1,
+      "evidenceRole": "OBSERVED"
+    },
+    {
+      "id": "desktop-gate-fix",
+      "space": "B",
+      "title": "添加图片桌面端实验修复同步到生产的记录 T300336",
+      "authority": "OFFICIAL_POLICY",
+      "sourceKind": "生产发布记录 · 修复同步",
+      "publisher": "Wikimedia Server Admin Log",
+      "source": "https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1",
+      "sourceSection": "2022-01-28 production event 09:23 · T298122 / T300336",
+      "paragraphs": ["Wikimedia 生产变更日志记录，2022 年 1 月 28 日 09:23 UTC 已同步 GrowthExperiments 配置以关闭移动端限制门槛。日志关联添加图片桌面实验工单 T298122 和缺陷 T300336。具体同步事件在工单中标为 09:23:37 UTC。"],
+      "amount": 0,
+      "evidenceRole": "PROPOSED"
+    }
+  ]
+}

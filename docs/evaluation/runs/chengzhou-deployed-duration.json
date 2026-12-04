@@ -1,0 +1,186 @@
+{
+  "answer": {
+    "taskId": "5a42e9ac-2cf4-4eb8-aedd-1a451f5bca52",
+    "status": "ANSWERED",
+    "projectKey": "CZQA-HBR",
+    "options": [],
+    "asOf": "2026-11-24T18:00:00+08:00",
+    "publicationRevision": 154,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+    "answer": "冷库报警 HBR-6244 是由入余禾（一线冷链值班）签收的。\n\n从 2026-11-24 09:12:00 到 2026-11-24 09:23:00，相隔 11 分钟。时限为 15 分钟，未超时。",
+    "claims": [
+      {
+        "text": "冷库报警 HBR-6244 是由入余禾（一线冷链值班）签收的。",
+        "evidenceId": "934cc34d-85d0-4821-b759-25413541d903",
+        "evidenceIds": [
+          "934cc34d-85d0-4821-b759-25413541d903"
+        ]
+      },
+      {
+        "text": "从 2026-11-24 09:12:00 到 2026-11-24 09:23:00，相隔 11 分钟。时限为 15 分钟，未超时。",
+        "evidenceId": "ec08b5c3-b216-4c4a-b453-1132990f95b8",
+        "evidenceIds": [
+          "ec08b5c3-b216-4c4a-b453-1132990f95b8",
+          "934cc34d-85d0-4821-b759-25413541d903",
+          "42d436b7-d843-4bb6-bb0f-e6af6868e83e"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "934cc34d-85d0-4821-b759-25413541d903",
+        "documentId": "5126204b-7864-4e62-bbda-59da88806d02",
+        "versionId": "a3f318c3-3980-47f8-85b6-9981ed63aded",
+        "versionNo": 2,
+        "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+        "scope": "PROJECT",
+        "projectKey": "CZQA-HBR",
+        "anchor": {
+          "pageNumber": null,
+          "section": null,
+          "lineStart": null,
+          "lineEnd": null,
+          "paragraphNumber": null,
+          "extraction": "OCR",
+          "confidence": 80.3157894736842,
+          "region": {
+            "x": 405,
+            "y": 721,
+            "width": 360,
+            "height": 127,
+            "imageWidth": 1860,
+            "imageHeight": 1200
+          }
+        },
+        "fileUrl": "/api/documents/5126204b-7864-4e62-bbda-59da88806d02/versions/a3f318c3-3980-47f8-85b6-9981ed63aded/file",
+        "originalUrl": null,
+        "sourceNote": "01_corpus/harbor/alert-console-hbr6244.png",
+        "excerpt": "签收 入 余 禾 (一 线 冷 链 值班 )\n签收 时 刻 2026-11-24 09:23:00\n件 状态 已 签收"
+      },
+      {
+        "evidenceId": "ec08b5c3-b216-4c4a-b453-1132990f95b8",
+        "documentId": "5126204b-7864-4e62-bbda-59da88806d02",
+        "versionId": "a3f318c3-3980-47f8-85b6-9981ed63aded",
+        "versionNo": 2,
+        "title": "监控台事件 HBR-6244 [HBR-EVENT]",
+        "scope": "PROJECT",
+        "projectKey": "CZQA-HBR",
+        "anchor": {
+          "pageNumber": null,
+          "section": null,
+          "lineStart": null,
+          "lineEnd": null,
+          "paragraphNumber": null,
+          "extraction": "OCR",
+          "confidence": 85.66666666666667,
+          "region": {
+            "x": 396,
+            "y": 362,
+            "width": 318,
+            "height": 226,
+            "imageWidth": 1860,
+            "imageHeight": 1200
+          }
+        },
+        "fileUrl": "/api/documents/5126204b-7864-4e62-bbda-59da88806d02/versions/a3f318c3-3980-47f8-85b6-9981ed63aded/file",
+        "originalUrl": null,
+        "sourceNote": "01_corpus/harbor/alert-console-hbr6244.png",
+        "excerpt": "温度 预警 。HBR-6244\n仓 点 NB-01 北仑 港 区 冷 仓\n触发 2026-11-24 09:12:00\n连续 超 阔 值 时 长 10 分 钟\n触发 时 温度 8.3?C"
+      },
+      {
+        "evidenceId": "42d436b7-d843-4bb6-bb0f-e6af6868e83e",
+        "documentId": "a6dfd0d9-8ab4-4315-b1b8-607a89850a22",
+        "versionId": "c914dca7-be26-4fd1-8731-3ff1bd1bf20b",
+        "versionNo": 1,
+        "title": "云栈预警值班手册 v1.3 [HBR-RUN]",
+        "scope": "PROJECT",
+        "projectKey": "CZQA-HBR",
+        "anchor": {
+          "pageNumber": null,
+          "section": "云栈预警值班手册 v1.3 / 签收时限与升级",
+          "lineStart": 11,
+          "lineEnd": 11,
+          "paragraphNumber": null,
+          "extraction": "MARKDOWN",
+          "confidence": null,
+          "region": null
+        },
+        "fileUrl": "/api/documents/a6dfd0d9-8ab4-4315-b1b8-607a89850a22/versions/c914dca7-be26-4fd1-8731-3ff1bd1bf20b/file",
+        "originalUrl": null,
+        "sourceNote": "01_corpus/harbor/on-call-runbook.md",
+        "excerpt": "一线冷链值班自预警触发时刻起 15 分钟内（含第 15 分钟）在监控台签收。超时仍未签收时由区域值班主管接手。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/5a42e9ac-2cf4-4eb8-aedd-1a451f5bca52/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": null,
+    "projectKeys": []
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "node": "entry",
+      "outcome": "NEW",
+      "elapsedMs": 12,
+      "occurredAt": "2026-11-29T09:34:32.89017Z"
+    },
+    {
+      "sequence": 2,
+      "node": "resolve_context",
+      "outcome": "SCOPE_INFERRED",
+      "elapsedMs": 2939,
+      "occurredAt": "2026-11-29T09:34:35.833186Z"
+    },
+    {
+      "sequence": 3,
+      "node": "retrieve",
+      "outcome": "HYBRID:18",
+      "elapsedMs": 230,
+      "occurredAt": "2026-11-29T09:34:36.066884Z"
+    },
+    {
+      "sequence": 4,
+      "node": "evaluate_evidence",
+      "outcome": "CANDIDATES:14",
+      "elapsedMs": 17,
+      "occurredAt": "2026-11-29T09:34:36.099236Z"
+    },
+    {
+      "sequence": 5,
+      "node": "generate_answer",
+      "outcome": "MODEL_OUTPUT",
+      "elapsedMs": 897,
+      "occurredAt": "2026-11-29T09:34:37.002271Z"
+    },
+    {
+      "sequence": 6,
+      "node": "validate_citation",
+      "outcome": "ANSWERED",
+      "elapsedMs": 17,
+      "occurredAt": "2026-11-29T09:34:37.022838Z"
+    },
+    {
+      "sequence": 7,
+      "node": "present_answer",
+      "outcome": "GROUNDED_SUMMARY",
+      "elapsedMs": 2404,
+      "occurredAt": "2026-11-29T09:34:39.435272Z"
+    },
+    {
+      "sequence": 8,
+      "node": "calculate_duration",
+      "outcome": "VERIFIED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-29T09:34:39.455969Z"
+    },
+    {
+      "sequence": 9,
+      "node": "complete",
+      "outcome": "ANSWERED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-29T09:34:39.45844Z"
+    }
+  ]
+}

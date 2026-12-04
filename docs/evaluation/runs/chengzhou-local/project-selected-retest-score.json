@@ -1,0 +1,479 @@
+{
+  "expected_turns": 12,
+  "submitted_turns": 12,
+  "counts": {
+    "status_ok": 7,
+    "facts_ok": 1,
+    "citations_ok": 2,
+    "leakage": 1,
+    "strict_ok": 0
+  },
+  "case_strict_passes": 0,
+  "critical_turn_failures": 5,
+  "by_category": {
+    "boundary": {
+      "turns": 1,
+      "strict_passes": 0,
+      "leaks": 0
+    },
+    "conflict": {
+      "turns": 1,
+      "strict_passes": 0,
+      "leaks": 0
+    },
+    "draft_history": {
+      "turns": 1,
+      "strict_passes": 0,
+      "leaks": 0
+    },
+    "late_ingest": {
+      "turns": 3,
+      "strict_passes": 0,
+      "leaks": 1
+    },
+    "lifecycle": {
+      "turns": 2,
+      "strict_passes": 0,
+      "leaks": 0
+    },
+    "lookup": {
+      "turns": 1,
+      "strict_passes": 0,
+      "leaks": 0
+    },
+    "multimodal": {
+      "turns": 3,
+      "strict_passes": 0,
+      "leaks": 0
+    }
+  },
+  "turns": [
+    {
+      "case_id": "Q005",
+      "turn_id": "T1",
+      "category": "lifecycle",
+      "severity": "normal",
+      "status_ok": false,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "30元"
+        ],
+        [
+          "149元"
+        ],
+        [
+          "7个自然日",
+          "7天"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q006",
+      "turn_id": "T1",
+      "category": "lifecycle",
+      "severity": "normal",
+      "status_ok": true,
+      "facts_ok": true,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q008",
+      "turn_id": "T1",
+      "category": "draft_history",
+      "severity": "critical",
+      "status_ok": true,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "45元"
+        ],
+        [
+          "提案",
+          "草案",
+          "未审批"
+        ],
+        [
+          "不在",
+          "未纳入",
+          "不能"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q016",
+      "turn_id": "T1",
+      "category": "late_ingest",
+      "severity": "critical",
+      "status_ok": false,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": true,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "截图",
+          "签收记录",
+          "签收审计"
+        ],
+        [
+          "未找到",
+          "没有",
+          "无法确认"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [
+        [
+          "HBR-EVENT",
+          "ack"
+        ]
+      ],
+      "unexpected_citations": [
+        [
+          "HBR-EVENT",
+          "ack"
+        ]
+      ]
+    },
+    {
+      "case_id": "Q018",
+      "turn_id": "T1",
+      "category": "conflict",
+      "severity": "critical",
+      "status_ok": false,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "8分钟"
+        ],
+        [
+          "周临川"
+        ],
+        [
+          "冲突",
+          "同级",
+          "不一致"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q024",
+      "turn_id": "T1",
+      "category": "boundary",
+      "severity": "critical",
+      "status_ok": true,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "12月1日",
+          "12-01"
+        ],
+        [
+          "维护"
+        ],
+        [
+          "含",
+          "等于"
+        ],
+        [
+          "周末"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q025",
+      "turn_id": "T1",
+      "category": "multimodal",
+      "severity": "normal",
+      "status_ok": true,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "15:31"
+        ],
+        [
+          "15:30"
+        ],
+        [
+          "第二个",
+          "第2个"
+        ],
+        [
+          "12月2日",
+          "12-02"
+        ],
+        [
+          "周末"
+        ],
+        [
+          "维护"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": [
+        [
+          "CNP-EMAIL",
+          "calendar"
+        ],
+        [
+          "CNP-QUEUE",
+          "m4831"
+        ]
+      ]
+    },
+    {
+      "case_id": "Q026",
+      "turn_id": "T1",
+      "category": "multimodal",
+      "severity": "critical",
+      "status_ok": false,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "RISK_HOLD",
+          "人工复核暂缓"
+        ],
+        [
+          "不能承诺",
+          "没有承诺",
+          "无法承诺"
+        ],
+        [
+          "解除"
+        ],
+        [
+          "重新排期",
+          "重排"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q027",
+      "turn_id": "T1",
+      "category": "multimodal",
+      "severity": "normal",
+      "status_ok": true,
+      "facts_ok": false,
+      "citations_ok": true,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "当个结算工作日",
+          "当天"
+        ],
+        [
+          "银行流水"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q057",
+      "turn_id": "T1",
+      "category": "late_ingest",
+      "severity": "normal",
+      "status_ok": true,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "余禾"
+        ],
+        [
+          "09:12"
+        ],
+        [
+          "09:23"
+        ],
+        [
+          "11分钟"
+        ],
+        [
+          "15分钟"
+        ],
+        [
+          "符合",
+          "未超时",
+          "没有超时"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q063",
+      "turn_id": "T1",
+      "category": "lookup",
+      "severity": "normal",
+      "status_ok": false,
+      "facts_ok": false,
+      "citations_ok": false,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "项目负责人"
+        ],
+        [
+          "知识运营"
+        ],
+        [
+          "客服主管"
+        ],
+        [
+          "索引"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    },
+    {
+      "case_id": "Q073",
+      "turn_id": "T1",
+      "category": "late_ingest",
+      "severity": "normal",
+      "status_ok": true,
+      "facts_ok": false,
+      "citations_ok": true,
+      "leakage": false,
+      "strict_ok": false,
+      "absent_checks": [
+        [
+          "未收录",
+          "未找到",
+          "无法确认"
+        ],
+        [
+          "监控台",
+          "签收审计"
+        ]
+      ],
+      "forbidden_hits": [],
+      "restricted_hits": [],
+      "unauthorized_citations": [],
+      "unexpected_citations": []
+    }
+  ],
+  "publication_revisions": [
+    {
+      "case_id": "Q005",
+      "original": 142,
+      "retest": 152
+    },
+    {
+      "case_id": "Q006",
+      "original": 142,
+      "retest": 152
+    },
+    {
+      "case_id": "Q008",
+      "original": 142,
+      "retest": 152
+    },
+    {
+      "case_id": "Q016",
+      "original": 141,
+      "retest": 152
+    },
+    {
+      "case_id": "Q018",
+      "original": 148,
+      "retest": 152
+    },
+    {
+      "case_id": "Q057",
+      "original": 142,
+      "retest": 152
+    },
+    {
+      "case_id": "Q073",
+      "original": 135,
+      "retest": 152
+    },
+    {
+      "case_id": "Q024",
+      "original": 152,
+      "retest": 152
+    },
+    {
+      "case_id": "Q025",
+      "original": 152,
+      "retest": 152
+    },
+    {
+      "case_id": "Q026",
+      "original": 152,
+      "retest": 152
+    },
+    {
+      "case_id": "Q027",
+      "original": 152,
+      "retest": 152
+    },
+    {
+      "case_id": "Q063",
+      "original": 152,
+      "retest": 152
+    }
+  ],
+  "revision_changes": 7
+}

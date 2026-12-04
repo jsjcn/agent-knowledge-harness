@@ -1,0 +1,958 @@
+{
+  "restartedWhilePaused": true,
+  "publishedAfterConfirmation": true,
+  "clarification": [
+    {
+      "taskId": "8d573c53-b805-4656-86c6-4eb7ebe5b43f",
+      "status": "WAITING_CLARIFICATION",
+      "projectKey": null,
+      "options": [
+        {
+          "projectKey": "A",
+          "displayName": "示例项目 A"
+        },
+        {
+          "projectKey": "B",
+          "displayName": "示例项目 B"
+        }
+      ],
+      "asOf": "2026-11-28T09:40:52.623564256Z",
+      "publicationRevision": 22,
+      "chatModel": "qwen2.5vl:7b",
+      "embeddingModel": null,
+      "answer": "请先选择要查询的项目或团队共享空间。",
+      "claims": [],
+      "citations": [],
+      "eventsUrl": "/api/agent/tasks/8d573c53-b805-4656-86c6-4eb7ebe5b43f/events",
+      "stateVersion": 1,
+      "followUpId": "5b2b1703-e24e-4101-8c76-19c616ea17f4",
+      "ruleFact": null
+    },
+    {
+      "taskId": "8d573c53-b805-4656-86c6-4eb7ebe5b43f",
+      "status": "WAITING_CLARIFICATION",
+      "stateVersion": 3,
+      "originalQuestion": "每项任务通常会给几条建议供核对？",
+      "projectKey": null,
+      "publicationRevision": 22,
+      "followUp": {
+        "id": "8ebc14e7-7e61-468c-bbbf-68042133a320",
+        "kind": "CLARIFICATION",
+        "status": "OPEN",
+        "projectKey": null,
+        "assignee": "demo-owner",
+        "prompt": "请先选择要查询的项目或团队共享空间。",
+        "createdAt": "2026-11-28T09:40:58.766043Z",
+        "expiresAt": "2026-11-30T09:40:58.766043Z"
+      },
+      "answer": {
+        "taskId": "8d573c53-b805-4656-86c6-4eb7ebe5b43f",
+        "status": "WAITING_CLARIFICATION",
+        "projectKey": null,
+        "options": [
+          {
+            "projectKey": "A",
+            "displayName": "示例项目 A"
+          },
+          {
+            "projectKey": "B",
+            "displayName": "示例项目 B"
+          }
+        ],
+        "asOf": "2026-11-28T09:40:58.730735695Z",
+        "publicationRevision": 22,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": null,
+        "answer": "请先选择要查询的项目或团队共享空间。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/8d573c53-b805-4656-86c6-4eb7ebe5b43f/events",
+        "stateVersion": 3,
+        "followUpId": "8ebc14e7-7e61-468c-bbbf-68042133a320",
+        "ruleFact": null
+      }
+    },
+    {
+      "taskId": "8d573c53-b805-4656-86c6-4eb7ebe5b43f",
+      "status": "COMPLETED",
+      "stateVersion": 5,
+      "originalQuestion": "每项任务通常会给几条建议供核对？",
+      "projectKey": "A",
+      "publicationRevision": 22,
+      "followUp": null,
+      "answer": {
+        "taskId": "8d573c53-b805-4656-86c6-4eb7ebe5b43f",
+        "status": "ANSWERED",
+        "projectKey": "A",
+        "options": [],
+        "asOf": "2026-11-28T09:40:59.020064587Z",
+        "publicationRevision": 22,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+        "answer": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+        "claims": [
+          {
+            "text": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。",
+            "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733"
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "f4a05da6-d691-4362-950c-a90332fdb733",
+            "documentId": "107f694e-8dcb-4213-9b15-2c42e11cb8ce",
+            "versionId": "0018f769-5562-4a71-a35a-3ca5d3dfe908",
+            "versionNo": 1,
+            "title": "添加链接用户操作指南和每次任务建议数量",
+            "scope": "PROJECT",
+            "projectKey": "A",
+            "anchor": {
+              "pageNumber": null,
+              "section": "添加链接用户操作指南和每次任务建议数量",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "paragraphNumber": null
+            },
+            "fileUrl": "/api/documents/107f694e-8dcb-4213-9b15-2c42e11cb8ce/versions/0018f769-5562-4a71-a35a-3ca5d3dfe908/file",
+            "originalUrl": "https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en",
+            "sourceNote": "资料类型 官方用户指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Growth/Tools/Add_a_link/en\n原文定位 How does this system work? · Configuration。核验日期 2026-11-28。",
+            "excerpt": "用户帮助页介绍添加链接任务，每次提供 2 到 10 条候选链接供核对。机器可能选择了不宜加链接的词，也可能指向错误条目，编辑者应逐项判断。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/8d573c53-b805-4656-86c6-4eb7ebe5b43f/events",
+        "stateVersion": 5,
+        "followUpId": null,
+        "ruleFact": null
+      }
+    }
+  ],
+  "clarificationEvents": [
+    {
+      "sequence": 1,
+      "node": "entry",
+      "outcome": "NEW",
+      "elapsedMs": 5,
+      "occurredAt": "2026-11-28T09:40:52.655642Z"
+    },
+    {
+      "sequence": 2,
+      "node": "resolve_context",
+      "outcome": "AMBIGUOUS",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:52.659684Z"
+    },
+    {
+      "sequence": 3,
+      "node": "clarify",
+      "outcome": "WAITING",
+      "elapsedMs": 4,
+      "occurredAt": "2026-11-28T09:40:52.66569Z"
+    },
+    {
+      "sequence": 4,
+      "node": "checkpoint",
+      "outcome": "WAITING_CLARIFICATION",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:52.672521Z"
+    },
+    {
+      "sequence": 5,
+      "node": "input_accepted",
+      "outcome": "CLARIFIED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:58.723074Z"
+    },
+    {
+      "sequence": 6,
+      "node": "entry",
+      "outcome": "CHECKPOINT_LOADED",
+      "elapsedMs": 3,
+      "occurredAt": "2026-11-28T09:40:58.755272Z"
+    },
+    {
+      "sequence": 7,
+      "node": "resume_context",
+      "outcome": "RESUMED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:58.758994Z"
+    },
+    {
+      "sequence": 8,
+      "node": "clarify",
+      "outcome": "WAITING",
+      "elapsedMs": 2,
+      "occurredAt": "2026-11-28T09:40:58.762901Z"
+    },
+    {
+      "sequence": 9,
+      "node": "checkpoint",
+      "outcome": "WAITING_CLARIFICATION",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:58.766043Z"
+    },
+    {
+      "sequence": 10,
+      "node": "input_accepted",
+      "outcome": "CLARIFIED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:59.0142Z"
+    },
+    {
+      "sequence": 11,
+      "node": "entry",
+      "outcome": "CHECKPOINT_LOADED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:59.021262Z"
+    },
+    {
+      "sequence": 12,
+      "node": "resume_context",
+      "outcome": "RESUMED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:59.022817Z"
+    },
+    {
+      "sequence": 13,
+      "node": "retrieve",
+      "outcome": "HYBRID:22",
+      "elapsedMs": 169,
+      "occurredAt": "2026-11-28T09:40:59.194036Z"
+    },
+    {
+      "sequence": 14,
+      "node": "evaluate_evidence",
+      "outcome": "CANDIDATES:14",
+      "elapsedMs": 10,
+      "occurredAt": "2026-11-28T09:40:59.208718Z"
+    },
+    {
+      "sequence": 15,
+      "node": "generate_answer",
+      "outcome": "MODEL_OUTPUT",
+      "elapsedMs": 1614,
+      "occurredAt": "2026-11-28T09:41:00.827237Z"
+    },
+    {
+      "sequence": 16,
+      "node": "validate_citation",
+      "outcome": "ANSWERED",
+      "elapsedMs": 4,
+      "occurredAt": "2026-11-28T09:41:00.833496Z"
+    },
+    {
+      "sequence": 17,
+      "node": "complete",
+      "outcome": "ANSWERED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:00.83625Z"
+    }
+  ],
+  "confirmation": [
+    {
+      "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+      "status": "WAITING_CONFIRMATION",
+      "projectKey": "B",
+      "options": [],
+      "asOf": "2022-01-28T08:21:06Z",
+      "publicationRevision": 22,
+      "chatModel": "qwen2.5vl:7b",
+      "embeddingModel": null,
+      "answer": "该项目的已发布规则与适用期内的实际观测不一致。已提交负责人确认，登记规则继续保持原状态。",
+      "claims": [],
+      "citations": [
+        {
+          "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+          "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+          "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+          "versionNo": 1,
+          "title": "添加图片桌面端实验的预期门槛行为 T300336",
+          "scope": "PROJECT",
+          "projectKey": "B",
+          "anchor": {
+            "pageNumber": null,
+            "section": "添加图片桌面端实验的预期门槛行为 T300336",
+            "lineStart": 11,
+            "lineEnd": 11,
+            "paragraphNumber": null
+          },
+          "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+          "originalUrl": "https://phabricator.wikimedia.org/T300336",
+          "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+          "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+        },
+        {
+          "evidenceId": "4424dfc4-dc1c-488c-a550-0c3d6a27f91d",
+          "documentId": "66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c",
+          "versionId": "09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9",
+          "versionNo": 1,
+          "title": "添加图片桌面端实验实际出现移动端门槛 T300336",
+          "scope": "PROJECT",
+          "projectKey": "B",
+          "anchor": {
+            "pageNumber": null,
+            "section": "添加图片桌面端实验实际出现移动端门槛 T300336",
+            "lineStart": 11,
+            "lineEnd": 11,
+            "paragraphNumber": null
+          },
+          "fileUrl": "/api/documents/66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c/versions/09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9/file",
+          "originalUrl": "https://phabricator.wikimedia.org/T300336",
+          "sourceNote": "资料类型 团队缺陷报告 · 实际观测。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What happens?。核验日期 2026-11-28。",
+          "excerpt": "T300336 记录，在 2022 年 1 月 28 日所报告的测试中，imagerecommendation 实验组账号在移动网页可以访问图片建议。在桌面网页点击同一个任务时，实际弹出了仅限移动端的限制对话框。"
+        }
+      ],
+      "eventsUrl": "/api/agent/tasks/a2ff9e8b-1eea-487c-9b9b-02906cda0244/events",
+      "stateVersion": 1,
+      "followUpId": "b3a75b5e-1b37-4625-a784-5d7f934aa403",
+      "ruleFact": null
+    },
+    {
+      "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+      "status": "WAITING_CLARIFICATION",
+      "stateVersion": 3,
+      "originalQuestion": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+      "projectKey": "B",
+      "publicationRevision": 22,
+      "followUp": {
+        "id": "a477b48c-a6da-4465-9ead-db854578f12c",
+        "kind": "CLARIFICATION",
+        "status": "OPEN",
+        "projectKey": "B",
+        "assignee": "demo-other",
+        "prompt": "请补充工单的客户端和实验分组。",
+        "createdAt": "2026-11-28T09:41:01.103687Z",
+        "expiresAt": "2026-11-30T09:41:01.103687Z"
+      },
+      "answer": {
+        "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+        "status": "WAITING_CLARIFICATION",
+        "projectKey": "B",
+        "options": [],
+        "asOf": "2022-01-28T08:21:06Z",
+        "publicationRevision": 22,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": null,
+        "answer": "请补充工单的客户端和实验分组。",
+        "claims": [],
+        "citations": [],
+        "eventsUrl": "/api/agent/tasks/a2ff9e8b-1eea-487c-9b9b-02906cda0244/events",
+        "stateVersion": 3,
+        "followUpId": "a477b48c-a6da-4465-9ead-db854578f12c",
+        "ruleFact": null
+      }
+    },
+    {
+      "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+      "status": "WAITING_CONFIRMATION",
+      "stateVersion": 5,
+      "originalQuestion": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+      "projectKey": "B",
+      "publicationRevision": 22,
+      "followUp": {
+        "id": "ef733a73-6654-42b1-8b44-56319847b7b6",
+        "kind": "CONFIRMATION",
+        "status": "OPEN",
+        "projectKey": "B",
+        "assignee": "demo-owner",
+        "prompt": "该项目的已发布规则与适用期内的实际观测不一致。已提交负责人确认，登记规则继续保持原状态。",
+        "createdAt": "2026-11-28T09:41:01.217935Z",
+        "expiresAt": "2026-11-30T09:41:01.217935Z"
+      },
+      "answer": {
+        "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+        "status": "WAITING_CONFIRMATION",
+        "projectKey": "B",
+        "options": [],
+        "asOf": "2022-01-28T08:21:06Z",
+        "publicationRevision": 22,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": null,
+        "answer": "该项目的已发布规则与适用期内的实际观测不一致。已提交负责人确认，登记规则继续保持原状态。",
+        "claims": [],
+        "citations": [
+          {
+            "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+            "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+            "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+            "versionNo": 1,
+            "title": "添加图片桌面端实验的预期门槛行为 T300336",
+            "scope": "PROJECT",
+            "projectKey": "B",
+            "anchor": {
+              "pageNumber": null,
+              "section": "添加图片桌面端实验的预期门槛行为 T300336",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "paragraphNumber": null
+            },
+            "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+            "originalUrl": "https://phabricator.wikimedia.org/T300336",
+            "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+            "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+          },
+          {
+            "evidenceId": "4424dfc4-dc1c-488c-a550-0c3d6a27f91d",
+            "documentId": "66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c",
+            "versionId": "09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9",
+            "versionNo": 1,
+            "title": "添加图片桌面端实验实际出现移动端门槛 T300336",
+            "scope": "PROJECT",
+            "projectKey": "B",
+            "anchor": {
+              "pageNumber": null,
+              "section": "添加图片桌面端实验实际出现移动端门槛 T300336",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "paragraphNumber": null
+            },
+            "fileUrl": "/api/documents/66b8c70c-d76d-4eb4-91d4-e6bc866a5a3c/versions/09d0ce8b-37b8-4ffd-b9d1-be00299b6fe9/file",
+            "originalUrl": "https://phabricator.wikimedia.org/T300336",
+            "sourceNote": "资料类型 团队缺陷报告 · 实际观测。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What happens?。核验日期 2026-11-28。",
+            "excerpt": "T300336 记录，在 2022 年 1 月 28 日所报告的测试中，imagerecommendation 实验组账号在移动网页可以访问图片建议。在桌面网页点击同一个任务时，实际弹出了仅限移动端的限制对话框。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/a2ff9e8b-1eea-487c-9b9b-02906cda0244/events",
+        "stateVersion": 5,
+        "followUpId": "ef733a73-6654-42b1-8b44-56319847b7b6",
+        "ruleFact": null
+      }
+    },
+    {
+      "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+      "status": "COMPLETED",
+      "stateVersion": 7,
+      "originalQuestion": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+      "projectKey": "B",
+      "publicationRevision": 23,
+      "followUp": null,
+      "answer": {
+        "taskId": "a2ff9e8b-1eea-487c-9b9b-02906cda0244",
+        "status": "ANSWERED",
+        "projectKey": "B",
+        "options": [],
+        "asOf": "2022-01-28T08:21:06Z",
+        "publicationRevision": 23,
+        "chatModel": "qwen2.5vl:7b",
+        "embeddingModel": null,
+        "answer": "负责人已确认，以下为查询时点适用的正式规则。\n\n0 FLAG",
+        "claims": [
+          {
+            "text": "0 FLAG",
+            "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f"
+          }
+        ],
+        "citations": [
+          {
+            "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+            "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+            "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+            "versionNo": 1,
+            "title": "添加图片桌面端实验的预期门槛行为 T300336",
+            "scope": "PROJECT",
+            "projectKey": "B",
+            "anchor": {
+              "pageNumber": null,
+              "section": "添加图片桌面端实验的预期门槛行为 T300336",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "paragraphNumber": null
+            },
+            "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+            "originalUrl": "https://phabricator.wikimedia.org/T300336",
+            "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+            "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+          }
+        ],
+        "eventsUrl": "/api/agent/tasks/a2ff9e8b-1eea-487c-9b9b-02906cda0244/events",
+        "stateVersion": 7,
+        "followUpId": null,
+        "ruleFact": {
+          "key": "add_image_desktop_experiment_mobile_gate",
+          "ruleVersionId": "567e3aae-396a-4a1e-8bf8-f16148820952",
+          "amount": 0.0,
+          "unit": "FLAG"
+        }
+      }
+    }
+  ],
+  "confirmationEvents": [
+    {
+      "sequence": 1,
+      "node": "entry",
+      "outcome": "NEW",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:52.742734Z"
+    },
+    {
+      "sequence": 2,
+      "node": "resolve_context",
+      "outcome": "SCOPED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:52.744379Z"
+    },
+    {
+      "sequence": 3,
+      "node": "retrieve",
+      "outcome": "RULE_FOUND",
+      "elapsedMs": 11,
+      "occurredAt": "2026-11-28T09:40:52.757403Z"
+    },
+    {
+      "sequence": 4,
+      "node": "evaluate_evidence",
+      "outcome": "FORMAL_RULE",
+      "elapsedMs": 5,
+      "occurredAt": "2026-11-28T09:40:52.764616Z"
+    },
+    {
+      "sequence": 5,
+      "node": "generate_answer",
+      "outcome": "RULE_REGISTRY",
+      "elapsedMs": 1,
+      "occurredAt": "2026-11-28T09:40:52.767797Z"
+    },
+    {
+      "sequence": 6,
+      "node": "validate_citation",
+      "outcome": "RULE_OBSERVATION_CONFLICT",
+      "elapsedMs": 7,
+      "occurredAt": "2026-11-28T09:40:52.776144Z"
+    },
+    {
+      "sequence": 7,
+      "node": "request_confirmation",
+      "outcome": "PROJECT_OWNER_REQUIRED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:52.778994Z"
+    },
+    {
+      "sequence": 8,
+      "node": "checkpoint",
+      "outcome": "WAITING_CONFIRMATION",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:40:52.781365Z"
+    },
+    {
+      "sequence": 9,
+      "node": "input_accepted",
+      "outcome": "REQUEST_MORE_INFO",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.093012Z"
+    },
+    {
+      "sequence": 10,
+      "node": "entry",
+      "outcome": "CHECKPOINT_LOADED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.099253Z"
+    },
+    {
+      "sequence": 11,
+      "node": "resume_context",
+      "outcome": "RESUMED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.100591Z"
+    },
+    {
+      "sequence": 12,
+      "node": "clarify",
+      "outcome": "WAITING",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.102375Z"
+    },
+    {
+      "sequence": 13,
+      "node": "checkpoint",
+      "outcome": "WAITING_CLARIFICATION",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.103687Z"
+    },
+    {
+      "sequence": 14,
+      "node": "input_accepted",
+      "outcome": "CLARIFIED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.183594Z"
+    },
+    {
+      "sequence": 15,
+      "node": "entry",
+      "outcome": "CHECKPOINT_LOADED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.18941Z"
+    },
+    {
+      "sequence": 16,
+      "node": "resume_context",
+      "outcome": "RESUMED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.190701Z"
+    },
+    {
+      "sequence": 17,
+      "node": "retrieve",
+      "outcome": "RULE_FOUND",
+      "elapsedMs": 10,
+      "occurredAt": "2026-11-28T09:41:01.201828Z"
+    },
+    {
+      "sequence": 18,
+      "node": "evaluate_evidence",
+      "outcome": "FORMAL_RULE",
+      "elapsedMs": 2,
+      "occurredAt": "2026-11-28T09:41:01.205512Z"
+    },
+    {
+      "sequence": 19,
+      "node": "generate_answer",
+      "outcome": "RULE_REGISTRY",
+      "elapsedMs": 1,
+      "occurredAt": "2026-11-28T09:41:01.207963Z"
+    },
+    {
+      "sequence": 20,
+      "node": "validate_citation",
+      "outcome": "RULE_OBSERVATION_CONFLICT",
+      "elapsedMs": 5,
+      "occurredAt": "2026-11-28T09:41:01.214932Z"
+    },
+    {
+      "sequence": 21,
+      "node": "request_confirmation",
+      "outcome": "PROJECT_OWNER_REQUIRED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.216304Z"
+    },
+    {
+      "sequence": 22,
+      "node": "checkpoint",
+      "outcome": "WAITING_CONFIRMATION",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.217935Z"
+    },
+    {
+      "sequence": 23,
+      "node": "input_accepted",
+      "outcome": "CONFIRM",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.389794Z"
+    },
+    {
+      "sequence": 24,
+      "node": "entry",
+      "outcome": "CHECKPOINT_LOADED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.403682Z"
+    },
+    {
+      "sequence": 25,
+      "node": "resume_context",
+      "outcome": "RESUMED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.404813Z"
+    },
+    {
+      "sequence": 26,
+      "node": "retrieve",
+      "outcome": "RULE_FOUND",
+      "elapsedMs": 4,
+      "occurredAt": "2026-11-28T09:41:01.41019Z"
+    },
+    {
+      "sequence": 27,
+      "node": "evaluate_evidence",
+      "outcome": "FORMAL_RULE",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.411635Z"
+    },
+    {
+      "sequence": 28,
+      "node": "generate_answer",
+      "outcome": "RULE_REGISTRY",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.412794Z"
+    },
+    {
+      "sequence": 29,
+      "node": "validate_citation",
+      "outcome": "FORMAL_RULE_AFTER_REVIEW",
+      "elapsedMs": 4,
+      "occurredAt": "2026-11-28T09:41:01.41792Z"
+    },
+    {
+      "sequence": 30,
+      "node": "complete",
+      "outcome": "ANSWERED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.420254Z"
+    }
+  ],
+  "postFix": {
+    "taskId": "41d47ceb-032b-43d3-9f15-33149bc56064",
+    "status": "ANSWERED",
+    "projectKey": "B",
+    "options": [],
+    "asOf": "2022-01-28T09:23:37Z",
+    "publicationRevision": 23,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "0 FLAG",
+    "claims": [
+      {
+        "text": "0 FLAG",
+        "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7"
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "3ffd292e-6cdd-465f-9c28-acc5cc9793b7",
+        "documentId": "1646eb24-ae9d-472f-9d35-a8d81706f2b4",
+        "versionId": "a9f9d260-f747-4dcf-b2fd-01436ddf5e0c",
+        "versionNo": 1,
+        "title": "添加图片桌面端实验修复同步到生产的记录 T300336",
+        "scope": "PROJECT",
+        "projectKey": "B",
+        "anchor": {
+          "pageNumber": null,
+          "section": "添加图片桌面端实验修复同步到生产的记录 T300336",
+          "lineStart": 11,
+          "lineEnd": 11,
+          "paragraphNumber": null
+        },
+        "fileUrl": "/api/documents/1646eb24-ae9d-472f-9d35-a8d81706f2b4/versions/a9f9d260-f747-4dcf-b2fd-01436ddf5e0c/file",
+        "originalUrl": "https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1",
+        "sourceNote": "资料类型 生产发布记录 · 修复同步。\n原始出处 Wikimedia Server Admin Log · https://sal.toolforge.org/log/da7_n34B8Fs0LHO5Ubv1\n原文定位 2022-01-28 production event 09:23 · T298122 / T300336。核验日期 2026-11-28。",
+        "excerpt": "Wikimedia 生产变更日志记录，2022 年 1 月 28 日 09:23 UTC 已同步 GrowthExperiments 配置以关闭移动端限制门槛。日志关联添加图片桌面实验工单 T298122 和缺陷 T300336。具体同步事件在工单中标为 09:23:37 UTC。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/41d47ceb-032b-43d3-9f15-33149bc56064/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": {
+      "key": "add_image_desktop_experiment_mobile_gate",
+      "ruleVersionId": "7145f6df-9337-4453-92e8-521a5bf95be7",
+      "amount": 0.0,
+      "unit": "FLAG"
+    }
+  },
+  "rejected": {
+    "taskId": "38e1de9a-ac1e-47ef-b667-c54d5edff2f7",
+    "status": "COMPLETED",
+    "stateVersion": 3,
+    "originalQuestion": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？",
+    "projectKey": "B",
+    "publicationRevision": 23,
+    "followUp": null,
+    "answer": {
+      "taskId": "38e1de9a-ac1e-47ef-b667-c54d5edff2f7",
+      "status": "ANSWERED",
+      "projectKey": "B",
+      "options": [],
+      "asOf": "2022-01-28T08:21:06Z",
+      "publicationRevision": 23,
+      "chatModel": "qwen2.5vl:7b",
+      "embeddingModel": null,
+      "answer": "负责人驳回采用争议观测，以下为已生效的登记规则。\n\n0 FLAG",
+      "claims": [
+        {
+          "text": "0 FLAG",
+          "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f"
+        }
+      ],
+      "citations": [
+        {
+          "evidenceId": "3826a468-4522-4cac-88ad-83f74847be4f",
+          "documentId": "cea3d5ab-36c3-4bdc-8fd3-792d03caba18",
+          "versionId": "f98e0062-458b-4e8d-958a-892131524f77",
+          "versionNo": 1,
+          "title": "添加图片桌面端实验的预期门槛行为 T300336",
+          "scope": "PROJECT",
+          "projectKey": "B",
+          "anchor": {
+            "pageNumber": null,
+            "section": "添加图片桌面端实验的预期门槛行为 T300336",
+            "lineStart": 11,
+            "lineEnd": 11,
+            "paragraphNumber": null
+          },
+          "fileUrl": "/api/documents/cea3d5ab-36c3-4bdc-8fd3-792d03caba18/versions/f98e0062-458b-4e8d-958a-892131524f77/file",
+          "originalUrl": "https://phabricator.wikimedia.org/T300336",
+          "sourceNote": "资料类型 团队工单 · 预期行为。\n原始出处 Wikimedia Phabricator · Growth 团队 · https://phabricator.wikimedia.org/T300336\n原文定位 Description → What should have happened instead?。核验日期 2026-11-28。",
+          "excerpt": "T300336 在 2022 年 1 月 28 日记录了添加图片桌面网页实验。对于 imagerecommendation 实验组账号，团队的预期是点击添加图片任务后，桌面网页不应展示仅限移动端的限制弹窗。"
+        }
+      ],
+      "eventsUrl": "/api/agent/tasks/38e1de9a-ac1e-47ef-b667-c54d5edff2f7/events",
+      "stateVersion": 3,
+      "followUpId": null,
+      "ruleFact": {
+        "key": "add_image_desktop_experiment_mobile_gate",
+        "ruleVersionId": "567e3aae-396a-4a1e-8bf8-f16148820952",
+        "amount": 0.0,
+        "unit": "FLAG"
+      }
+    }
+  },
+  "missingEvidence": {
+    "taskId": "b07655a3-00b4-483f-a177-c4f92e7fbe0b",
+    "status": "PARTIAL",
+    "projectKey": "B",
+    "options": [],
+    "asOf": "2026-11-28T09:41:01.974106193Z",
+    "publicationRevision": 23,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+    "answer": "下列证据只能支持部分结论。其余部分需要补充适用条件或项目资料。\n\n具体配置适用于所在维基站点。帮助页建议先在当地社区讨论，再保存选定的配置。要回答指定站点实际设了多少，需查看该站点的配置。",
+    "claims": [
+      {
+        "text": "具体配置适用于所在维基站点。帮助页建议先在当地社区讨论，再保存选定的配置。要回答指定站点实际设了多少，需查看该站点的配置。",
+        "evidenceId": "faca2b6b-b320-42e8-877a-8532546c744f"
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "faca2b6b-b320-42e8-877a-8532546c744f",
+        "documentId": "6b745d62-b3de-4a65-87dc-b3fd7eb45111",
+        "versionId": "ec9e2663-1c76-4e26-9a28-e07823e387a9",
+        "versionNo": 1,
+        "title": "Growth 社区配置权限与 Special:CommunityConfiguration 入口",
+        "scope": "GLOBAL",
+        "projectKey": null,
+        "anchor": {
+          "pageNumber": null,
+          "section": "Growth 社区配置权限与 Special:CommunityConfiguration 入口",
+          "lineStart": 13,
+          "lineEnd": 13,
+          "paragraphNumber": null
+        },
+        "fileUrl": "/api/documents/6b745d62-b3de-4a65-87dc-b3fd7eb45111/versions/ec9e2663-1c76-4e26-9a28-e07823e387a9/file",
+        "originalUrl": "https://www.mediawiki.org/wiki/Help:Community_Configuration#Who_can_edit_the_configuration",
+        "sourceNote": "资料类型 官方管理指南。\n原始出处 Wikimedia Foundation Growth 团队 · https://www.mediawiki.org/wiki/Help:Community_Configuration#Who_can_edit_the_configuration\n原文定位 Configure the features → Who can edit the configuration。核验日期 2026-11-28。",
+        "excerpt": "具体配置适用于所在维基站点。帮助页建议先在当地社区讨论，再保存选定的配置。要回答指定站点实际设了多少，需查看该站点的配置。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/b07655a3-00b4-483f-a177-c4f92e7fbe0b/events",
+    "stateVersion": 1,
+    "followUpId": "03fc30ad-4db0-499c-ade5-8f1cd33742c7",
+    "ruleFact": null
+  },
+  "missingEvidenceEvents": [
+    {
+      "sequence": 1,
+      "node": "entry",
+      "outcome": "NEW",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.9763Z"
+    },
+    {
+      "sequence": 2,
+      "node": "resolve_context",
+      "outcome": "SCOPED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:01.977598Z"
+    },
+    {
+      "sequence": 3,
+      "node": "retrieve",
+      "outcome": "HYBRID:28",
+      "elapsedMs": 29,
+      "occurredAt": "2026-11-28T09:41:02.008394Z"
+    },
+    {
+      "sequence": 4,
+      "node": "evaluate_evidence",
+      "outcome": "CANDIDATES:14",
+      "elapsedMs": 1,
+      "occurredAt": "2026-11-28T09:41:02.011908Z"
+    },
+    {
+      "sequence": 5,
+      "node": "generate_answer",
+      "outcome": "MODEL_OUTPUT",
+      "elapsedMs": 1381,
+      "occurredAt": "2026-11-28T09:41:03.395063Z"
+    },
+    {
+      "sequence": 6,
+      "node": "validate_citation",
+      "outcome": "INSUFFICIENT",
+      "elapsedMs": 2,
+      "occurredAt": "2026-11-28T09:41:03.39853Z"
+    },
+    {
+      "sequence": 7,
+      "node": "expand_query",
+      "outcome": "ROUND_1",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:03.400702Z"
+    },
+    {
+      "sequence": 8,
+      "node": "retrieve",
+      "outcome": "HYBRID:28",
+      "elapsedMs": 23,
+      "occurredAt": "2026-11-28T09:41:03.429956Z"
+    },
+    {
+      "sequence": 9,
+      "node": "evaluate_evidence",
+      "outcome": "CANDIDATES:14",
+      "elapsedMs": 1,
+      "occurredAt": "2026-11-28T09:41:03.433655Z"
+    },
+    {
+      "sequence": 10,
+      "node": "generate_answer",
+      "outcome": "MODEL_OUTPUT",
+      "elapsedMs": 1566,
+      "occurredAt": "2026-11-28T09:41:05.001922Z"
+    },
+    {
+      "sequence": 11,
+      "node": "validate_citation",
+      "outcome": "INSUFFICIENT",
+      "elapsedMs": 1,
+      "occurredAt": "2026-11-28T09:41:05.006266Z"
+    },
+    {
+      "sequence": 12,
+      "node": "expand_query",
+      "outcome": "ROUND_2",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:05.00827Z"
+    },
+    {
+      "sequence": 13,
+      "node": "retrieve",
+      "outcome": "HYBRID:28",
+      "elapsedMs": 24,
+      "occurredAt": "2026-11-28T09:41:05.034736Z"
+    },
+    {
+      "sequence": 14,
+      "node": "evaluate_evidence",
+      "outcome": "CANDIDATES:14",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:05.037881Z"
+    },
+    {
+      "sequence": 15,
+      "node": "generate_answer",
+      "outcome": "MODEL_OUTPUT",
+      "elapsedMs": 1382,
+      "occurredAt": "2026-11-28T09:41:06.421977Z"
+    },
+    {
+      "sequence": 16,
+      "node": "validate_citation",
+      "outcome": "PARTIAL",
+      "elapsedMs": 1,
+      "occurredAt": "2026-11-28T09:41:06.426947Z"
+    },
+    {
+      "sequence": 17,
+      "node": "complete",
+      "outcome": "PARTIAL",
+      "elapsedMs": 0,
+      "occurredAt": "2026-11-28T09:41:06.429308Z"
+    }
+  ]
+}

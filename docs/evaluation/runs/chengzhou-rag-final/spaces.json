@@ -1,0 +1,21 @@
+{
+  "spaces": {
+    "orion": "CZQA-ORI",
+    "harbor": "CZQA-HBR",
+    "canopy": "CZQA-CNP",
+    "staff": "CZQA-TEAM",
+    "finance": "CZQA-FIN",
+    "public": "CZQA-PUBLIC"
+  },
+  "accounts": {
+    "pmo_lin": "czqa-pmo-lin",
+    "orion_mei": "czqa-orion-mei",
+    "harbor_zhou": "czqa-harbor-zhou",
+    "canopy_xu": "czqa-canopy-xu",
+    "support_yan": "czqa-support-yan",
+    "fin_chen": "czqa-fin-chen",
+    "guest_wei": "czqa-guest-wei"
+  },
+  "api_base": "http://127.0.0.1:18088",
+  "start_revision": 0
+}

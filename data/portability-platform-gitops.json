@@ -1,0 +1,50 @@
+{
+  "id": "platform-gitops-portability-v1",
+  "verifiedOn": "2026-11-28",
+  "spaces": {
+    "release-platform": "Kubernetes Deployment 工作负载发布",
+    "gitops-delivery": "Argo CD GitOps 应用交付",
+    "GLOBAL": "平台团队共享资料"
+  },
+  "documents": [
+    {
+      "id": "kubernetes-deployment-overview",
+      "space": "release-platform",
+      "title": "Kubernetes Deployment 工作负载发布与更新",
+      "sourceRole": "REFERENCE",
+      "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "sourceSection": "Deployments → Use Case",
+      "paragraphs": ["Kubernetes Deployment 用来声明 Pod 和 ReplicaSet 的期望状态。Deployment 控制器负责逐步调整副本和版本，使实际状态接近期望状态，并支持滚动更新与回滚。"]
+    },
+    {
+      "id": "kubernetes-revision-history",
+      "space": "release-platform",
+      "title": "Deployment 旧修订历史保留与回滚条件",
+      "sourceRole": "REFERENCE",
+      "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#revision-history-limit",
+      "sourceSection": "Revision History Limit",
+      "paragraphs": ["Kubernetes Deployment 的 revisionHistoryLimit 默认保留 10 个旧 ReplicaSet，用于回滚。把它设为 0 会清理旧修订历史，之后无法回滚到这些修订。官方默认值与特定集群实际配置是两件事。"]
+    },
+    {
+      "id": "argocd-automated-sync",
+      "space": "gitops-delivery",
+      "title": "Argo CD 自动同步、删除与回滚条件",
+      "sourceRole": "REFERENCE",
+      "source": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+      "sourceSection": "Automatic Pruning · Automated Sync Semantics",
+      "paragraphs": [
+        "Argo CD 自动同步让 Git 中的期望配置应用到集群。默认情况下，发现 Git 不再定义某个资源时，自动同步不会删除该资源。需要显式启用自动清理 prune，或者手动同步时选择清理。",
+        "对已启用自动同步的 Argo CD 应用，不能使用应用回滚操作；这是自动同步的行为约束。"
+      ]
+    },
+    {
+      "id": "opengitops-principles",
+      "space": "GLOBAL",
+      "title": "OpenGitOps 四项原则",
+      "sourceRole": "REFERENCE",
+      "source": "https://opengitops.dev/#principles",
+      "sourceSection": "GitOps Principles v1.0.0",
+      "paragraphs": ["OpenGitOps 将 GitOps 原则分为声明式、版本化且不可变、自动拉取、持续协调。期望状态应保存在能够保持不可变性、版本和完整历史的系统中。"]
+    }
+  ]
+}

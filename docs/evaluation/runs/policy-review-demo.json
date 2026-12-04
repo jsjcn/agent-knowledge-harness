@@ -1,0 +1,102 @@
+{
+  "verifiedAt": "2026-12-02T17:32:27+08:00",
+  "image": "sha256:a54cf6dccf097eca9dfb8bba14a1a31418574060430854f2ed35801a370a587e",
+  "question": "宁波 NB-01 温度预警后没人签收，几分钟发短信给主管？",
+  "result": {
+    "taskId": "24d2599c-b2b7-4b82-97d7-2805734716a7",
+    "status": "WAITING_CONFIRMATION",
+    "answer": "资料里的说法有冲突，需要项目负责人确认。\n\n触发后 5 分钟仍未签收时补发短信给主管。\n\n触发后 8 分钟仍未签收时补发短信给主管。",
+    "followUpId": "956cc60b-56b3-45a1-8dc3-119cf11d1966",
+    "revision": 163,
+    "asOf": "2026-11-29T18:00:00+08:00",
+    "model": "qwen2.5vl:7b",
+    "citations": [
+      {
+        "title": "宁波短信升级批准件 A · CHG-39A [HBR-SMS-A]",
+        "documentId": "4b8e253f-a8d6-45ce-8a83-85a3734fcd60",
+        "versionId": "989f3607-c29a-4159-8001-f6b813266ebd",
+        "evidenceId": "9504446a-c6aa-41c1-b09a-c092f676627e",
+        "excerpt": "批准范围为宁波 NB-01 的温度预警。自 11 月 24 日 14:00 起，触发后 5 分钟仍未签收时补发短信给区域值班主管。文件由周临川签发。"
+      },
+      {
+        "title": "宁波短信升级批准件 B · CHG-39B [HBR-SMS-B]",
+        "documentId": "fbb8bd6a-cd1f-4d04-ab73-522117d3f7f7",
+        "versionId": "d8918a80-9904-45e7-a2e6-271859585247",
+        "evidenceId": "55e37242-a360-4c70-8291-340fe1368038",
+        "excerpt": "澄舟零售科技 HBR-SMS-B\n宁波短信升级批准件 B · CHG-39B\n归属 云栈 · 冷链预警\n发布时间 2026-11-24 13:00:00+08:00\n生效时间 2026-11-24 14:00:00+08:00\n补发短信\n批准范围为宁波 NB-01 的温度预警。自 11 月 24 日 14:00 起，触发后 8 分钟仍未签收时\n补发短信给区域值班主管。文件由周临川签发。\n虚构演练资料 · Asia/Shanghai 1 / 1"
+      }
+    ]
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "node": "entry",
+      "outcome": "NEW",
+      "elapsedMs": 12,
+      "occurredAt": "2026-12-02T09:32:14.689934Z"
+    },
+    {
+      "sequence": 2,
+      "node": "resolve_context",
+      "outcome": "SCOPED",
+      "elapsedMs": 6923,
+      "occurredAt": "2026-12-02T09:32:21.618613Z"
+    },
+    {
+      "sequence": 3,
+      "node": "retrieve",
+      "outcome": "HYBRID:27",
+      "elapsedMs": 2320,
+      "occurredAt": "2026-12-02T09:32:23.943391Z"
+    },
+    {
+      "sequence": 4,
+      "node": "evaluate_evidence",
+      "outcome": "CANDIDATES:14",
+      "elapsedMs": 11,
+      "occurredAt": "2026-12-02T09:32:23.959816Z"
+    },
+    {
+      "sequence": 5,
+      "node": "generate_answer",
+      "outcome": "MODEL_OUTPUT",
+      "elapsedMs": 965,
+      "occurredAt": "2026-12-02T09:32:24.929334Z"
+    },
+    {
+      "sequence": 6,
+      "node": "policy_conflict_check",
+      "outcome": "CONFLICT",
+      "elapsedMs": 0,
+      "occurredAt": "2026-12-02T09:32:25.493337Z"
+    },
+    {
+      "sequence": 7,
+      "node": "present_conflict",
+      "outcome": "GROUNDED_SUMMARY",
+      "elapsedMs": 1975,
+      "occurredAt": "2026-12-02T09:32:27.470942Z"
+    },
+    {
+      "sequence": 8,
+      "node": "validate_citation",
+      "outcome": "CONFLICT_REVIEW_REQUIRED",
+      "elapsedMs": 2544,
+      "occurredAt": "2026-12-02T09:32:27.476113Z"
+    },
+    {
+      "sequence": 9,
+      "node": "request_confirmation",
+      "outcome": "PROJECT_OWNER_REQUIRED",
+      "elapsedMs": 0,
+      "occurredAt": "2026-12-02T09:32:27.482322Z"
+    },
+    {
+      "sequence": 10,
+      "node": "checkpoint",
+      "outcome": "WAITING_CONFIRMATION",
+      "elapsedMs": 0,
+      "occurredAt": "2026-12-02T09:32:27.488513Z"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "wikimedia-growth-project-context-v1",
+  "verifiedOn": "2026-11-28",
+  "spaces": {
+    "A": "Wikimedia Growth 的添加链接项目（Add a link）",
+    "B": "Wikimedia Growth 的添加图片项目（Add an image）"
+  },
+  "documents": [
+    {
+      "id": "link-project-overview",
+      "space": "A",
+      "title": "添加链接项目的服务对象与核心业务",
+      "sourceRole": "REFERENCE",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_a_link#Summary",
+      "sourceSection": "项目介绍与 Summary",
+      "paragraphs": ["添加链接是 Wikimedia Growth 在新人首页提供的结构化编辑任务，服务维基百科新编辑。它找出条目中适合添加维基百科内部链接的词语，推荐可能的目标条目，由新编辑逐项核对并决定是否采纳。"]
+    },
+    {
+      "id": "image-project-overview",
+      "space": "B",
+      "title": "添加图片项目的服务对象与核心业务",
+      "sourceRole": "REFERENCE",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_an_image",
+      "sourceSection": "This project in a nutshell；Add an image to a Section",
+      "paragraphs": ["添加图片面向维基百科新人，为无图条目推荐来自 Wikimedia Commons 的图片。编辑者核对图片是否合适，采纳时撰写图注后发布。另有针对无图章节的变体，在部署该功能的站点提供。"]
+    },
+    {
+      "id": "link-2026-08-confirmed-changes",
+      "space": "A",
+      "title": "添加链接 2026 年 8 月英语维基百科已交付改进",
+      "sourceRole": "RELEASE",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates#Add_a_Link",
+      "sourceSection": "August 2026 → Add a Link，T434319 与 T434259",
+      "paragraphs": ["2026 年 8 月，Growth 团队重新填充了英语维基百科的添加链接建议池，使近期配置变更反映到新人看到的任务里。团队也让该站点的新生成链接建议区分大小写，以减少词条误匹配。周报把是否扩展到其他站点列为后续评估。"]
+    },
+    {
+      "id": "image-2024-04-experiment-release",
+      "space": "B",
+      "title": "添加图片 2024 年 4 月发布实验分析",
+      "sourceRole": "RELEASE",
+      "source": "https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_an_image#Current_status",
+      "sourceSection": "Current status → 2024-04-11；Add an image experiment analysis, March 2024",
+      "paragraphs": ["2024-04-11，Growth 团队发布了添加图片的实验分析。分析显示，移动网页端的新编辑参与度有所提高，尤其是未被回退的条目编辑；桌面端的结果较混合，未发现激活率或留存率提升。项目页将扩大部署范围列为下一步。"]
+    },
+    {
+      "id": "image-2023-10-section-release",
+      "space": "B",
+      "title": "添加图片 2023 年 10 月章节任务扩大发布",
+      "sourceRole": "RELEASE",
+      "source": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2023",
+      "sourceSection": "Update 2023-10-13: scaling Growth features & Community Configuration progress → Section-level add an image",
+      "paragraphs": ["2023-10-10，章节级添加图片任务已扩展到另外 10 个维基百科站点。Growth 团队在 2023-10-13 周报确认这一发布进展，追踪工单为 T345940。"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "names": {"A": "添加链接", "B": "添加图片"},
+  "examples": [
+    {"title": "核对上线记录", "note": "查到实际发布与覆盖范围", "project": "B", "question": "添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？"},
+    {"title": "试试范围澄清", "note": "让 Agent 追问所属项目", "project": "", "question": "每项任务通常会给几条建议供核对？", "multipleProjects": true},
+    {"title": "核对站点配置", "note": "观察补充检索和缺证提示", "project": "B", "question": "西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少？"},
+    {"title": "回放规则冲突", "note": "在测试记录中核对预期与实测", "project": "B", "question": "在 T300336 报告的添加图片桌面网页实验中，该账号点击任务应显示移动端限制弹窗吗？", "asOf": "2022-01-28T08:21:06Z", "ruleKey": "add_image_desktop_experiment_mobile_gate"},
+    {"title": "核对项目规则", "note": "查找建议数量与站点设置", "project": "A", "question": "添加链接每项任务通常给多少条链接建议供新人核对？"}
+  ]
+}

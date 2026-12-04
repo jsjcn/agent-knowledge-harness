@@ -1,0 +1,46 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 420
+    rankSpacing: 42
+    subGraphTitleMargin:
+      top: 6
+      bottom: 16
+---
+flowchart TB
+  subgraph online["员工如何得到回答"]
+    direction TB
+    web["员工浏览器 / 企业办公客户端"]
+    edge["同一个 HTTPS 域名<br/>页面、API、公司单点登录"]
+    api["API 接单并返回任务号<br/>断线后用原任务号续看"]
+    worker["问答 Worker 领取任务<br/>接续会话，检查当前权限"]
+    evidence["从可见资料中取证<br/>查正式规则、单据编号、关键词和向量"]
+    answer["生成草稿，核验每项事实<br/>缺证补查，冲突交负责人"]
+    web --> edge --> api --> worker --> evidence --> answer
+  end
+
+  subgraph offline["资料如何进入知识库"]
+    direction TB
+    source["团队文档 / 原始业务记录"]
+    connector["连接器发现改动<br/>同步正文、删除和阅读权限"]
+    original["私有对象存储保留原件<br/>记录来源、版本和文件哈希"]
+    indexer["知识 Worker 构建索引<br/>解析、OCR、切片和生成向量"]
+    publish["按范围与生效时间发布<br/>正式规则由项目负责人审批"]
+    regression["后台重跑相关问题<br/>失败告警，负责人可回退版本"]
+    source --> connector --> original --> indexer --> publish --> regression
+  end
+
+  data[("共用 PostgreSQL / pgvector<br/>会话与任务、项目权限、发布版本、规则及片段")]
+  answer -->|"取证并保存答复"| data
+  regression -->|"按版本记录结果"| data
+
+  classDef user fill:#f3f6fa,stroke:#68768a,color:#17293a;
+  classDef read fill:#edf6ff,stroke:#5387aa,color:#133e5b;
+  classDef update fill:#eef7f0,stroke:#649274,color:#204832;
+  classDef store fill:#fff4dc,stroke:#b38b40,color:#4f390d;
+  class web,source user;
+  class edge,api,worker,evidence,answer read;
+  class connector,indexer,publish,regression update;
+  class original,data store;
+  style online fill:#fafcfe,stroke:#b8cddd,color:#204158
+  style offline fill:#fbfdfa,stroke:#bad2c1,color:#284c34

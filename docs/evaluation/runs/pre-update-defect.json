@@ -1,0 +1,318 @@
+{
+  "rule": {
+    "revision": 24,
+    "asOf": "2022-01-28T00:00:00Z",
+    "ruleVersionId": "db7d2bfe-c905-44f7-9986-4c33f20b0ba4",
+    "ruleKey": "article_image_pilot_desktop_web_available",
+    "amount": 0.0,
+    "unit": "FLAG",
+    "effectiveFrom": "2021-11-29T00:00:00Z",
+    "effectiveTo": "2022-02-16T00:00:00Z",
+    "globalFallback": false,
+    "evidence": {
+      "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+      "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+      "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+      "versionNo": 1,
+      "spaceId": "9cd90175-dc5f-42ff-96cd-1eab000a22d3",
+      "scope": "PROJECT",
+      "projectKey": "B",
+      "title": "为条目添加图片的原三站点设备范围",
+      "originalFilename": "desktop-rollout-mobile-only.md",
+      "content": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+      "anchor": {
+        "pageNumber": null,
+        "section": "为条目添加图片的原三站点设备范围",
+        "lineStart": 3,
+        "lineEnd": 3,
+        "paragraphNumber": null
+      },
+      "authority": "OFFICIAL_POLICY",
+      "status": "ACTIVE",
+      "effectiveFrom": "2021-11-29T00:00:00Z",
+      "effectiveTo": "2022-02-16T00:00:00Z",
+      "source": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+      "sourceNote": null,
+      "metadata": {
+        "url": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+        "locator": "Update 2021-12-09: first weeks of Add an image",
+        "role": "RELEASE"
+      }
+    }
+  },
+  "responses": [
+    {
+      "task": {
+        "taskId": "067de98b-c5ec-49a9-b9b4-13b99b5cf2b3",
+        "status": "COMPLETED",
+        "stateVersion": 1,
+        "originalQuestion": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+        "projectKey": "B",
+        "publicationRevision": 24,
+        "followUp": null,
+        "answer": {
+          "taskId": "067de98b-c5ec-49a9-b9b4-13b99b5cf2b3",
+          "status": "ANSWERED",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-01-28T00:00:00Z",
+          "publicationRevision": 24,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null,
+          "answer": "0 FLAG",
+          "claims": [
+            {
+              "text": "0 FLAG",
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+              "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+              "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+              "versionNo": 1,
+              "title": "为条目添加图片的原三站点设备范围",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+              "sourceNote": "Update 2021-12-09: first weeks of Add an image",
+              "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/067de98b-c5ec-49a9-b9b4-13b99b5cf2b3/events",
+          "stateVersion": 1,
+          "followUpId": null,
+          "ruleFact": {
+            "key": "article_image_pilot_desktop_web_available",
+            "ruleVersionId": "db7d2bfe-c905-44f7-9986-4c33f20b0ba4",
+            "amount": 0.0,
+            "unit": "FLAG"
+          }
+        }
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:13.525514Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "SCOPED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:13.526416Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "RULE_FOUND",
+          "elapsedMs": 2,
+          "occurredAt": "2026-11-28T09:41:13.529606Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "FORMAL_RULE",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:13.530843Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "RULE_REGISTRY",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:13.531828Z"
+        },
+        {
+          "sequence": 6,
+          "node": "validate_citation",
+          "outcome": "FORMAL_RULE_VERIFIED",
+          "elapsedMs": 1,
+          "occurredAt": "2026-11-28T09:41:13.533668Z"
+        },
+        {
+          "sequence": 7,
+          "node": "complete",
+          "outcome": "ANSWERED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:13.535202Z"
+        }
+      ]
+    },
+    {
+      "task": {
+        "taskId": "e7a89123-533f-4766-b84f-f425be23a8a6",
+        "status": "COMPLETED",
+        "stateVersion": 1,
+        "originalQuestion": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+        "projectKey": "B",
+        "publicationRevision": 24,
+        "followUp": {
+          "id": "0d595e5f-1883-4bae-ab43-e1b02605d4b7",
+          "kind": "MATERIAL",
+          "status": "OPEN",
+          "projectKey": "B",
+          "assignee": "demo-owner",
+          "prompt": "核对原问题，补充能证明所问条件的项目资料。",
+          "createdAt": "2026-11-28T09:41:13.456845Z",
+          "expiresAt": "2026-11-30T09:41:13.456845Z"
+        },
+        "answer": {
+          "taskId": "e7a89123-533f-4766-b84f-f425be23a8a6",
+          "status": "PARTIAL",
+          "projectKey": "B",
+          "options": [],
+          "asOf": "2022-01-28T00:00:00Z",
+          "publicationRevision": 24,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+          "answer": "下列证据只能支持部分结论。其余部分需要补充适用条件或项目资料。\n\nGrowth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+          "claims": [
+            {
+              "text": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+            }
+          ],
+          "citations": [
+            {
+              "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+              "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+              "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+              "versionNo": 1,
+              "title": "为条目添加图片的原三站点设备范围",
+              "scope": "PROJECT",
+              "projectKey": "B",
+              "anchor": {
+                "pageNumber": null,
+                "section": "为条目添加图片的原三站点设备范围",
+                "lineStart": 3,
+                "lineEnd": 3,
+                "paragraphNumber": null
+              },
+              "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+              "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+              "sourceNote": "Update 2021-12-09: first weeks of Add an image",
+              "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"
+            }
+          ],
+          "eventsUrl": "/api/agent/tasks/e7a89123-533f-4766-b84f-f425be23a8a6/events",
+          "stateVersion": 1,
+          "followUpId": "0d595e5f-1883-4bae-ab43-e1b02605d4b7",
+          "ruleFact": null
+        }
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "node": "entry",
+          "outcome": "NEW",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:07.886362Z"
+        },
+        {
+          "sequence": 2,
+          "node": "resolve_context",
+          "outcome": "SCOPED",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:07.887495Z"
+        },
+        {
+          "sequence": 3,
+          "node": "retrieve",
+          "outcome": "HYBRID:1",
+          "elapsedMs": 20,
+          "occurredAt": "2026-11-28T09:41:07.909104Z"
+        },
+        {
+          "sequence": 4,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:1",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:07.91041Z"
+        },
+        {
+          "sequence": 5,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 783,
+          "occurredAt": "2026-11-28T09:41:08.694486Z"
+        },
+        {
+          "sequence": 6,
+          "node": "repair_draft",
+          "outcome": "INVALID_CITATION",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:08.696413Z"
+        },
+        {
+          "sequence": 7,
+          "node": "validate_citation",
+          "outcome": "PARTIAL",
+          "elapsedMs": 753,
+          "occurredAt": "2026-11-28T09:41:09.449686Z"
+        },
+        {
+          "sequence": 8,
+          "node": "expand_query",
+          "outcome": "ROUND_1",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:09.452526Z"
+        },
+        {
+          "sequence": 9,
+          "node": "retrieve",
+          "outcome": "HYBRID:1",
+          "elapsedMs": 84,
+          "occurredAt": "2026-11-28T09:41:09.539194Z"
+        },
+        {
+          "sequence": 10,
+          "node": "evaluate_evidence",
+          "outcome": "CANDIDATES:1",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:09.541961Z"
+        },
+        {
+          "sequence": 11,
+          "node": "generate_answer",
+          "outcome": "MODEL_OUTPUT",
+          "elapsedMs": 1968,
+          "occurredAt": "2026-11-28T09:41:11.512262Z"
+        },
+        {
+          "sequence": 12,
+          "node": "repair_draft",
+          "outcome": "INVALID_CITATION",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:11.513795Z"
+        },
+        {
+          "sequence": 13,
+          "node": "validate_citation",
+          "outcome": "REJECTED",
+          "elapsedMs": 1939,
+          "occurredAt": "2026-11-28T09:41:13.453193Z"
+        },
+        {
+          "sequence": 14,
+          "node": "complete",
+          "outcome": "PARTIAL",
+          "elapsedMs": 0,
+          "occurredAt": "2026-11-28T09:41:13.456845Z"
+        }
+      ]
+    }
+  ]
+}

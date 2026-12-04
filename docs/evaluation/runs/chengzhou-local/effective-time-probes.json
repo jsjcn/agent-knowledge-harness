@@ -1,0 +1,74 @@
+[
+  {
+    "name": "coupon-before-v2",
+    "as_of": "2026-11-23T09:59:00+08:00",
+    "query": "会员券",
+    "hits": [
+      "ORI-HIST",
+      "ORI-OPS",
+      "ORI-PROD",
+      "ORI-R1",
+      "ORI-STORES"
+    ],
+    "passed": true
+  },
+  {
+    "name": "coupon-v2-start",
+    "as_of": "2026-11-23T10:00:00+08:00",
+    "query": "会员券",
+    "hits": [
+      "ORI-HIST",
+      "ORI-OPS",
+      "ORI-PROD",
+      "ORI-R2",
+      "ORI-STORES"
+    ],
+    "passed": true
+  },
+  {
+    "name": "coupon-before-rollback",
+    "as_of": "2026-11-27T15:59:00+08:00",
+    "query": "会员券",
+    "hits": [
+      "ORI-HIST",
+      "ORI-OPS",
+      "ORI-PROD",
+      "ORI-R2",
+      "ORI-STORES"
+    ],
+    "passed": true
+  },
+  {
+    "name": "coupon-after-rollback",
+    "as_of": "2026-11-27T16:00:00+08:00",
+    "query": "会员券",
+    "hits": [
+      "ORI-HIST",
+      "ORI-OPS",
+      "ORI-PROD",
+      "ORI-R3",
+      "ORI-STORES"
+    ],
+    "passed": true
+  },
+  {
+    "name": "settlement-before-cutoff-change",
+    "as_of": "2026-11-25T08:59:00+08:00",
+    "query": "标准线",
+    "hits": [
+      "CNP-QUEUE-HISTORY",
+      "CNP-R1"
+    ],
+    "passed": true
+  },
+  {
+    "name": "settlement-cutoff-change",
+    "as_of": "2026-11-25T09:00:00+08:00",
+    "query": "标准线",
+    "hits": [
+      "CNP-QUEUE-HISTORY",
+      "CNP-R2"
+    ],
+    "passed": true
+  }
+]

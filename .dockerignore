@@ -1,0 +1,17 @@
+**
+!pom.xml
+!agent-*/
+agent-*/**
+!agent-*/pom.xml
+!agent-*/src/
+agent-*/src/**
+!agent-*/src/main/
+!agent-*/src/main/**
+!frontend/
+frontend/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src/
+!frontend/src/**

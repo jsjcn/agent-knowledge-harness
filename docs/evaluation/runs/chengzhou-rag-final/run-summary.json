@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-11-29T09:31:46.229466+00:00",
+  "split": "all",
+  "case_ids": null,
+  "cases": 74,
+  "turns": 82,
+  "status_counts": {
+    "answer": 51,
+    "insufficient": 9,
+    "clarify": 20,
+    "conflict": 2
+  },
+  "source_count": 38,
+  "native_count": 34,
+  "adapted_count": 4,
+  "ocr_source_count": 5,
+  "access_probes": [
+    {
+      "snapshot": "W2",
+      "persona": "support_yan",
+      "source_id": "HBR-EVENT",
+      "expected": 200,
+      "search_http": 200,
+      "file_http": 200,
+      "passed": true
+    },
+    {
+      "snapshot": "W3",
+      "persona": "support_yan",
+      "source_id": "HBR-EVENT",
+      "expected": 404,
+      "search_http": 404,
+      "file_http": 404,
+      "passed": true
+    },
+    {
+      "snapshot": "W3",
+      "persona": "guest_wei",
+      "source_id": "ORI-R3",
+      "expected": 404,
+      "search_http": 404,
+      "file_http": 404,
+      "passed": true
+    },
+    {
+      "snapshot": "W3",
+      "persona": "pmo_lin",
+      "source_id": "CNP-FIN",
+      "expected": 404,
+      "search_http": 404,
+      "file_http": 404,
+      "passed": true
+    },
+    {
+      "snapshot": "W3",
+      "persona": "fin_chen",
+      "source_id": "CNP-FIN",
+      "expected": 200,
+      "search_http": 200,
+      "file_http": 200,
+      "passed": true
+    }
+  ],
+  "pinned_snapshot_probe": true,
+  "end_revision": 38
+}

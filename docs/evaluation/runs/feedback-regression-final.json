@@ -1,0 +1,420 @@
+{
+  "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+  "before": {
+    "taskId": "07ae1710-6339-487b-b9f4-d35dab9d328c",
+    "status": "ANSWERED",
+    "projectKey": "B",
+    "options": [],
+    "asOf": "2022-01-28T00:00:00Z",
+    "publicationRevision": 28,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+    "answer": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+    "claims": [
+      {
+        "text": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。",
+        "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+        "versionNo": 1,
+        "title": "为条目添加图片的原三站点设备范围",
+        "scope": "PROJECT",
+        "projectKey": "B",
+        "anchor": {
+          "pageNumber": null,
+          "section": "为条目添加图片的原三站点设备范围",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "paragraphNumber": null
+        },
+        "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+        "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+        "sourceNote": "Update 2021-12-09: first weeks of Add an image",
+        "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/07ae1710-6339-487b-b9f4-d35dab9d328c/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": null
+  },
+  "after": {
+    "taskId": "40711fbb-b8e3-48c0-9a88-c1292b8485b6",
+    "status": "ANSWERED",
+    "projectKey": "B",
+    "options": [],
+    "asOf": "2022-01-28T00:00:00Z",
+    "publicationRevision": 29,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": "openai:bge-m3:latest:1024:s472xf",
+    "answer": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+    "claims": [
+      {
+        "text": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。",
+        "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c"
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+        "versionNo": 2,
+        "title": "为条目添加图片的原三站点设备范围",
+        "scope": "PROJECT",
+        "projectKey": "B",
+        "anchor": {
+          "pageNumber": null,
+          "section": "为条目添加图片的原三站点设备范围",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "paragraphNumber": null
+        },
+        "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file",
+        "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+        "sourceNote": "Update 2022-02-25: positive reinforcement project beginning → Add an image",
+        "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/40711fbb-b8e3-48c0-9a88-c1292b8485b6/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": null
+  },
+  "beforeRule": {
+    "taskId": "1bf50797-dd36-4060-b653-27a8579a3dd9",
+    "status": "ANSWERED",
+    "projectKey": "B",
+    "options": [],
+    "asOf": "2022-01-28T00:00:00Z",
+    "publicationRevision": 28,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "0 FLAG",
+    "claims": [
+      {
+        "text": "0 FLAG",
+        "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76"
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+        "versionNo": 1,
+        "title": "为条目添加图片的原三站点设备范围",
+        "scope": "PROJECT",
+        "projectKey": "B",
+        "anchor": {
+          "pageNumber": null,
+          "section": "为条目添加图片的原三站点设备范围",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "paragraphNumber": null
+        },
+        "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/61d728fa-497d-4416-a04c-233ca6eab2b6/file",
+        "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+        "sourceNote": "Update 2021-12-09: first weeks of Add an image",
+        "excerpt": "Growth 团队在 2021 年 11 月 29 日向捷克语、孟加拉语和阿拉伯语维基百科推出条目级添加图片首版。该次试点只支持移动网页，电脑浏览器使用的桌面网页当时尚未推出。40% 指以移动设备创建的账号中默认收到该任务的试验组。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/1bf50797-dd36-4060-b653-27a8579a3dd9/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": {
+      "key": "article_image_pilot_desktop_web_available",
+      "ruleVersionId": "db7d2bfe-c905-44f7-9986-4c33f20b0ba4",
+      "amount": 0.0,
+      "unit": "FLAG"
+    }
+  },
+  "afterRule": {
+    "taskId": "a294d0d7-1aaa-425e-83e4-615d1263163f",
+    "status": "ANSWERED",
+    "projectKey": "B",
+    "options": [],
+    "asOf": "2022-01-28T00:00:00Z",
+    "publicationRevision": 29,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "1 FLAG",
+    "claims": [
+      {
+        "text": "1 FLAG",
+        "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c"
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "41755c83-b02f-4b70-888e-5748bf780a8c",
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+        "versionNo": 2,
+        "title": "为条目添加图片的原三站点设备范围",
+        "scope": "PROJECT",
+        "projectKey": "B",
+        "anchor": {
+          "pageNumber": null,
+          "section": "为条目添加图片的原三站点设备范围",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "paragraphNumber": null
+        },
+        "fileUrl": "/api/documents/983eddde-b290-4b3f-90a5-c0c0f26096a9/versions/dbacd609-af5f-461c-a1c2-778b4f140c88/file",
+        "originalUrl": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+        "sourceNote": "Update 2022-02-25: positive reinforcement project beginning → Add an image",
+        "excerpt": "Growth 团队在 2022 年 1 月 28 日部署条目级添加图片的桌面网页版本。阿拉伯语、捷克语和孟加拉语维基百科试点中的符合条件新人此后可以用电脑浏览器做这类配图任务，也可继续使用移动网页。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/a294d0d7-1aaa-425e-83e4-615d1263163f/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": {
+      "key": "article_image_pilot_desktop_web_available",
+      "ruleVersionId": "f6d852af-5c31-42f5-8bd8-1d3df66d7b2c",
+      "amount": 1.0,
+      "unit": "FLAG"
+    }
+  },
+  "sourceVersions": [
+    {
+      "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+      "versionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+      "spaceId": "9cd90175-dc5f-42ff-96cd-1eab000a22d3",
+      "projectKey": "B",
+      "versionNo": 1,
+      "previousVersionId": null,
+      "title": "为条目添加图片的原三站点设备范围",
+      "originalFilename": "desktop-rollout-mobile-only.md",
+      "mediaType": "text/markdown",
+      "byteSize": 351,
+      "sha256": "19f45c3b622cb372e3df4d8192fd777c4590456dcc76f5fe19a7608692e669e2",
+      "authority": "OFFICIAL_POLICY",
+      "ingestStatus": "READY",
+      "reviewStatus": "APPROVED",
+      "knowledgeStatus": "ARCHIVED",
+      "chunkCount": 2,
+      "attemptCount": 1,
+      "errorCode": null,
+      "createdAt": "2026-11-28T09:41:06.875103Z",
+      "updatedAt": "2026-11-28T09:50:02.122697Z",
+      "sourceMetadata": {
+        "url": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2021",
+        "locator": "Update 2021-12-09: first weeks of Add an image",
+        "role": "RELEASE"
+      }
+    },
+    {
+      "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+      "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+      "spaceId": "9cd90175-dc5f-42ff-96cd-1eab000a22d3",
+      "projectKey": "B",
+      "versionNo": 2,
+      "previousVersionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+      "title": "为条目添加图片的原三站点设备范围",
+      "originalFilename": "desktop-rollout-both-platforms.md",
+      "mediaType": "text/markdown",
+      "byteSize": 310,
+      "sha256": "0dbe536239a6f44d767f4ebb6420f19662a202c3f79681068670ffe9bd14b303",
+      "authority": "OFFICIAL_POLICY",
+      "ingestStatus": "READY",
+      "reviewStatus": "APPROVED",
+      "knowledgeStatus": "ARCHIVED",
+      "chunkCount": 2,
+      "attemptCount": 1,
+      "errorCode": null,
+      "createdAt": "2026-11-28T09:43:39.57702Z",
+      "updatedAt": "2026-11-28T09:50:03.454321Z",
+      "sourceMetadata": {
+        "url": "https://www.mediawiki.org/wiki/Growth/Growth_team_updates/2022",
+        "locator": "Update 2022-02-25: positive reinforcement project beginning → Add an image",
+        "role": "RELEASE"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "b53aedae-81ee-4ff1-9593-487a10648494",
+      "definition": {
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "sourceVersionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+        "caseKey": "device-concept",
+        "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+        "ruleKey": null,
+        "expectedStatus": "ANSWERED",
+        "expectedAmount": null,
+        "expectedUnit": null
+      }
+    },
+    {
+      "id": "cfbcefbd-6e0e-4eb1-bb1c-1216f79a7fab",
+      "definition": {
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "sourceVersionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+        "caseKey": "device-registry",
+        "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+        "ruleKey": "article_image_pilot_desktop_web_available",
+        "expectedStatus": "ANSWERED",
+        "expectedAmount": 0,
+        "expectedUnit": "FLAG"
+      }
+    },
+    {
+      "id": "32014005-db8d-41c0-b195-d28dac87b656",
+      "definition": {
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "sourceVersionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+        "caseKey": "device-concept",
+        "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+        "ruleKey": null,
+        "expectedStatus": "ANSWERED",
+        "expectedAmount": null,
+        "expectedUnit": null
+      }
+    },
+    {
+      "id": "c7ab3742-4b6d-4543-bd5c-d13838c7ffda",
+      "definition": {
+        "documentId": "983eddde-b290-4b3f-90a5-c0c0f26096a9",
+        "sourceVersionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+        "caseKey": "device-registry",
+        "question": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+        "ruleKey": "article_image_pilot_desktop_web_available",
+        "expectedStatus": "ANSWERED",
+        "expectedAmount": 1,
+        "expectedUnit": "FLAG"
+      }
+    }
+  ],
+  "feedback": {
+    "id": "5a3b9386-36c8-4fd8-847e-5a44bc527573",
+    "taskId": "07ae1710-6339-487b-b9f4-d35dab9d328c",
+    "answerVersion": 1,
+    "projectKey": "B",
+    "originalQuestion": "原来的三个试点里，新编辑当时能不能用电脑浏览器给维基条目配图？",
+    "category": "STALE_KNOWLEDGE",
+    "evidenceId": "283df0f9-0da9-4e7f-8325-bd8580e20c76",
+    "comment": "Growth 后续周报已经记录桌面网页推出，请核对原三个站点的适用版本。",
+    "resolvedRevision": 29,
+    "createdAt": "2026-11-28T09:56:04.593821Z"
+  },
+  "publication": {
+    "revision": 29,
+    "versionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+    "effectiveFrom": "2022-01-28T00:00:00Z",
+    "effectiveTo": "2022-02-16T00:00:00Z",
+    "operation": "PUBLISH"
+  },
+  "runs": [
+    {
+      "id": "911cb2ec-60f6-4f44-8cc3-4ba900227dfc",
+      "publicationRevision": 29,
+      "caseKey": "device-concept",
+      "phase": "BEFORE",
+      "snapshotRevision": 28,
+      "asOf": "2022-01-28T00:00:00Z",
+      "dueAt": "2026-11-28T09:56:05.257364Z",
+      "status": "PASSED",
+      "attempts": 1,
+      "expectedVersionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+      "result": {
+        "actual": {
+          "status": "ANSWERED",
+          "citedVersionIds": [
+            "61d728fa-497d-4416-a04c-233ca6eab2b6"
+          ],
+          "amount": null,
+          "unit": null,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf"
+        },
+        "failedChecks": [],
+        "error": null
+      }
+    },
+    {
+      "id": "c132ed6a-b9ce-4e10-b02c-724c904421d8",
+      "publicationRevision": 29,
+      "caseKey": "device-concept",
+      "phase": "AFTER",
+      "snapshotRevision": 29,
+      "asOf": "2022-01-28T00:00:00Z",
+      "dueAt": "2026-11-28T09:56:05.257364Z",
+      "status": "PASSED",
+      "attempts": 1,
+      "expectedVersionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+      "result": {
+        "actual": {
+          "status": "ANSWERED",
+          "citedVersionIds": [
+            "dbacd609-af5f-461c-a1c2-778b4f140c88"
+          ],
+          "amount": null,
+          "unit": null,
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": "openai:bge-m3:latest:1024:s472xf"
+        },
+        "failedChecks": [],
+        "error": null
+      }
+    },
+    {
+      "id": "3ac78dc4-cdba-4701-9a73-221df908230c",
+      "publicationRevision": 29,
+      "caseKey": "device-registry",
+      "phase": "BEFORE",
+      "snapshotRevision": 28,
+      "asOf": "2022-01-28T00:00:00Z",
+      "dueAt": "2026-11-28T09:56:05.257364Z",
+      "status": "PASSED",
+      "attempts": 1,
+      "expectedVersionId": "61d728fa-497d-4416-a04c-233ca6eab2b6",
+      "result": {
+        "actual": {
+          "status": "ANSWERED",
+          "citedVersionIds": [
+            "61d728fa-497d-4416-a04c-233ca6eab2b6"
+          ],
+          "amount": 0.0,
+          "unit": "FLAG",
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null
+        },
+        "failedChecks": [],
+        "error": null
+      }
+    },
+    {
+      "id": "43317e34-c4ea-4aad-9026-2cc5e2f24684",
+      "publicationRevision": 29,
+      "caseKey": "device-registry",
+      "phase": "AFTER",
+      "snapshotRevision": 29,
+      "asOf": "2022-01-28T00:00:00Z",
+      "dueAt": "2026-11-28T09:56:05.257364Z",
+      "status": "PASSED",
+      "attempts": 1,
+      "expectedVersionId": "dbacd609-af5f-461c-a1c2-778b4f140c88",
+      "result": {
+        "actual": {
+          "status": "ANSWERED",
+          "citedVersionIds": [
+            "dbacd609-af5f-461c-a1c2-778b4f140c88"
+          ],
+          "amount": 1.0,
+          "unit": "FLAG",
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null
+        },
+        "failedChecks": [],
+        "error": null
+      }
+    }
+  ]
+}
