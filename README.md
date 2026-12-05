@@ -1,6 +1,6 @@
 # Knowledge Agent Harness
 
-这是一个多项目团队使用的知识问答工作台。成员可以查某一天适用的规则，也可以核对某件事当时是否真的发生。有依据的结论附有原文。查不到站点的实际配置时，系统会继续检索。遇到两份同时生效却规定不同数值的批准件，就把两份原文放在同一条待办里，交给项目负责人确认。
+这是一个多项目团队使用的知识问答工作台。以自建的澄舟零售科技为例，客服需要知道顾客新领的券能减多少、冷库报警有没有及时签收、商家款哪天结算。Agent 按项目和时间查资料，给出能核对原文的答案。范围不清时请用户确认，缺记录时自动补查，两份有效规则相互矛盾时请负责人裁定。
 
 [参赛提交稿（PDF）](output/pdf/knowledge-agent-harness-submission.pdf) · [在线阅读](docs/SUBMISSION.md) · [架构与工作流](#架构与工作流) · [快速启动](#快速启动) · [演示](#演示) · [验收截图](#赛题验收截图) · [关键-prompt-与配置](#关键-prompt-与配置) · [样例资料](#样例资料) · [运行记录与测评](#运行记录与测评) · [演进规划](#演进规划)
 
@@ -14,13 +14,13 @@
 
 上传的原件保存在 MinIO。后台按 PDF 页、Word 段落或表格行、Markdown 章节等提取正文，扫描页走 OCR。较长的正文块按最多 800 个字符分片，相邻长片重叠 80 个字符。每片记录所属空间、文档版本和原文位置。ICU 分词后的词项进入 PostgreSQL 全文索引，同一片段另存一份 bge-m3 生成的 1024 维向量。待索引就绪、版本审核发布后，相应权限范围内的用户才能检索。
 
-提问时，先限定当前用户可见的空间、知识修订和业务有效期。全文和向量检索各取最多 30 片，按片段编号合并，用 RRF 累加两路名次分数。每份文档最多保留 3 片。工作流再按问题所需的来源类型筛选最多 14 片，供模型选择支持结论的原文。Growth 上线题实测从 30 片缩到 14 片，最后引用实际部署记录第 15 行，给出三个站点及 40% 移动端账户的覆盖范围。 [该次运行记录](docs/evaluation/runs/harness-after-planning-r114.json)
+提问时，先限定当前用户可见的空间、知识修订和业务有效期。全文和向量检索各取最多 30 片，按片段编号合并，用 RRF 累加两路名次分数。每份文档最多保留 3 片。工作流再按问题所需的来源类型筛选最多 14 片，供模型选择支持结论的原文。云栈报警用时补测调用原图 OCR 和值班手册，从 09:12 与 09:23 算得 11 分钟，再按 15 分钟时限判定未超时。 [报警用时实测](docs/evaluation/runs/chengzhou-deployed-duration.json)
 
 ### 每次问答怎么执行
 
 ![单项目问答工作流。主线取证并核验，范围不明时请提问人选项目，缺证时改写检索词，口径冲突时请负责人确认。](docs/images/harness-workflow.png)
 
-三条分支分别解决不同的问题。项目指代不清时，只向提问人列出有权访问的项目。项目已确定、原文却缺少所问事实时，系统换词补查，最多两轮，没有新查询就提前结束。两条规定对同一对象同时生效且结论矛盾时，系统保存双方依据和业务检查点，等待负责人裁定，再恢复原任务。第 3.4 节用原始运行记录展示了三条路径。 [参赛报告](docs/SUBMISSION.md#34-三类模糊边界的实际运行结果)
+三条分支分别解决不同的问题。项目指代不清时，只向提问人列出有权访问的项目。项目已确定、原文却缺少所问事实时，系统换词补查，最多两轮，没有新查询就提前结束。两条规定对同一对象同时生效且结论矛盾时，系统保存双方依据和业务检查点，等待负责人裁定，再恢复原任务。参赛报告第 4.1 节用澄舟运行记录展示了三条路径。 [参赛报告](docs/SUBMISSION.md#41-三个问题三种处理)
 
 | 步骤 | 输入与控制 | 结果 |
 | --- | --- | --- |
@@ -89,9 +89,9 @@ DEMO_OTHER_PASSWORD=replace-with-local-reader-password
 
 | 本地账号 | 能演示的操作 |
 | --- | --- |
-| `demo-owner` | A、B 项目负责人与共享空间管理员。可比较项目、维护成员、发布文档、处理待办并查看回归。 |
-| `demo-analyst` | A 项目和共享空间读者，可演示「添加链接」以及项目访问边界。 |
-| `demo-other` | B 项目和共享空间读者，可演示「添加图片」及版本引用。 |
+| `demo-owner` | 本地负责人。创建澄舟测试项目、分配成员、发布文档、处理待办并查看回归。 |
+| `demo-analyst` | 星桥闭环脚本会授予其测试项目的读取权限，用于提问与提交反馈。 |
+| `demo-other` | 本地读者账号。整套澄舟评测由脚本另外创建七个测试身份。 |
 
 首次启动时初始化演示账号。已有数据卷中的账号不会因编辑 `.env` 而重设密码。 [账号与可见范围](docs/knowledge-control-plane.md#本地账号和可见范围)
 
@@ -123,16 +123,15 @@ EMBEDDING_API_KEY=ollama-local
 
 `.env.example` 默认使用 `CHAT_MODE=disabled` 和 `EMBEDDING_MODE=mock`，适合检查服务、接入和索引链路。运行本页的模型问答和对照评测前，请切换到上述模型模式。首次导入前选定 Embedding 模型。切换模型后，已有关键词索引仍可用，向量部分需用新模型重建索引并发布。 [.env.example](.env.example)
 
-### 3. 启动应用并导入公开语料
+### 3. 启动应用并准备澄舟资料包
 
 ```bash
 docker compose up --build -d --wait
 docker compose ps
 curl --noproxy "*" -fsS http://127.0.0.1:18085/actuator/health/readiness
-python scripts/import_knowledge_corpus.py
 ```
 
-PowerShell 中可用 `curl.exe` 执行同一条就绪检查。看到 `{"status":"UP"}` 后再导入语料。导入脚本读取根目录的 `.env`，通过 API 逐份上传、等待索引、送审和发布，并核对检索和原始来源。打开 [本机工作台](http://127.0.0.1:18085/) 后用演示账号登录。
+PowerShell 中可用 `curl.exe` 执行同一条就绪检查。看到 `{"status":"UP"}` 后，从仓库根目录解压 [澄舟资料包](data/chengzhou-test-pack.zip)。解压在根目录下得到 `05挑战赛_知识问答测试资料/`。打开 [本机工作台](http://127.0.0.1:18085/) 后用负责人账号登录。下方的闭环演示和整套评测都使用这一个资料包。
 
 | 入口 | 默认地址 |
 | --- | --- |
@@ -145,91 +144,41 @@ Flyway 在启动时应用迁移，应用创建或检查私有文档桶。Postgre
 
 ## 演示
 
-### 三分钟体验
+### 先看星桥的发布闭环
 
-![Growth 示例的问答工作台，左侧展示带出处的上线结论，右侧展示引用版本和原文](docs/images/growth-qa-demo.png)
+脚本读取澄舟的星桥两份批准件，在本机创建独立的测试项目并发送同一个问题。第一次答 30 元。员工提交过期反馈，负责人发布新版后，答案变为 45 元。发布自动触发前后两次回归。
 
-*本机工作台实拍。问题来自 Wikimedia Growth 的添加图片项目，回答区可逐条打开引用。*
-
-| 顺序 | 在工作台怎么操作 | 观察结果 |
-| --- | --- | --- |
-| 1. 真实出处 | 用 `demo-other` 登录，选 **B · 添加图片**，问「添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？」 | 公开记录确认 **2021 年 11 月 29 日**上线，覆盖阿拉伯语、捷克语和孟加拉语维基百科 **40% 的移动端账户**。打开右侧引用，对照实际发布记录与事前计划。 |
-| 2. 先澄清范围 | 用 `demo-owner` 登录，新建会话，保留「自动确定范围」，问「每项任务通常会给几条建议供核对？」 | 选择 A 后点「继续原任务」，核对任务 ID 和引用。添加链接指南的通用口径是每项任务 **2–10 条**，站点可配置上限。 |
-| 3. 比较两个项目 | 用负责人账号、新会话和自动范围，问「对比添加链接和添加图片，每项任务分别会给多少条建议？」 | 分项目查看证据。添加图片指南描述的是每篇候选条目提供 **一张图片**，与添加链接的计量对象不同。 |
-| 4. 边界与缺证 | 在项目 B 问「西班牙语维基百科目前把新人每日添加图片任务的上限实际配置成多少？」 | 查看目前能证明的配置入口，以及缺少哪项站点记录。切到「执行记录」可核对这次任务经过的步骤。 |
-
-以上场景使用快速启动中的 Growth 语料。第一个问题问的是 **正文中的历史事件**，可以保持查询时点默认值。要判断历史时点适用哪个规则版本，则在「查询设置」填写 `asOf`。 [示例问题与资料出处](docs/knowledge-control-plane.md#公开资料)
-
-### 回放冲突、恢复和发布回归
-
-以下脚本会创建任务、发布样例版本，并执行已登记的回归。请在隔离环境中回放，隔离实例的启动命令见 [重跑评测](#重跑评测)。
-
-```bash
-python scripts/verify_phase4.py --report agent-app/target/demo-interaction.json
-python scripts/verify_phase5.py --report agent-app/target/demo-feedback.json
+```powershell
+python -B scripts/verify_chengzhou_feedback.py agent-app/target/chengzhou-feedback-loop.json
 ```
 
-- **Phase 4** 在 Wikimedia 工单 T300336 的历史时点复现正式预期和实际观测之间的冲突。脚本核对双方引用、负责人待办和原任务恢复。可用 `--restart-container <隔离应用容器名>` 在任务等待期间重启应用。
-- **Phase 5** 回放旧答案、过期反馈、审核新版和发布回归。根据报告中的 `publication.revision`，以负责人身份在「回归评测」选择项目 B 和该修订号，查看回答、版本和规则值的前后变化。 [历史闭环记录](docs/evaluation/runs/feedback-regression-final.json)
+用 `demo-owner` 打开「待办与反馈」的「用户反馈」，选「澄舟 · 星桥发布回归」。从该条反馈点进「回归评测」，可以查看发布前后的知识快照、引用版本和金额。 [闭环原始记录](docs/evaluation/runs/chengzhou-feedback-loop.json)
 
-仓库另存了一条澄舟冲突实测。「宁波 NB-01 温度预警后没人签收，几分钟发短信给主管？」两份批准件分别给出 **5 分钟**与 **8 分钟**。工作台状态为 `WAITING_CONFIRMATION`，记录同时保留两份批准件的版本和原文。 [冲突演示原始结果](docs/evaluation/runs/policy-review-demo.json)
+![星桥发布回归的完整工作台，发布前与发布后均显示通过，展开项显示 45 CNY](docs/images/acceptance/chengzhou-feedback-workbench.png)
+
+### 再看云栈冲突怎样交给负责人
+
+澄舟的宁波 NB-01 仓点两份批准件同时生效，分别规定 5 分钟和 8 分钟后补发短信。工作台把两份文件一并列出，将任务转给负责人。图中可打开两份原件，也能看到任务已经进入待确认状态。 [冲突实测](docs/evaluation/runs/chengzhou-conflict-presentation.json)
+
+![云栈短信升级规则发生冲突时的完整工作台](docs/images/acceptance/policy-conflict-workbench.png)
 
 ## 赛题验收截图
 
-按赛题的五项要求对照实现与证据。截图索引覆盖 **Growth 冻结对照 14 例**和**澄舟 74 例、82 轮**。标为工作台实拍的图片来自本机运行界面。标为归档回放的图片由原始答复、评分和执行事件生成，保留未通过项。 [Growth 逐例记录](docs/evaluation/runs/harness-after-planning-r114.json) · [澄舟逐轮答复](docs/evaluation/runs/chengzhou-rag-final/answers-native.jsonl)
+整套验收使用澄舟 74 个用例、82 轮提问。上面的两张图是完整的彩色工作台实拍。下表的逐题图由答复、引用和评分记录生成，包含失败和部分通过的轮次。
 
-| 验收要求 | 核对内容 | 证据 |
-| --- | --- | --- |
-| 知识管理与分层 | 新资料接入并按版本发布，历史查询保留旧版。A、B 的读者双向访问受限。 | [目录接入和版本切换](docs/images/acceptance/knowledge-sync.png) · [A 到 B](docs/images/acceptance/growth/deny-a-to-b.png) · [B 到 A](docs/images/acceptance/growth/deny-b-to-a.png) |
-| 问答 Harness 与交互 | 范围不明先澄清，缺证补查，冲突转负责人。确认后能回到原任务。 | [澄清与续跑](docs/images/acceptance/growth/scope-and-resume.png) · [缺证补检](docs/images/acceptance/growth/unknown-local-setting.png) · [冲突与恢复](docs/images/acceptance/growth/observed-rule-conflict.png) |
-| 最小闭环 | 公开资料走接入、问答、反馈、更新和回归，核对回答和版本变化。 | [闭环回放](docs/images/acceptance/feedback-loop.png) · [回归评测工作台（本机 R109）](docs/images/acceptance/regression-workbench.png) |
-| 测评与优化复测 | 同批次对照直接模型、单次 RAG 与完整 Harness。用冻结修订复跑优化前后结果。 | [同题对照与复测](docs/images/acceptance/growth-benchmark.png) · [14 例全量截图](#growth-14-例截图) |
-| 可持续演进 | 规划规则维护、质量巡检、回退、试点验收和规模化测试。 | [演进规划](#演进规划) |
-
-### 代表性截图
-
-**规则冲突交给负责人。** 宁波 NB-01 两份批准件给出 5 分钟和 8 分钟两种口径。工作台保留两份引用并显示该任务已转负责人。 [该场景的历史归档记录](docs/images/acceptance/policy-conflict.png)
-
-![本机工作台实拍，宁波温度预警的 5 分钟与 8 分钟两份审批口径并列，任务正在等待确认](docs/images/acceptance/policy-conflict-workbench.png)
-
-**发布前后用同一个问题复跑。** Growth 桌面试点由旧版的移动端约束切换到已部署桌面网页。R29 解决了关联旧引用的反馈，发布前后共 4 条回归通过。 [该次闭环原始记录](docs/evaluation/runs/feedback-regression-final.json)
-
-![R28 到 R29 的归档回放，显示接入与审批、旧回答、关联反馈、新回答和四条回归结果](docs/images/acceptance/feedback-loop.png)
-
-**同批次基线与优化复测。** R114 引用准确从 8/10 到 9/10，改善的用例是项目 B 的相似问法。 [优化前记录](docs/evaluation/runs/harness-before-planning-r114.json) · [复测记录](docs/evaluation/runs/harness-after-planning-r114.json)
-
-![Growth R114 冻结 14 例，直接模型、单次 RAG、Harness 优化前与复测的结果对照](docs/images/acceptance/growth-benchmark.png)
-
-### Growth 14 例截图
-
-<details>
-<summary>展开每个 Growth 用例的截图与实际结果</summary>
-
-| 用例 | 场景 | Harness 实际状态 | 回放截图 |
-| --- | --- | --- | --- |
-| `actual-pilot` | 常规问答 · 区分计划与实际上线 | ANSWERED | [查看](docs/images/acceptance/growth/actual-pilot.png) |
-| `link-count` | 常规问答 · 添加链接的建议数量 | ANSWERED | [查看](docs/images/acceptance/growth/link-count.png) |
-| `image-eligibility` | 适用条件 · 整篇与章节任务 | ANSWERED · 引用未通过 | [查看](docs/images/acceptance/growth/image-eligibility.png) |
-| `shared-rollout` | 共享资料 · 一题分别核对两个项目 | ANSWERED | [查看](docs/images/acceptance/growth/shared-rollout.png) |
-| `lookalike-in-b` | 跨项目混淆 · 相似术语与独立口径 | ANSWERED | [查看](docs/images/acceptance/growth/lookalike-in-b.png) |
-| `scope-and-resume` | 主动澄清 · 选择范围后继续原任务 | ANSWERED | [查看](docs/images/acceptance/growth/scope-and-resume.png) |
-| `unknown-local-setting` | 证据不全 · 补查站点实际配置 | INSUFFICIENT | [查看](docs/images/acceptance/growth/unknown-local-setting.png) |
-| `observed-rule-conflict` | 规则冲突 · 同一任务等待并恢复 | ANSWERED | [查看](docs/images/acceptance/growth/observed-rule-conflict.png) |
-| `gate-fix-boundary` | 时点边界 · 修复生效后的正式规则 | ANSWERED | [查看](docs/images/acceptance/growth/gate-fix-boundary.png) |
-| `rollout-v1` | 版本对照 · 旧版移动端规则 | ANSWERED | [查看](docs/images/acceptance/growth/rollout-v1.png) |
-| `rollout-v2` | 版本对照 · 新版桌面网页规则 | ANSWERED | [查看](docs/images/acceptance/growth/rollout-v2.png) |
-| `expired-window` | 时效判断 · 规则已失效 | INSUFFICIENT | [查看](docs/images/acceptance/growth/expired-window.png) |
-| `deny-a-to-b` | 权限隔离 · A 读者访问 B | DENIED · HTTP 404 | [查看](docs/images/acceptance/growth/deny-a-to-b.png) |
-| `deny-b-to-a` | 权限隔离 · B 读者访问 A | DENIED · HTTP 404 | [查看](docs/images/acceptance/growth/deny-b-to-a.png) |
-
-</details>
+| 想核对什么 | 先看哪题 |
+| --- | --- |
+| 项目指代不明时先问用户 | Q071，同一个 HZ-01 可能指门店或冷库。 [截图](docs/images/acceptance/chengzhou/q071.png) |
+| 已经明确项目，继续补查 | Q073，云栈监控截图还未入库，补查后仍缺签收记录。 [截图](docs/images/acceptance/chengzhou/q073.png) |
+| 两份有效批准件结论不同 | Q018，5 分钟与 8 分钟同屏保留，转负责人确认。 [截图](docs/images/acceptance/chengzhou/q018.png) |
+| 多份资料仍未拼出答案 | Q025，青禾单据预计哪天进入结算批次，实测未通过。 [截图](docs/images/acceptance/chengzhou/q025.png) |
 
 ### 澄舟 74 例截图
 
 <details>
 <summary>展开 Q001–Q074 的逐例截图</summary>
 
-每张图包含该用例的所有轮次，并标明状态、事实、引用和严格评分。该队列是独立于 Growth 的虚构业务评测。 [澄舟逐轮评分](docs/evaluation/runs/chengzhou-rag-final/score.json)
+每张图包含该用例的所有轮次，并标明状态、事实、引用和严格评分。[澄舟逐轮评分](docs/evaluation/runs/chengzhou-rag-final/score.json)
 
 | 用例 | 用例 | 用例 | 用例 | 用例 | 用例 |
 | --- | --- | --- | --- | --- | --- |
@@ -309,29 +258,29 @@ docker compose logs --tail 40 knowledge-sync
 
 ## 样例资料
 
-| 数据集 | 内容与用途 | 入口 |
-| --- | --- | --- |
-| Wikimedia Growth | **20 份**公开来源摘要。A 添加链接 6 份，B 添加图片 9 份，GLOBAL 共享 5 份。清单保留来源链接、小节和可入库正文，用于首次演示和基线对照。 | [语料清单](data/public-knowledge-corpus.json) |
-| Growth 补充材料 | 项目概况与历史里程碑、桌面实验中的正式预期与观测、新旧试点版本。冲突和更新的本地结构化规则用 `FLAG` 记录，可追溯到公开资料。 | [概况](data/growth-project-context.json) · [冲突](data/growth-desktop-gate-evidence.json) · [更新](data/growth-version-update-evidence.json) |
-| 澄舟零售科技 | 虚构业务资料。按门店优惠券、冷链预警和商家结算测试编号路由、OCR、时态、冲突、隔离和跨文档取证。原资料包包含 **38 份原件**与 **74 个用例、82 轮**。 | [项目路由配置](data/chengzhou-routing.json) · [接入及实测报告](docs/evaluation/CHENGZHOU-LIVE-TEST.md) |
-| 平台交付与 GitOps | Kubernetes、Argo CD 和 OpenGitOps 的公开资料，用来更换业务领域和项目实体后复用同一条问答链路。 | [语料清单](data/portability-platform-gitops.json) · [跨领域复测](docs/evaluation/runs/harness-rag-v11-portability-latest.json) |
-| Growth 评分用例 | 固定问题、预期事实、状态与引文约束，供对照脚本读取。评分数据留在评测侧。 | [用例定义](data/final-evaluation.json) |
+[下载澄舟零售科技测试资料包](data/chengzhou-test-pack.zip)。38 份虚构业务原件分属星桥优惠券、云栈预警和青禾结算三个项目。题库有 74 个用例共 82 轮、7 个测试身份与 6 个知识快照。解压后可从包内 `07_playbook/从员工的问题开始.md` 了解业务背景。
 
-Growth 与 GitOps 的公开语料可直接从本仓库导入。重跑澄舟整套评测需要另外准备原始样例资料包和本地验收账号。仓库提供澄舟的运行记录、逐例截图、路由配置和评分。
-
-添加 Growth 项目概况样例时，可以执行 `python scripts/import_knowledge_corpus.py --corpus data/growth-project-context.json`。上传自己的资料可从「知识库」创建版本，确认索引状态为 `READY` 后送审并发布。支持 PDF、Word、Markdown、TXT 和常见 PNG/JPEG 图片，单文件上限 20 MiB。主应用容器带 Tesseract，用于扫描件与图片中的文字识别。 [文件接入与证据定位](docs/knowledge-control-plane.md#文件预处理)
+| 包内目录 | 用途 |
+| --- | --- |
+| `01_corpus/` | 把原件导入知识库。包含批准件、操作手册、告警截图、扫描 PDF、日历和邮件。 |
+| `02_ingest/` | 记录项目、权限、有效期、版本替换关系、锚点与原件哈希。 |
+| `03_questions/` | 向系统发送问题，声明身份、知识快照与会话轮次。 |
+| `04_evaluator_only/` | 在评分端读取预期状态、答案要点与引用要求。 |
 
 ## API 快速参考
 
-本机演示用 HTTP Basic 认证。以下 PowerShell 7 示例提示输入 `demo-other` 的本地密码，并输出本轮状态、文本和引用。
+本机演示用 HTTP Basic 认证。先运行星桥发布闭环，再用以下 PowerShell 7 示例重问发布后的规则。命令读取闭环报告中的项目和查询时点。
 
 ```powershell
 $base = 'http://127.0.0.1:18085'
-$credential = Get-Credential -UserName demo-other -Message '输入本地 B 项目读者密码'
+$run = Get-Content -Raw -Encoding utf8 agent-app/target/chengzhou-feedback-loop.json | ConvertFrom-Json
+$credential = Get-Credential -UserName demo-analyst -Message '输入本地演示账号密码'
 $auth = @{ Credential = $credential; Authentication = 'Basic'; AllowUnencryptedAuthentication = $true }
 $body = @{
-    question = '添加图片在 2021 年 11 月底实际上线了吗？覆盖哪些站点和账号？'
-    projectKey = 'B'
+    question = $run.question
+    projectKey = $run.project
+    asOf = $run.asOf
+    ruleKey = $run.after.ruleFact.key
 } | ConvertTo-Json
 
 $result = Invoke-RestMethod @auth -Method Post -Uri "$base/api/agent/ask" -ContentType 'application/json; charset=utf-8' -Body $body
@@ -355,71 +304,27 @@ Invoke-RestMethod @auth -Uri "$base$($result.eventsUrl)"
 
 ## 运行记录与测评
 
-### Growth 三组对照
-
-R114 使用 **同一批 14 个用例、同一个冻结知识修订和同一聊天模型**。直接模型只收到问题和已知范围。单次 RAG 按权限做一次混合检索再生成。Harness 走正常问答 API，包含适用的补检、澄清、规则查询和确认恢复。
-
-| R114 指标 | 直接模型 | 单次混合 RAG | 完整 Harness |
+| 评分项 | 模型直接问答 | Harness 改造前 | Harness 复测 |
 | --- | ---: | ---: | ---: |
-| 回答与预期状态 | 2/14 | 10/14 | **14/14** |
-| 引用准确 | 0/10 | 6/10 | **9/10** |
-| 项目隔离 | 12/14 | 14/14 | 14/14 |
-| 历史版本判断 | 0/5 | 3/5 | **5/5** |
-| 澄清与原任务恢复 | 0/1 | 0/1 | **1/1** |
-| 冲突确认与恢复 | 0/1 | 0/1 | **1/1** |
-| 耗时 P50 | 587 ms | 858 ms | 2,133 ms |
-| 耗时 P95 | 1,731 ms | 2,248 ms | 15,158 ms |
+| 处理状态符合预期 | 39/82 | 20/82 | 55/82 |
+| 状态、事实与引用同时符合 | 0/82 | 5/82 | 11/82 |
 
-「回答与预期状态」含有据回答、预期的权限阻断和缺证结局。项目隔离指标包括是否正确处理越权题。延迟包含适用的澄清和确认 API 往返，回放由脚本即时提交人工动作。14 题足以复核这次运行，每个快照的质量和耗时应和当批记录一起解读。早期 R27 的 Harness 复测为回答 **13/14**、引用 **9/10**、版本 **5/5**。 [R114 原始结果](docs/evaluation/runs/harness-after-planning-r114.json) · [R27 方法与结果](docs/evaluation/FINAL-ACCEPTANCE.md)
-
-### 澄舟整套复测
-
-同一套 **74 个用例、82 轮**，比较项目路由、任务恢复、规则冲突判定以及编号取证和 OCR 改动前后的输出。严格通过要求**状态、事实与引用同时符合预期**。
-
-| 指标 | 改造前 | 第一轮复测 | 加入编号取证和 OCR 后 |
-| --- | ---: | ---: | ---: |
-| 状态符合预期 | 20/82 | 52/82 | 55/82 |
-| 严格通过 | 5/82 | 10/82 | 11/82 |
-| 非必要的选项目追问 | 55 | 15 | 15 |
-| 直接权限探针 | 5/5 | 5/5 | 5/5 |
-| 宁波短信审批冲突进入确认 | 0/2 | 2/2 | 2/2 |
-
-剩余问题集中在跨文件拼合事实、金额和时点计算，以及 OCR 后的原文字段核对。例如青禾结算批次需要同时找到提交时间、审批规则和工作日历，目前还没有稳定聚齐。 [澄舟复测分析](docs/evaluation/CHENGZHOU-RAG-RETEST.md) · [逐项评分](docs/evaluation/runs/chengzhou-rag-final/score.json)
-
-### 运行记录索引
-
-| 能力 | 记录中的行为 | 原始记录 |
-| --- | --- | --- |
-| 真实冲突与转人工 | 同一个问题同时引用 5 分钟和 8 分钟批准件，生成项目负责人待办。 | [规则确认](docs/evaluation/runs/policy-review-demo.json) |
-| 多轮对话 | 「那用了多久？」继承有权访问的告警编号。新会话遇到同一短问会要求补充对象。 | [多轮轨迹](docs/evaluation/runs/multiturn-v1.json) |
-| 可核验的时间计算 | 冷链报警从 09:12 到 09:23，程序以两个原文时间核算为 11 分钟，并核对 15 分钟时限。 | [时长实测](docs/evaluation/runs/chengzhou-deployed-duration.json) |
-| 任务恢复 | 澄清及冲突任务保留原任务 ID，应用重启后仍可处理。记录保留证据和事件顺序。 | [交互与恢复](docs/evaluation/runs/interaction-final.json) |
-| 反馈与发布回归 | 桌面试点结构化值由 `0 FLAG` 更新为 `1 FLAG`。R28 与 R29 各两条回归，共 4 条通过。 | [发布闭环](docs/evaluation/runs/feedback-regression-final.json) |
-| 目录同步 | 实测 8 项检查通过。文件从 32 分钟改为 47 分钟，历史查询仍可回到旧值。 | [目录同步](docs/evaluation/runs/knowledge-sync-v1.json) |
-| 更换业务语料 | 同一入口覆盖 GitOps 项目介绍、版本保留、回滚、共享原则、缺配置和权限边界。 | [跨领域复测](docs/evaluation/runs/harness-rag-v11-portability-latest.json) |
+三组使用同一套澄舟问题和评分条件。直接问答只向聊天模型提供问题、题目给定的范围和时间，以及此前的用户提问。两次 Harness 运行通过应用 API，以题库身份逐轮取证。直接问答有一轮没有产出可评分状态，总分母仍为 82。复测改善了项目定位和冲突处理。青禾结算这类需要串起多份材料的题，仍经常漏条件或引错来源。 [直接问答输出和评分](docs/evaluation/runs/chengzhou-direct-baseline.json) · [改造前评分](docs/evaluation/runs/chengzhou-local/score.json) · [复测评分](docs/evaluation/runs/chengzhou-rag-final/score.json) · [逐轮回答及节点记录](docs/evaluation/runs/chengzhou-rag-final/answers-native.jsonl)
 
 ### 重跑评测
 
-以下为有模型配置且 Compose 已就绪时的 PowerShell 7 示例。隔离实例用新数据库和新对象桶，端口 `18087`。数据库名、桶名和容器名应选当前环境未占用的名称。脚本读入相同的本机演示凭据。
+在本机可写的测试实例运行。评测会创建测试账号、上传资料、分批发布并重放权限撤销。每次使用新的测试项目前缀和输出目录。首次运行前安装用于创建测试账号的依赖。
 
 ```powershell
-docker compose exec -T postgres sh -c 'createdb -U "$POSTGRES_USER" knowledge_harness_replay'
-docker compose run -d --name knowledge-harness-replay --no-deps -p 127.0.0.1:18087:8080 -e DATABASE_URL=jdbc:postgresql://postgres:5432/knowledge_harness_replay -e MINIO_BUCKET=knowledge-documents-replay app
+python -m pip install bcrypt
+Expand-Archive -LiteralPath data/chengzhou-test-pack.zip -DestinationPath .
+python -B scripts/evaluate_chengzhou.py --prefix CZEVAL --report-dir agent-app/target/chengzhou-rerun --credentials agent-app/target/chengzhou-rerun-local-accounts.json --routing-hints data/chengzhou-routing.json --jobs 3
+python -B scripts/score_chengzhou.py agent-app/target/chengzhou-rerun
+$env:NO_PROXY = '127.0.0.1,localhost'
+python -B scripts/evaluate_chengzhou_direct.py agent-app/target/chengzhou-direct.json --jobs 3
 ```
 
-待 `http://127.0.0.1:18087/actuator/health/readiness` 返回 `UP`，再执行以下步骤。评测期间保持知识修订固定。
-
-```powershell
-$env:APP_PORT = '18087'
-$env:PYTHONUTF8 = '1'
-python scripts/import_knowledge_corpus.py
-python scripts/verify_phase4.py --restart-container knowledge-harness-replay --report agent-app/target/replay-interaction.json
-python scripts/verify_phase5.py --report agent-app/target/replay-feedback.json
-$revision = (Get-Content agent-app/target/replay-feedback.json -Raw | ConvertFrom-Json).publication.revision
-python scripts/evaluate_final.py --label replay --revision $revision --report agent-app/target/replay-benchmark.json
-```
-
-`evaluate_final.py` 从宿主机直接调用模型跑两条基线，并通过应用 API 跑 Harness。若宿主机访问模型的地址和容器不同，可设置 `EVAL_CHAT_BASE_URL`。完成三组对照后，可在隔离环境中运行 `python scripts/verify_portability.py --report agent-app/target/replay-portability.json`。使用 `Remove-Item Env:APP_PORT` 恢复 PowerShell 当前会话的默认目标。 [完整评测步骤](docs/evaluation/FINAL-ACCEPTANCE.md#复现)
+评测导入时仅从 `01_corpus/` 取资料。它按六个知识快照控制资料发布时间，原始答复、逐步事件与评分分别留档。配置了其他本地应用端口或数据库容器时，可用 `APP_PORT` 和 `--postgres-container` 指定。测试账号的本地凭证放在 Git 忽略的 `target/`。 [评测实现](scripts/evaluate_chengzhou.py) · [完整复测记录](docs/evaluation/CHENGZHOU-RAG-RETEST.md)
 
 ## 开发与测试
 
@@ -454,7 +359,7 @@ python scripts/evaluate_final.py --label replay --revision $revision --report ag
 | 单团队试点 | 接入企业身份与文档权限来源，测试撤权、客户端断线、任务幂等和备份恢复。由项目负责人维护正式规则和待办，团队管理员维护共享知识。 | 演练换网、刷新和并发更新。复核撤权后在检索、历史、原件下载和模型输入中的生效情况。 |
 | 扩大部署 | 测量在线问答与索引、回归并行时的容量和成本，再决定是否独立部署 worker。 | 记录 P95、队列最长等待、回归失败和每次成功回答的模型用量，演练数据库及原件联合恢复。 |
 
-当前结果基于单机原型、公开 Growth/GitOps 资料及虚构澄舟场景。企业 SSO、来源级权限同步与生产并发容量属于试点验收范围。 [团队版设计与验收条件](docs/architecture/ENTERPRISE_HARNESS.md) · [架构决策](docs/architecture/DECISIONS.md)
+本页成绩来自单机原型上的澄舟资料包。企业 SSO、来源级权限同步与生产并发容量属于试点验收范围。 [团队版设计与验收条件](docs/architecture/ENTERPRISE_HARNESS.md) · [架构决策](docs/architecture/DECISIONS.md)
 
 ## AI 辅助与本人贡献
 

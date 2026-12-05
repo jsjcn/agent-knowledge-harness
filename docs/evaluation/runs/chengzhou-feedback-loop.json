@@ -1,0 +1,224 @@
+{
+  "project": "CZ-LOOP-6E354D",
+  "question": "星桥试点现在新领会员券，最高能减多少元？",
+  "asOf": "2026-11-24T18:00:00+08:00",
+  "source_ids": [
+    "ORI-R1",
+    "ORI-R2"
+  ],
+  "before": {
+    "taskId": "f897e464-36aa-417e-82c0-4f0641bf7918",
+    "status": "ANSWERED",
+    "projectKey": "CZ-LOOP-6E354D",
+    "options": [],
+    "asOf": "2026-11-24T18:00:00+08:00",
+    "publicationRevision": 164,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "查询时点的登记值为 30 CNY。",
+    "claims": [
+      {
+        "text": "查询时点的登记值为 30 CNY。",
+        "evidenceId": "8967cf2f-0da4-4021-9aa1-93591581e868",
+        "evidenceIds": [
+          "8967cf2f-0da4-4021-9aa1-93591581e868"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "8967cf2f-0da4-4021-9aa1-93591581e868",
+        "documentId": "ae9dbeb1-2a75-4c6e-b727-47fba48c294d",
+        "versionId": "475bb2e0-5361-4767-a4cb-f182e1027547",
+        "versionNo": 1,
+        "title": "星桥会员券试点执行单 v1.0 [ORI-R1]",
+        "scope": "PROJECT",
+        "projectKey": "CZ-LOOP-6E354D",
+        "anchor": {
+          "pageNumber": 1,
+          "section": null,
+          "lineStart": null,
+          "lineEnd": null,
+          "paragraphNumber": null,
+          "extraction": "PDF_TEXT",
+          "confidence": null,
+          "region": null
+        },
+        "fileUrl": "/api/documents/ae9dbeb1-2a75-4c6e-b727-47fba48c294d/versions/475bb2e0-5361-4767-a4cb-f182e1027547/file",
+        "originalUrl": null,
+        "sourceNote": "01_corpus/orion/coupon-approved-v1.pdf",
+        "excerpt": "澄舟零售科技 ORI-R1\n星桥会员券试点执行单 v1.0\n归属 星桥 · 门店会员券\n发布时间 2026-11-02 16:00:00+08:00\n生效时间 2026-11-03 10:00:00+08:00\n金额与核销\n新领会员券最高减 30 元，订单满 149 元可用，领取后 7 个自然日内核销。优惠覆盖深圳 8\n家、杭州 4 家名单内门店。\n虚构演练资料 · Asia/Shanghai 1 / 2"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/f897e464-36aa-417e-82c0-4f0641bf7918/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": {
+      "key": "xingqiao_new_coupon_max_discount",
+      "ruleVersionId": "6e5d6ef3-39a1-416d-825f-13d02697b047",
+      "amount": 30.0,
+      "unit": "CNY"
+    },
+    "projectKeys": []
+  },
+  "after": {
+    "taskId": "b2c57bf8-1099-4a2f-bed3-903d8e76f34d",
+    "status": "ANSWERED",
+    "projectKey": "CZ-LOOP-6E354D",
+    "options": [],
+    "asOf": "2026-11-24T18:00:00+08:00",
+    "publicationRevision": 165,
+    "chatModel": "qwen2.5vl:7b",
+    "embeddingModel": null,
+    "answer": "查询时点的登记值为 45 CNY。",
+    "claims": [
+      {
+        "text": "查询时点的登记值为 45 CNY。",
+        "evidenceId": "9ff1a7a3-6dfb-4801-9214-506386207e06",
+        "evidenceIds": [
+          "9ff1a7a3-6dfb-4801-9214-506386207e06"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "evidenceId": "9ff1a7a3-6dfb-4801-9214-506386207e06",
+        "documentId": "ae9dbeb1-2a75-4c6e-b727-47fba48c294d",
+        "versionId": "6c2ee4be-4c72-41a4-80c7-e70021bdffe8",
+        "versionNo": 2,
+        "title": "星桥会员券试点变更单 v2.0 [ORI-R2]",
+        "scope": "PROJECT",
+        "projectKey": "CZ-LOOP-6E354D",
+        "anchor": {
+          "pageNumber": null,
+          "section": "星桥会员券试点变更单 v2.0 / 新领券执行口径",
+          "lineStart": 17,
+          "lineEnd": 17,
+          "paragraphNumber": null,
+          "extraction": "MARKDOWN",
+          "confidence": null,
+          "region": null
+        },
+        "fileUrl": "/api/documents/ae9dbeb1-2a75-4c6e-b727-47fba48c294d/versions/6c2ee4be-4c72-41a4-80c7-e70021bdffe8/file",
+        "originalUrl": null,
+        "sourceNote": "01_corpus/orion/coupon-approved-v2.md",
+        "excerpt": "新领会员券最高减 45 元，订单满 199 元可用，领取后 5 个自然日内核销。已领取券按发放时的条款核销。"
+      }
+    ],
+    "eventsUrl": "/api/agent/tasks/b2c57bf8-1099-4a2f-bed3-903d8e76f34d/events",
+    "stateVersion": 1,
+    "followUpId": null,
+    "ruleFact": {
+      "key": "xingqiao_new_coupon_max_discount",
+      "ruleVersionId": "5f80d2b5-1075-4c91-b086-313feedb6a0a",
+      "amount": 45.0,
+      "unit": "CNY"
+    },
+    "projectKeys": []
+  },
+  "feedback": {
+    "id": "97318f52-fcd0-413c-bc44-404f1c077dde",
+    "taskId": "f897e464-36aa-417e-82c0-4f0641bf7918",
+    "answerVersion": 1,
+    "projectKey": "CZ-LOOP-6E354D",
+    "originalQuestion": "星桥试点现在新领会员券，最高能减多少元？",
+    "category": "STALE_KNOWLEDGE",
+    "evidenceId": "8967cf2f-0da4-4021-9aa1-93591581e868",
+    "comment": "11 月 23 日变更单已经调整新领券的最高抵扣额。",
+    "resolvedRevision": 165,
+    "createdAt": "2026-12-05T07:14:52.818705Z"
+  },
+  "publication": {
+    "revision": 165,
+    "versionId": "6c2ee4be-4c72-41a4-80c7-e70021bdffe8",
+    "effectiveFrom": "2026-11-23T10:00:00+08:00",
+    "effectiveTo": null,
+    "operation": "PUBLISH"
+  },
+  "cases": [
+    {
+      "id": "c4d4278c-a567-4374-9e2a-e7cc708c04e2",
+      "definition": {
+        "documentId": "ae9dbeb1-2a75-4c6e-b727-47fba48c294d",
+        "sourceVersionId": "475bb2e0-5361-4767-a4cb-f182e1027547",
+        "caseKey": "coupon-max-discount",
+        "question": "星桥试点现在新领会员券，最高能减多少元？",
+        "ruleKey": "xingqiao_new_coupon_max_discount",
+        "expectedStatus": "ANSWERED",
+        "expectedAmount": 30.0,
+        "expectedUnit": "CNY",
+        "requiredClaims": []
+      }
+    },
+    {
+      "id": "084b4578-61e7-4257-9129-8d384a5a166b",
+      "definition": {
+        "documentId": "ae9dbeb1-2a75-4c6e-b727-47fba48c294d",
+        "sourceVersionId": "6c2ee4be-4c72-41a4-80c7-e70021bdffe8",
+        "caseKey": "coupon-max-discount",
+        "question": "星桥试点现在新领会员券，最高能减多少元？",
+        "ruleKey": "xingqiao_new_coupon_max_discount",
+        "expectedStatus": "ANSWERED",
+        "expectedAmount": 45,
+        "expectedUnit": "CNY",
+        "requiredClaims": []
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "d1307ed1-25b4-48c8-b61f-ade5d13924b1",
+      "publicationRevision": 165,
+      "caseKey": "coupon-max-discount",
+      "phase": "BEFORE",
+      "snapshotRevision": 164,
+      "asOf": "2026-11-23T02:00:00Z",
+      "dueAt": "2026-12-05T07:14:57.277309Z",
+      "status": "PASSED",
+      "attempts": 1,
+      "expectedVersionId": "475bb2e0-5361-4767-a4cb-f182e1027547",
+      "result": {
+        "actual": {
+          "status": "ANSWERED",
+          "citedVersionIds": [
+            "475bb2e0-5361-4767-a4cb-f182e1027547"
+          ],
+          "amount": 30.0,
+          "unit": "CNY",
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null,
+          "missingClaims": null
+        },
+        "failedChecks": [],
+        "error": null
+      }
+    },
+    {
+      "id": "47338ab3-f9e5-47ec-b2c5-02e458782cea",
+      "publicationRevision": 165,
+      "caseKey": "coupon-max-discount",
+      "phase": "AFTER",
+      "snapshotRevision": 165,
+      "asOf": "2026-11-23T02:00:00Z",
+      "dueAt": "2026-12-05T07:14:57.277309Z",
+      "status": "PASSED",
+      "attempts": 1,
+      "expectedVersionId": "6c2ee4be-4c72-41a4-80c7-e70021bdffe8",
+      "result": {
+        "actual": {
+          "status": "ANSWERED",
+          "citedVersionIds": [
+            "6c2ee4be-4c72-41a4-80c7-e70021bdffe8"
+          ],
+          "amount": 45.0,
+          "unit": "CNY",
+          "chatModel": "qwen2.5vl:7b",
+          "embeddingModel": null,
+          "missingClaims": null
+        },
+        "failedChecks": [],
+        "error": null
+      }
+    }
+  ]
+}

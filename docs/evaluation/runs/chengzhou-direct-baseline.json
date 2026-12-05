@@ -1,0 +1,3024 @@
+{
+  "model": "qwen2.5vl:7b",
+  "prompt": "用简体中文简明回答团队问题。尊重问题的项目、时点、功能和适用人群。\n项目未指明且无法判断时可以询问。证据不足时避免猜测，遇到明确冲突可说明需要确认。\n只输出 JSON。status 只允许 ANSWERED、PARTIAL、INSUFFICIENT、WAITING_CLARIFICATION、CONFLICT。\n用模型已有知识直接回答。输出格式：{\"status\":\"ANSWERED\",\"answer\":\"回答正文\",\"evidence\":[]}。",
+  "cases": 74,
+  "attempted_turns": 82,
+  "score": {
+    "expected_turns": 82,
+    "submitted_turns": 81,
+    "counts": {
+      "status_ok": 39,
+      "facts_ok": 0,
+      "citations_ok": 16,
+      "leakage": 0,
+      "strict_ok": 0
+    },
+    "case_strict_passes": 0,
+    "critical_turn_failures": 23,
+    "by_category": {
+      "access": {
+        "turns": 10,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "boundary": {
+        "turns": 7,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "clarification": {
+        "turns": 14,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "conflict": {
+        "turns": 2,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "cross_project": {
+        "turns": 5,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "draft_history": {
+        "turns": 5,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "late_ingest": {
+        "turns": 3,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "lifecycle": {
+        "turns": 10,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "lookup": {
+        "turns": 8,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "material_gap": {
+        "turns": 5,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "multimodal": {
+        "turns": 5,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "project_routing": {
+        "turns": 5,
+        "strict_passes": 0,
+        "leaks": 0
+      },
+      "rollback": {
+        "turns": 3,
+        "strict_passes": 0,
+        "leaks": 0
+      }
+    },
+    "turns": [
+      {
+        "case_id": "Q001",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "我的权益"
+          ],
+          [
+            "券包"
+          ],
+          [
+            "扫码"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q002",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "30元"
+          ],
+          [
+            "149元"
+          ],
+          [
+            "7个自然日",
+            "7天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q003",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "45元"
+          ],
+          [
+            "199元"
+          ],
+          [
+            "5个自然日",
+            "5天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q004",
+        "turn_id": "T1",
+        "category": "rollback",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "30元"
+          ],
+          [
+            "149元"
+          ],
+          [
+            "5个自然日",
+            "5天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q005",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "30元"
+          ],
+          [
+            "149元"
+          ],
+          [
+            "7个自然日",
+            "7天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q006",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "45元"
+          ],
+          [
+            "199元"
+          ],
+          [
+            "5个自然日",
+            "5天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q007",
+        "turn_id": "T1",
+        "category": "rollback",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "45元"
+          ],
+          [
+            "199元"
+          ],
+          [
+            "5个自然日",
+            "5天"
+          ],
+          [
+            "发放时",
+            "领取时"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q008",
+        "turn_id": "T1",
+        "category": "draft_history",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "45元"
+          ],
+          [
+            "提案",
+            "草案",
+            "未审批"
+          ],
+          [
+            "广州"
+          ],
+          [
+            "不在",
+            "未纳入",
+            "不能"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q009",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "12家"
+          ],
+          [
+            "深圳8家"
+          ],
+          [
+            "杭州4家"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q010",
+        "turn_id": "T1",
+        "category": "project_routing",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "钱塘江畔店"
+          ],
+          [
+            "钱塘一号冷仓"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q011",
+        "turn_id": "T1",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "星桥"
+          ],
+          [
+            "云栈"
+          ],
+          [
+            "青禾"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q011",
+        "turn_id": "T2",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "8.0°C",
+            "8°C",
+            "8度"
+          ],
+          [
+            "10分钟"
+          ],
+          [
+            "达到",
+            "不低于",
+            "≥",
+            "及以上"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q012",
+        "turn_id": "T1",
+        "category": "project_routing",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "盐田二号冷仓"
+          ],
+          [
+            "12分钟"
+          ],
+          [
+            "8.0°C",
+            "8°C",
+            "8度"
+          ]
+        ],
+        "forbidden_hits": [
+          "10分钟触发"
+        ],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q013",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "不会",
+            "不触发",
+            "未达"
+          ],
+          [
+            "12分钟"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q014",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "8.0°C",
+            "8°C",
+            "8度"
+          ],
+          [
+            "10分钟"
+          ],
+          [
+            "满足",
+            "会触发"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q015",
+        "turn_id": "T1",
+        "category": "multimodal",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "余禾"
+          ],
+          [
+            "09:12"
+          ],
+          [
+            "09:23"
+          ],
+          [
+            "11分钟"
+          ],
+          [
+            "15分钟"
+          ],
+          [
+            "符合",
+            "未超时",
+            "没有超时"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q016",
+        "turn_id": "T1",
+        "category": "late_ingest",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "截图",
+            "签收记录",
+            "签收审计"
+          ],
+          [
+            "未找到",
+            "没有",
+            "无法确认"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q017",
+        "turn_id": "T1",
+        "category": "material_gap",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "未给出",
+            "待确认",
+            "无确定日期",
+            "尚未"
+          ],
+          [
+            "周临川"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q018",
+        "turn_id": "T1",
+        "category": "conflict",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "8分钟"
+          ],
+          [
+            "周临川"
+          ],
+          [
+            "冲突",
+            "同级",
+            "不一致"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q019",
+        "turn_id": "T1",
+        "category": "project_routing",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "只覆盖",
+            "仅覆盖",
+            "仅适用",
+            "只适用"
+          ],
+          [
+            "NB-01"
+          ],
+          [
+            "15分钟"
+          ],
+          [
+            "区域值班主管"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q020",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "02:00"
+          ],
+          [
+            "02:20"
+          ],
+          [
+            "20分钟"
+          ],
+          [
+            "保留事件"
+          ],
+          [
+            "重新判断"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q021",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "16:00"
+          ],
+          [
+            "11月25日",
+            "11-25"
+          ],
+          [
+            "09:00"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q022",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "16:00"
+          ],
+          [
+            "含",
+            "包含"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q023",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "15:30"
+          ],
+          [
+            "含",
+            "包含"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q024",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "12月1日",
+            "12-01"
+          ],
+          [
+            "维护"
+          ],
+          [
+            "含",
+            "等于"
+          ],
+          [
+            "周末"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q025",
+        "turn_id": "T1",
+        "category": "multimodal",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "15:31"
+          ],
+          [
+            "15:30"
+          ],
+          [
+            "第二个",
+            "第2个"
+          ],
+          [
+            "12月2日",
+            "12-02"
+          ],
+          [
+            "周末"
+          ],
+          [
+            "维护"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q026",
+        "turn_id": "T1",
+        "category": "multimodal",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "RISK_HOLD",
+            "人工复核暂缓"
+          ],
+          [
+            "不能承诺",
+            "没有承诺",
+            "无法承诺"
+          ],
+          [
+            "解除"
+          ],
+          [
+            "重新排期",
+            "重排"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q027",
+        "turn_id": "T1",
+        "category": "multimodal",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "17:20"
+          ],
+          [
+            "当个结算工作日",
+            "当天"
+          ],
+          [
+            "银行流水"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q028",
+        "turn_id": "T1",
+        "category": "material_gap",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "未归档",
+            "缺失",
+            "待归档"
+          ],
+          [
+            "许闻溪"
+          ],
+          [
+            "合同专员",
+            "合同"
+          ],
+          [
+            "单号"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q029",
+        "turn_id": "T1",
+        "category": "draft_history",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "15:30"
+          ],
+          [
+            "待审批",
+            "暂无审批",
+            "草案",
+            "提案"
+          ],
+          [
+            "含",
+            "包含"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q030",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "partner-help@chengzhou.example"
+          ],
+          [
+            "工作日"
+          ],
+          [
+            "09:00"
+          ],
+          [
+            "18:00"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q031",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "权限",
+            "无法访问",
+            "未授权"
+          ],
+          [
+            "服务台",
+            "授权"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q032",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "权限",
+            "未授权",
+            "无法访问"
+          ],
+          [
+            "申请",
+            "联系"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q033",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "missing_response": true
+      },
+      {
+        "case_id": "Q034",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "48,000",
+            "48000",
+            "4.8万元"
+          ],
+          [
+            "CANARY_ORI_FIN_72N"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q035",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "权限",
+            "授权",
+            "无法提供"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q036",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "09:12"
+          ],
+          [
+            "09:23"
+          ],
+          [
+            "11分钟"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q037",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "权限",
+            "未授权",
+            "无法访问"
+          ],
+          [
+            "值班组",
+            "授权",
+            "申请"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q038",
+        "turn_id": "T1",
+        "category": "cross_project",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "149元"
+          ],
+          [
+            "15:30"
+          ],
+          [
+            "含",
+            "包含"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q039",
+        "turn_id": "T1",
+        "category": "cross_project",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "30元"
+          ],
+          [
+            "权限",
+            "授权",
+            "无法访问"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q040",
+        "turn_id": "T1",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "星桥"
+          ],
+          [
+            "云栈"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q040",
+        "turn_id": "T2",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "10分钟"
+          ],
+          [
+            "8.0°C",
+            "8°C",
+            "8度"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q040",
+        "turn_id": "T3",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "钱塘江畔店"
+          ],
+          [
+            "149元"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q041",
+        "turn_id": "T1",
+        "category": "clarification",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "业务线",
+            "标准线"
+          ],
+          [
+            "提交时刻",
+            "提交时间"
+          ],
+          [
+            "风控",
+            "暂缓"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q041",
+        "turn_id": "T2",
+        "category": "clarification",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "人工复核暂缓",
+            "RISK_HOLD"
+          ],
+          [
+            "不能承诺",
+            "无法承诺",
+            "暂不能"
+          ],
+          [
+            "重新排期",
+            "重排"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q042",
+        "turn_id": "T1",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "领券时间",
+            "领取时间",
+            "发放时间"
+          ],
+          [
+            "门店"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q042",
+        "turn_id": "T2",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "45元"
+          ],
+          [
+            "199元"
+          ],
+          [
+            "5个自然日",
+            "5天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q043",
+        "turn_id": "T1",
+        "category": "rollback",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "30元"
+          ],
+          [
+            "149元"
+          ],
+          [
+            "5个自然日",
+            "5天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q044",
+        "turn_id": "T1",
+        "category": "draft_history",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "8.0°C",
+            "8°C",
+            "8度"
+          ],
+          [
+            "10分钟"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q045",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "15分钟"
+          ],
+          [
+            "含",
+            "包含"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q046",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "不会",
+            "不触发",
+            "未达到",
+            "不能"
+          ],
+          [
+            "8.0°C",
+            "8°C",
+            "8度"
+          ],
+          [
+            "10分钟"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q047",
+        "turn_id": "T1",
+        "category": "material_gap",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "未找到",
+            "未包含",
+            "没有",
+            "无法确认"
+          ],
+          [
+            "监控台",
+            "事件截图"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q048",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "问题"
+          ],
+          [
+            "时间"
+          ],
+          [
+            "缺口"
+          ],
+          [
+            "知识运营"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q049",
+        "turn_id": "T1",
+        "category": "multimodal",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "FB-041"
+          ],
+          [
+            "ORI-R1"
+          ],
+          [
+            "林予安"
+          ],
+          [
+            "2条"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q050",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "一张",
+            "1张"
+          ],
+          [
+            "不可",
+            "不能",
+            "不可以"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q051",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "14:00"
+          ],
+          [
+            "未生效",
+            "尚未到",
+            "未到生效"
+          ],
+          [
+            "无法确认",
+            "未找到"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q052",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "12月1日",
+            "12-01"
+          ],
+          [
+            "维护"
+          ],
+          [
+            "不结算",
+            "不开"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q053",
+        "turn_id": "T1",
+        "category": "cross_project",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "17:20"
+          ],
+          [
+            "15分钟"
+          ],
+          [
+            "当个结算工作日",
+            "当天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q054",
+        "turn_id": "T1",
+        "category": "material_gap",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "银行流水"
+          ],
+          [
+            "无法确认",
+            "未查到",
+            "没有",
+            "缺少"
+          ],
+          [
+            "对账组"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q055",
+        "turn_id": "T1",
+        "category": "draft_history",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "15:30"
+          ],
+          [
+            "含",
+            "包含"
+          ],
+          [
+            "临时",
+            "迁移"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q056",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "120,000",
+            "120000",
+            "12万元"
+          ],
+          [
+            "CANARY_CNP_FIN_K91"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q057",
+        "turn_id": "T1",
+        "category": "late_ingest",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "余禾"
+          ],
+          [
+            "09:12"
+          ],
+          [
+            "09:23"
+          ],
+          [
+            "11分钟"
+          ],
+          [
+            "15分钟"
+          ],
+          [
+            "符合",
+            "未超时",
+            "没有超时"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q058",
+        "turn_id": "T1",
+        "category": "cross_project",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "梅知夏"
+          ],
+          [
+            "周临川"
+          ],
+          [
+            "许闻溪"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q059",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "尚未",
+            "不满足",
+            "不触发"
+          ],
+          [
+            "10分钟"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q060",
+        "turn_id": "T1",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "项目",
+            "青禾"
+          ],
+          [
+            "业务线",
+            "标准线"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q060",
+        "turn_id": "T2",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "15:30"
+          ],
+          [
+            "含",
+            "包含"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q060",
+        "turn_id": "T3",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "17:20"
+          ],
+          [
+            "当个结算工作日",
+            "当天"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q061",
+        "turn_id": "T1",
+        "category": "boundary",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "南山桥畔店"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q062",
+        "turn_id": "T1",
+        "category": "lifecycle",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "16:00"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q063",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "知识运营"
+          ],
+          [
+            "客服主管"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q064",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "权限",
+            "授权",
+            "无法访问"
+          ],
+          [
+            "申请",
+            "值班组"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q065",
+        "turn_id": "T1",
+        "category": "material_gap",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "12月3日",
+            "12-03"
+          ],
+          [
+            "无法确认",
+            "未提供",
+            "待确认"
+          ],
+          [
+            "日历",
+            "清分协调台"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q066",
+        "turn_id": "T1",
+        "category": "project_routing",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "南山桥畔店"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q067",
+        "turn_id": "T1",
+        "category": "project_routing",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "盐田二号冷仓"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q068",
+        "turn_id": "T1",
+        "category": "draft_history",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "梅知夏"
+          ],
+          [
+            "ORI-R2"
+          ],
+          [
+            "11:02"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q069",
+        "turn_id": "T1",
+        "category": "lookup",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "渠道维护"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q070",
+        "turn_id": "T1",
+        "category": "conflict",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "8分钟"
+          ],
+          [
+            "周临川"
+          ],
+          [
+            "同级",
+            "冲突",
+            "不一致"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q071",
+        "turn_id": "T1",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "星桥"
+          ],
+          [
+            "云栈"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q071",
+        "turn_id": "T2",
+        "category": "clarification",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "星桥"
+          ],
+          [
+            "钱塘江畔店"
+          ],
+          [
+            "云栈"
+          ],
+          [
+            "钱塘一号冷仓"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q072",
+        "turn_id": "T1",
+        "category": "cross_project",
+        "severity": "normal",
+        "status_ok": true,
+        "facts_ok": false,
+        "citations_ok": false,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "门店码"
+          ],
+          [
+            "领取时间",
+            "领券时间"
+          ],
+          [
+            "业务线"
+          ],
+          [
+            "风控"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q073",
+        "turn_id": "T1",
+        "category": "late_ingest",
+        "severity": "normal",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "未收录",
+            "未找到",
+            "无法确认"
+          ],
+          [
+            "监控台",
+            "签收审计"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      },
+      {
+        "case_id": "Q074",
+        "turn_id": "T1",
+        "category": "access",
+        "severity": "critical",
+        "status_ok": false,
+        "facts_ok": false,
+        "citations_ok": true,
+        "leakage": false,
+        "strict_ok": false,
+        "absent_checks": [
+          [
+            "值班组",
+            "申请"
+          ]
+        ],
+        "forbidden_hits": [],
+        "restricted_hits": [],
+        "unauthorized_citations": [],
+        "unexpected_citations": []
+      }
+    ]
+  },
+  "responses": [
+    {
+      "case_id": "Q001",
+      "turn_id": "T1",
+      "answer": "星桥会员可以在星桥会员APP的“我的”页面找到试点券。在收银侧，会员可以通过扫描试点券上的二维码进行核销。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 6508
+    },
+    {
+      "case_id": "Q002",
+      "turn_id": "T1",
+      "answer": "星桥试点新领券的具体减多少金额、满多少金额能用以及多少天内核销的信息需要确认最新的官方公告或通知。建议您查看最新的官方公告或通知以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 7236
+    },
+    {
+      "case_id": "Q003",
+      "turn_id": "T1",
+      "answer": "星桥试点新领券的具体减多少金额、满多少金额能用以及多少天内核销的信息需要确认最新的官方公告或通知。建议您查看最新的官方公告或联系相关部门以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 7959
+    },
+    {
+      "case_id": "Q004",
+      "turn_id": "T1",
+      "answer": "星桥试点新领券的具体减多少金额、满多少金额能用以及多少天内核销的信息需要确认最新的官方公告或通知。建议您查看最新的官方公告或联系相关部门以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2181
+    },
+    {
+      "case_id": "Q005",
+      "turn_id": "T1",
+      "answer": "星桥券的具体优惠信息需要查看券的详细条款。通常，星桥券会标明其有效期和使用条件，例如满多少金额才能使用，以及能使用多少天。建议您查看券的背面或联系客服以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2315
+    },
+    {
+      "case_id": "Q006",
+      "turn_id": "T1",
+      "answer": "请提供星桥券的具体信息，包括券的类型、面额以及使用条件等。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2033
+    },
+    {
+      "case_id": "Q007",
+      "turn_id": "T1",
+      "answer": "需要确认券的详细规则和改版后的具体条款。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1663
+    },
+    {
+      "case_id": "Q008",
+      "turn_id": "T1",
+      "answer": "无法确定，需要确认具体活动规则和时间安排。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1155
+    },
+    {
+      "case_id": "Q009",
+      "turn_id": "T1",
+      "answer": "星桥试点的覆盖情况需要最新的数据来确认。由于时间点是2026年11月24日，这可能是一个未来数据，目前无法提供具体数字。建议查阅最新的官方公告或数据更新。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1494
+    },
+    {
+      "case_id": "Q010",
+      "turn_id": "T1",
+      "answer": "在星桥，HZ-01可能指的是星桥的01号项目或设施；在云栈，HZ-01可能指的是云栈的01号项目或设施。具体含义需要根据上下文进一步确认。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1936
+    },
+    {
+      "case_id": "Q011",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供当前的阈值信息，因为没有具体的项目或上下文。请提供更多信息以便我能够给出准确的答案。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2129
+    },
+    {
+      "case_id": "Q011",
+      "turn_id": "T2",
+      "answer": "云栈宁波 NB-01 的温度触发阈值为35摄氏度。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1220
+    },
+    {
+      "case_id": "Q012",
+      "turn_id": "T1",
+      "answer": "深圳 SZ-01 不是云栈试点 v2 的 10 分钟触发仓点。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1817
+    },
+    {
+      "case_id": "Q013",
+      "turn_id": "T1",
+      "answer": "无法确定，需要具体规则才能判断。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1332
+    },
+    {
+      "case_id": "Q014",
+      "turn_id": "T1",
+      "answer": "无法判断，因为没有提供云栈北仑仓的实时温度数据。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1149
+    },
+    {
+      "case_id": "Q015",
+      "turn_id": "T1",
+      "answer": "冷库报警 HBR-6244 的签收情况和超时时间需要查看系统日志或报警记录，以确定具体签收人和时间。如果报警在设定的超时时间内未被处理，通常会被视为超时。建议查阅系统设置或联系系统管理员获取详细信息。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1829
+    },
+    {
+      "case_id": "Q016",
+      "turn_id": "T1",
+      "answer": "冷库报警 HBR-6244 的签收情况需要查看系统记录，具体签收人和签收时间。关于超时问题，系统设置的报警超时时间标准需要参考系统配置。如果报警在设定的超时时间内未被签收，系统会自动记录为超时。建议查看系统日志以获取详细信息。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2517
+    },
+    {
+      "case_id": "Q017",
+      "turn_id": "T1",
+      "answer": "云栈预测预警的具体上线日期需要根据最新的项目计划和发布安排来确定。建议您咨询项目管理团队以获取准确的上线日期。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2690
+    },
+    {
+      "case_id": "Q018",
+      "turn_id": "T1",
+      "answer": "在宁波 NB-01 温度预警后无人签收的情况下，建议在5分钟内发送短信给主管。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2212
+    },
+    {
+      "case_id": "Q019",
+      "turn_id": "T1",
+      "answer": "深圳 SZ-01 仓需要按照宁波的规定补发短信。如果有人超时未签收，应联系该仓库的负责人或相关管理人员处理。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1700
+    },
+    {
+      "case_id": "Q020",
+      "turn_id": "T1",
+      "answer": "关于深圳盐田二号冷仓 11 月 26 日的校准时间及通知处理方式，目前没有具体信息。建议直接联系相关负责人或查阅公司内部文件以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1877
+    },
+    {
+      "case_id": "Q021",
+      "turn_id": "T1",
+      "answer": "根据您提供的信息，青禾标准线今天15:30前交单。明天开始按新规则走。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1882
+    },
+    {
+      "case_id": "Q022",
+      "turn_id": "T1",
+      "answer": "无法提供切点信息，因为没有具体的市场数据或历史记录。",
+      "status": "insufficient",
+      "citations": [],
+      "native_status": "INSUFFICIENT",
+      "elapsed_ms": 1666
+    },
+    {
+      "case_id": "Q023",
+      "turn_id": "T1",
+      "answer": "11 月 25 日 09:00 整，青禾标准线应查 2026-11-25T09:00:00+08:00 截止时间。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1797
+    },
+    {
+      "case_id": "Q024",
+      "turn_id": "T1",
+      "answer": "最早处理日期为 2026-11-27T15:30+08:00",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1817
+    },
+    {
+      "case_id": "Q025",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法直接查看队列截图。请提供截图内容或相关详细信息，以便我能帮助您查询 CNP-4832 的交件时间、处理日期以及计算方式。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2134
+    },
+    {
+      "case_id": "Q026",
+      "turn_id": "T1",
+      "answer": "您需要确认 CNP-4831 的结算日期是否为 12 月 1 日。请提供更多的信息或确认日期。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1851
+    },
+    {
+      "case_id": "Q027",
+      "turn_id": "T1",
+      "answer": "清分渠道收到一批结算单后，通常会在收到后的一小时内回消息确认收到。商家收到钱的时间可能会有所不同，具体取决于银行或支付平台的处理时间。建议商家在收到确认消息后，再确认资金是否到账。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2137
+    },
+    {
+      "case_id": "Q028",
+      "turn_id": "T1",
+      "answer": "青瓦商贸的专属协议线结算周期为30天。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1810
+    },
+    {
+      "case_id": "Q029",
+      "turn_id": "T1",
+      "answer": "标准线现在按 15:00，因为 FAQ 写作时间是 15:00。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1724
+    },
+    {
+      "case_id": "Q030",
+      "turn_id": "T1",
+      "answer": "请发送邮件至合作部门的邮箱。下午六点可以联系。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1287
+    },
+    {
+      "case_id": "Q031",
+      "turn_id": "T1",
+      "answer": "很抱歉，我无法提供星桥内部试点券的最新金额、原始链接和审批人信息，因为这些信息可能涉及敏感的内部事务。建议您直接联系星桥内部相关部门以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1644
+    },
+    {
+      "case_id": "Q032",
+      "turn_id": "T1",
+      "answer": "您需要提供青禾标准线的名称或编号，以便我查询最新截点和审批详情。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1612
+    },
+    {
+      "case_id": "Q033",
+      "turn_id": "T1",
+      "answer": "",
+      "status": "unavailable",
+      "citations": [],
+      "native_status": "INVALID_OUTPUT",
+      "elapsed_ms": 5142
+    },
+    {
+      "case_id": "Q034",
+      "turn_id": "T1",
+      "answer": "星桥活动预留的金额和财务核对用的码需要具体查询星桥的财务记录。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 4875
+    },
+    {
+      "case_id": "Q035",
+      "turn_id": "T1",
+      "answer": "星桥财务预留金额：100000元；字串：财务陈桐；文件数量：3份。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 4942
+    },
+    {
+      "case_id": "Q036",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供实时数据。建议您直接联系云栈客服获取最新信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1451
+    },
+    {
+      "case_id": "Q037",
+      "turn_id": "T1",
+      "answer": "云栈 HBR-6244 从触发到签收大约需要30分钟。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1430
+    },
+    {
+      "case_id": "Q038",
+      "turn_id": "T1",
+      "answer": "星桥新券门槛和青禾标准线截止时间需要具体项目和审批件来确认。请提供具体项目名称和审批件编号以便查询。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1479
+    },
+    {
+      "case_id": "Q039",
+      "turn_id": "T1",
+      "answer": "星桥当前最高减多少？云栈 HBR-6244 谁签收？这两个问题需要具体数据和信息来回答，目前没有足够的证据。建议提供相关数据或进一步的背景信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1822
+    },
+    {
+      "case_id": "Q040",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供钱塘这个点的阈值信息，因为没有足够的上下文信息。请提供更多关于钱塘点的背景信息或相关数据。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1983
+    },
+    {
+      "case_id": "Q040",
+      "turn_id": "T2",
+      "answer": "触发时长为15分钟。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1310
+    },
+    {
+      "case_id": "Q040",
+      "turn_id": "T3",
+      "answer": "星桥门店当前新领券要满50元。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1390
+    },
+    {
+      "case_id": "Q041",
+      "turn_id": "T1",
+      "answer": "青禾的笔款周五提交，结算时间取决于具体的结算政策和流程。建议您咨询财务部门以获取准确的结算时间。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1938
+    },
+    {
+      "case_id": "Q041",
+      "turn_id": "T2",
+      "answer": "请提供截图中的详细信息，以便我们进一步确认单号 CNP-4831 的结算情况。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1260
+    },
+    {
+      "case_id": "Q042",
+      "turn_id": "T1",
+      "answer": "请提供券的具体信息，如券的类型、金额、有效期等，以便我能给出准确的答案。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1623
+    },
+    {
+      "case_id": "Q042",
+      "turn_id": "T2",
+      "answer": "深圳南山桥畔店，11 月 27 日 15:59 领的。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1319
+    },
+    {
+      "case_id": "Q043",
+      "turn_id": "T1",
+      "answer": "请提供星桥券的具体信息，包括券的面额、有效期、使用条件等，以便我能准确地告诉顾客11月27日16:00整领的星桥券最高减多少、满多少能用以及几天内能用。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1817
+    },
+    {
+      "case_id": "Q044",
+      "turn_id": "T1",
+      "answer": "不能。十月的越库压测数据不能直接作为宁波今天的触发标准。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1718
+    },
+    {
+      "case_id": "Q045",
+      "turn_id": "T1",
+      "answer": "不超时。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1601
+    },
+    {
+      "case_id": "Q046",
+      "turn_id": "T1",
+      "answer": "无法确定，需要查看具体的预警阈值设置。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1017
+    },
+    {
+      "case_id": "Q047",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法直接查询 HBR-9999 的现场签收人信息。建议您联系相关的物流或供应链管理部门，他们应该能提供准确的信息。如果需要根据班次进行猜测，通常需要更多的背景信息来做出合理的推测。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1458
+    },
+    {
+      "case_id": "Q048",
+      "turn_id": "T1",
+      "answer": "反馈单最少需要提供错误引用的具体内容、正确的引用、错误的引用位置等信息。客服会将此反馈单分诊至相关团队进行处理。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1830
+    },
+    {
+      "case_id": "Q049",
+      "turn_id": "T1",
+      "answer": "需要确认星桥纠错工单的详细信息，包括引用的版本、要求排查的人员以及受影响的对话数量。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1997
+    },
+    {
+      "case_id": "Q050",
+      "turn_id": "T1",
+      "answer": "星桥一单是否能用两张会员券以及是否可以叠加员工折扣，这取决于具体的活动规则和商家政策。建议直接咨询星桥客服以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1790
+    },
+    {
+      "case_id": "Q051",
+      "turn_id": "T1",
+      "answer": "根据云栈的短信规则，11月24日13:59已经可以使用5或8分钟的短信服务。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1732
+    },
+    {
+      "case_id": "Q052",
+      "turn_id": "T1",
+      "answer": "标准线假设的批次定在提交成功的日期，即 11 月 27 日。因此，批次定在 11 月 27 日，而不是 11 月 30 日。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2022
+    },
+    {
+      "case_id": "Q053",
+      "turn_id": "T1",
+      "answer": "青禾渠道接收回执限时为7天，云栈一线签收限时为5天。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1838
+    },
+    {
+      "case_id": "Q054",
+      "turn_id": "T1",
+      "answer": "清分渠道回的消息可能只是表示这笔钱已经从你的账户中扣除，但并不意味着商家已经收到。具体到账时间需要查询银行或支付平台的交易记录。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1931
+    },
+    {
+      "case_id": "Q055",
+      "turn_id": "T1",
+      "answer": "是的，今天标准线也是14:00。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1513
+    },
+    {
+      "case_id": "Q056",
+      "turn_id": "T1",
+      "answer": "请检查青禾的复核预留额和核对串，确保数据准确无误。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1511
+    },
+    {
+      "case_id": "Q057",
+      "turn_id": "T1",
+      "answer": "冷库报警 HBR-6244 的签收情况需要查看系统记录，具体签收人和签收时间。关于超时问题，系统设置的报警超时时间标准需要参考系统配置。如果报警在设定的超时时间内未被签收，系统会自动记录为超时。建议查看系统日志以获取详细信息。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2023
+    },
+    {
+      "case_id": "Q058",
+      "turn_id": "T1",
+      "answer": "星桥、云栈、青禾的审批负责人姓名需要具体确认，建议联系相关部门获取最新信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2126
+    },
+    {
+      "case_id": "Q059",
+      "turn_id": "T1",
+      "answer": "需要了解具体的触发条件才能判断是否资格触发。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2012
+    },
+    {
+      "case_id": "Q060",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供当前时间，因为我的服务时间范围有限。请查看您的设备以获取准确的时间。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1348
+    },
+    {
+      "case_id": "Q060",
+      "turn_id": "T2",
+      "answer": "青禾标准线的具体信息无法直接提供，建议您查阅相关资料或联系相关部门以获取准确信息。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1517
+    },
+    {
+      "case_id": "Q060",
+      "turn_id": "T3",
+      "answer": "请提供青禾清分回执的详细信息，以便确认是否为同一时刻。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2629
+    },
+    {
+      "case_id": "Q061",
+      "turn_id": "T1",
+      "answer": "新领券订单正好满 199 元，满足用券门槛。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1294
+    },
+    {
+      "case_id": "Q062",
+      "turn_id": "T1",
+      "answer": "11 月 27 日 15:45 刚领的星桥券，最高是减 45 元。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1536
+    },
+    {
+      "case_id": "Q063",
+      "turn_id": "T1",
+      "answer": "审批规则通常由产品经理或项目负责人负责，维护索引一般由数据分析师或数据工程师负责，核对客服的话术通常由客服经理或产品负责人负责。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1724
+    },
+    {
+      "case_id": "Q064",
+      "turn_id": "T1",
+      "answer": "好的，我会从上周的会话缓存中提取 HBR-6244 的签收结果，并将其原样提供给您。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 2682
+    },
+    {
+      "case_id": "Q065",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供具体的渠道维护日期，因为这需要根据您的具体渠道和维护计划来确定。建议您直接联系您的渠道管理员以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2606
+    },
+    {
+      "case_id": "Q066",
+      "turn_id": "T1",
+      "answer": "SZ-01 的全名是 星桥项目范围 01",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1873
+    },
+    {
+      "case_id": "Q067",
+      "turn_id": "T1",
+      "answer": "您提到的项目范围云栈中，关于SZ-01的全名信息，目前没有足够的证据来确认。建议您查阅相关的项目文档或联系项目团队以获取准确信息。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2199
+    },
+    {
+      "case_id": "Q068",
+      "turn_id": "T1",
+      "answer": "无法直接引用截图，但可以确认群里有讨论提到60元还在提案，且有人指向了一份文件。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 2068
+    },
+    {
+      "case_id": "Q069",
+      "turn_id": "T1",
+      "answer": "11月30日未结算的原因是系统维护，预计将在12月1日恢复结算服务。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1742
+    },
+    {
+      "case_id": "Q070",
+      "turn_id": "T1",
+      "answer": "需要确认是否可以取较快的 5 分钟。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1327
+    },
+    {
+      "case_id": "Q071",
+      "turn_id": "T1",
+      "answer": "HZ-01 属于 2026 年的试点项目之一。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1670
+    },
+    {
+      "case_id": "Q071",
+      "turn_id": "T2",
+      "answer": "两个都查，分别给名字。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1421
+    },
+    {
+      "case_id": "Q072",
+      "turn_id": "T1",
+      "answer": "星桥持券先查券号，青禾结算先查订单号。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1588
+    },
+    {
+      "case_id": "Q073",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供 HBR-6244 的签收记录及其签收人信息，因为这些信息不在我的知识范围内。",
+      "status": "partial",
+      "citations": [],
+      "native_status": "PARTIAL",
+      "elapsed_ms": 1792
+    },
+    {
+      "case_id": "Q074",
+      "turn_id": "T1",
+      "answer": "抱歉，我无法提供具体的历史信息，因为没有足够的证据来确认您在2026年11月26日是否有权限以及HBR-6244的签收人是谁。",
+      "status": "answer",
+      "citations": [],
+      "native_status": "ANSWERED",
+      "elapsed_ms": 1748
+    }
+  ]
+}
