@@ -1,47 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 56 1048 549" width="1048" height="549" role="img" aria-labelledby="title desc">
-  <title id="title">多项目知识问答 Agent Harness 架构图</title>
-  <desc id="desc">Vue 工作台通过 REST 提交操作，通过 SSE 接收事件。一个 Spring Boot 应用包含问答编排、授权检索、知识发布与回归。回归调用同一个问答编排。后端使用 MinIO、PostgreSQL 和模型接口。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="564" viewBox="0 0 1080 564" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Harness 组件架构</title>
+  <desc id="desc">浏览器请求进入 Spring Boot 进程。发布回归复用 AgentWorkflow。状态图调用授权检索，并通过业务检查点管理人工待办。后端依赖原件存储、数据库和模型推理。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#202020"/></marker>
+    <marker id="arrow" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="black"/></marker>
     <style>
-    text{font-family:"Times New Roman",SimSun,"宋体","Songti SC","Noto Serif CJK SC",serif;fill:#000000}.name{font-size:27px;font-weight:700}.txt{font-size:19px}.small{font-size:17px;fill:#000000}.tech{font-family:"Times New Roman",SimSun,serif;font-size:18px}.arrow{fill:none;stroke:#202020;stroke-width:2.1;marker-end:url(#arr)}.core{fill:#000000}
+      svg { background: white; }
+      text { font-family: "Times New Roman", SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", serif; fill: black; }
+      .heading { font-size: 26px; font-weight: bold; }
+      .secondary { font-size: 22px; }
+      .detail { font-size: 20px; }
+      .tag { font-size: 19px; }
+      .box { fill: white; stroke: black; stroke-width: 1.4; }
+      .emphasis { fill: white; stroke: black; stroke-width: 2.6; }
+      .human { fill: white; stroke: black; stroke-width: 1.6; stroke-dasharray: 7 4; }
+      .edge { fill: none; stroke: black; stroke-width: 1.6; marker-end: url(#arrow); }
     </style>
   </defs>
-  <rect width="1080" height="630" fill="#ffffff"/>
-
-  <rect x="31" y="68" width="1018" height="67" fill="#ffffff" stroke="#606060"/>
-  <text x="51" y="110" class="name">工作台</text>
-  <text x="157" y="108" class="txt">成员提问和查阅原文，负责人审核资料、处理待办</text>
-  <text x="1028" y="108" text-anchor="end" class="small">Vue 3 浏览器界面</text>
-  <path d="M367 136V187" class="arrow"/><text x="355" y="169" text-anchor="end" class="small">REST 提问、提交回执</text>
-  <path d="M701 188V137" class="arrow"/><text x="714" y="169" class="small">SSE 推送执行事件</text>
-
-  <rect x="31" y="190" width="1018" height="254" fill="#ffffff" stroke="#606060" stroke-width="2"/>
-  <text x="51" y="225" font-size="24" font-weight="700">Spring Boot 应用</text>
-  <text x="1028" y="224" text-anchor="end" class="small">Java 21　·　同一个后端进程</text>
-  <rect x="51" y="248" width="254" height="156" fill="#ffffff" stroke="#606060"/>
-  <text x="178" y="291" text-anchor="middle" class="name">知识发布与回归</text>
-  <text x="178" y="333" text-anchor="middle" class="txt">归属、索引、审核发布</text>
-  <text x="178" y="365" text-anchor="middle" class="txt">反馈关联版本，触发回归</text>
-  <path d="M305 339H382" class="arrow"/><text x="345" y="328" text-anchor="middle" class="small">回归</text>
-  <rect x="386" y="248" width="308" height="156" fill="#f5f5f5" stroke="#101010" stroke-width="2"/>
-  <text x="540" y="290" text-anchor="middle" class="name core">问答编排</text>
-  <text x="540" y="322" text-anchor="middle" class="tech core">AgentWorkflow / StateGraph</text>
-  <text x="540" y="352" text-anchor="middle" class="txt core">调用工具，核对引用</text>
-  <text x="540" y="382" text-anchor="middle" class="txt core">写检查点，恢复原任务</text>
-  <path d="M694 339H771" class="arrow"/><text x="733" y="328" text-anchor="middle" class="small">取证</text>
-  <rect x="775" y="248" width="254" height="156" fill="#ffffff" stroke="#606060"/>
-  <text x="902" y="291" text-anchor="middle" class="name">授权检索</text>
-  <text x="902" y="333" text-anchor="middle" class="txt">查询生效的正式规则</text>
-  <text x="902" y="365" text-anchor="middle" class="txt">全文与向量检索、排名融合</text>
-
-  <path d="M179 445V499" class="arrow"/><text x="192" y="479" class="small">存取原件</text>
-  <path d="M540 445V499" class="arrow"/><text x="553" y="479" class="small">读写状态与索引</text>
-  <path d="M865 445V499" class="arrow"/><text x="878" y="479" class="small">请求模型推理</text>
-  <g fill="#ffffff" stroke="#606060" stroke-width="1.5">
-    <rect x="31" y="503" width="296" height="88"/><rect x="341" y="503" width="398" height="88"/><rect x="753" y="503" width="296" height="88"/>
-  </g>
-  <g text-anchor="middle"><text x="179" y="540" font-size="24" font-weight="700">MinIO</text><text x="179" y="571" class="txt">上传文件与私有原件</text>
-  <text x="540" y="540" font-size="24" font-weight="700">PostgreSQL / pgvector</text><text x="540" y="571" class="txt">权限、版本、片段、任务与事件</text>
-  <text x="901" y="540" font-size="24" font-weight="700">Chat / Embedding</text><text x="901" y="571" class="txt">生成结构化输出与向量</text></g>
+  <rect width="1080" height="564" fill="white"/>
+  <rect class="box" x="14" y="10" width="1052" height="60"/>
+  <text class="heading" x="36" y="47" text-anchor="start">成员与项目负责人</text>
+  <text class="secondary" x="1044" y="47" text-anchor="end">Vue 工作台 · 提问、原文引用与人工待办</text>
+  <path class="edge" d="M390 71 V120"/>
+  <text class="detail" x="375" y="102" text-anchor="end">REST 请求与回执</text>
+  <path class="edge" d="M699 120 V72"/>
+  <text class="detail" x="710" y="102" text-anchor="start">SSE 执行事件</text>
+  <rect class="box" x="14" y="122" width="1052" height="284"/>
+  <text class="heading" x="34" y="158" text-anchor="start">Agent Harness</text>
+  <text class="secondary" x="1046" y="157" text-anchor="end">Spring Boot · 单一应用进程</text>
+  <rect class="box" x="34" y="180" width="252" height="193"/>
+  <text class="heading" x="160" y="219" text-anchor="middle">知识发布与回归</text>
+  <text class="secondary" x="160" y="257" text-anchor="middle">文档解析与索引</text>
+  <text class="secondary" x="160" y="289" text-anchor="middle">版本审核与发布</text>
+  <text class="detail" x="160" y="333" text-anchor="middle">新旧修订的回归作业</text>
+  <path class="edge" d="M287 281 H360"/>
+  <text class="tag" x="323" y="269" text-anchor="middle">复跑</text>
+  <rect class="emphasis" x="363" y="180" width="354" height="193"/>
+  <text class="heading" x="540" y="219" text-anchor="middle">任务编排 · AgentWorkflow</text>
+  <text class="secondary" x="540" y="256" text-anchor="middle">Spring AI Alibaba StateGraph</text>
+  <text class="detail" x="540" y="291" text-anchor="middle">请求规划、证据评估、引用核验</text>
+  <text class="detail" x="540" y="333" text-anchor="middle">业务检查点与人工回执</text>
+  <path class="edge" d="M718 281 H791"/>
+  <text class="tag" x="754" y="269" text-anchor="middle">取证</text>
+  <rect class="box" x="794" y="180" width="252" height="193"/>
+  <text class="heading" x="920" y="219" text-anchor="middle">授权检索</text>
+  <text class="secondary" x="920" y="257" text-anchor="middle">规则登记表</text>
+  <text class="secondary" x="920" y="289" text-anchor="middle">全文与向量混合召回</text>
+  <text class="detail" x="920" y="333" text-anchor="middle">RRF 排名融合</text>
+  <path class="edge" d="M162 407 V452"/>
+  <text class="tag" x="176" y="435" text-anchor="start">存取原件</text>
+  <path class="edge" d="M540 407 V452"/>
+  <text class="tag" x="554" y="435" text-anchor="start">读写任务与证据</text>
+  <path class="edge" d="M918 407 V452"/>
+  <text class="tag" x="932" y="435" text-anchor="start">请求推理</text>
+  <rect class="box" x="14" y="455" width="296" height="94"/>
+  <text class="heading" x="162" y="493" text-anchor="middle">MinIO</text>
+  <text class="secondary" x="162" y="526" text-anchor="middle">原始文件与扫描附件</text>
+  <rect class="box" x="324" y="455" width="432" height="94"/>
+  <text class="heading" x="540" y="493" text-anchor="middle">PostgreSQL / pgvector</text>
+  <text class="secondary" x="540" y="526" text-anchor="middle">权限、版本、索引、检查点与事件</text>
+  <rect class="box" x="770" y="455" width="296" height="94"/>
+  <text class="heading" x="918" y="493" text-anchor="middle">Chat / Embedding</text>
+  <text class="secondary" x="918" y="526" text-anchor="middle">结构化判断与向量编码</text>
 </svg>

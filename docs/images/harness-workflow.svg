@@ -1,35 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 60 1048 505" width="1048" height="505" role="img" aria-labelledby="title desc">
-  <title id="title">问答工作流与三种分支</title>
-  <desc id="desc">问答依次确定范围、检索、评估证据、生成并核验。项目不明时请用户选择，资料不足时改写查询并再检索，正式口径冲突时交负责人确认。有效人工回执恢复原任务。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="557" viewBox="0 0 1100 557" role="img" aria-labelledby="title desc">
+  <title id="title">问答状态图与三种边界处理</title>
+  <desc id="desc">中间由范围解析、授权检索、证据评估及核验进入有据回答。条件边连接用户澄清、自动补检或负责人确认。人工回执恢复原任务。补检有两轮预算，无新词提前结束。</desc>
   <defs>
-    <marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#202020"/></marker>
-    <marker id="wait" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#202020"/></marker>
-    <style>text{font-family:"Times New Roman",SimSun,"宋体","Songti SC","Noto Serif CJK SC",serif;fill:#000000}.t{font-size:24px;font-weight:700}.s{font-size:17px;fill:#000000}.n text{fill:#000000;font-size:19px;font-weight:700}.e{fill:none;stroke:#202020;stroke-width:2.1;marker-end:url(#flow)}.w{fill:none;stroke:#202020;stroke-width:2.1;marker-end:url(#wait)}.h{fill:#000000;font-size:17px}.b{font-size:19px}</style>
+    <marker id="arrow" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" refX="8.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="black"/></marker>
+    <style>
+      svg { background: white; }
+      text { font-family: "Times New Roman", SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", serif; fill: black; }
+      .heading { font-size: 26px; font-weight: bold; }
+      .secondary { font-size: 22px; }
+      .detail { font-size: 20px; }
+      .tag { font-size: 19px; }
+      .box { fill: white; stroke: black; stroke-width: 1.4; }
+      .emphasis { fill: white; stroke: black; stroke-width: 2.6; }
+      .human { fill: white; stroke: black; stroke-width: 1.6; stroke-dasharray: 7 4; }
+      .edge { fill: none; stroke: black; stroke-width: 1.6; marker-end: url(#arrow); }
+    </style>
   </defs>
-  <rect width="1080" height="596" fill="#ffffff"/>
-
-  <g fill="#ffffff" stroke="#606060" stroke-width="1.5">
-    <rect x="361" y="81" width="338" height="81"/><rect x="361" y="211" width="338" height="81"/><rect x="361" y="341" width="338" height="81"/><rect x="361" y="471" width="338" height="81"/>
-  </g>
-  <g fill="#ffffff" stroke="#303030" stroke-width="1.5"><circle cx="391" cy="108" r="15"/><circle cx="391" cy="238" r="15"/><circle cx="391" cy="368" r="15"/><circle cx="391" cy="498" r="15"/></g>
-  <g text-anchor="middle" class="n"><text x="391" y="115">1</text><text x="391" y="245">2</text><text x="391" y="375">3</text><text x="391" y="505">4</text></g>
-  <text x="416" y="117" class="t">确定项目和业务时点</text><text x="416" y="145" class="s">解析问题，固定知识修订</text>
-  <text x="416" y="247" class="t">检索可用证据</text><text x="416" y="275" class="s">查规则，或做全文与向量检索</text>
-  <text x="416" y="377" class="t">判断能回答哪些内容</text><text x="416" y="405" class="s">比对适用条件、来源与结论</text>
-  <text x="416" y="507" class="t">生成回答，逐条核验</text><text x="416" y="535" class="s">保留结论、适用条件和原文位置</text>
-  <path class="e" d="M530 163V208"/><text x="544" y="193" class="s">范围明确</text>
-  <path class="e" d="M530 293V338"/><text x="544" y="323" class="s">返回候选片段</text>
-  <path class="e" d="M530 423V468"/><text x="544" y="453" class="s">有可核实的内容</text>
-
-  <path class="w" d="M700 120H800"/><text x="750" y="107" text-anchor="middle" class="h">范围不明</text>
-  <rect x="805" y="73" width="244" height="102" fill="#ffffff" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 4"/>
-  <text x="822" y="108" class="t">请提问人选项目</text><text x="822" y="137" class="b">只列可访问的范围</text><text x="822" y="161" class="h">回复后从第 1 步继续</text>
-
-  <path class="e" d="M360 380H269"/><text x="313" y="368" text-anchor="middle" class="s">有缺项</text>
-  <rect x="31" y="332" width="233" height="102" fill="#ffffff" stroke="#606060"/>
-  <text x="49" y="367" class="t">改写检索词</text><text x="49" y="398" class="b">围绕缺少的事实补查</text><text x="49" y="422" class="s">最多两轮</text>
-  <path class="e" d="M148 331V251H357"/><text x="243" y="240" text-anchor="middle" class="s">用新查询再检索</text>
-  <path class="w" d="M700 380H800"/><text x="750" y="367" text-anchor="middle" class="h">口径冲突</text>
-  <rect x="805" y="332" width="244" height="102" fill="#ffffff" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 4"/>
-  <text x="822" y="367" class="t">请项目负责人确认</text><text x="822" y="398" class="b">并列原文，建立待办</text><text x="822" y="422" class="h">确认后从第 1 步继续</text>
+  <rect width="1100" height="557" fill="white"/>
+  <rect class="box" x="337" y="12" width="426" height="82"/>
+  <text class="heading" x="550" y="46" text-anchor="middle">意图识别与项目消歧</text>
+  <text class="detail" x="550" y="76" text-anchor="middle">resolve_context · 确定授权范围与快照</text>
+  <path class="edge" d="M550 95 V143"/>
+  <text class="tag" x="564" y="126" text-anchor="start">范围明确</text>
+  <rect class="box" x="337" y="146" width="426" height="82"/>
+  <text class="heading" x="550" y="181" text-anchor="middle">授权检索</text>
+  <text class="detail" x="550" y="211" text-anchor="middle">retrieve · 规则登记表或混合检索</text>
+  <path class="edge" d="M550 229 V276"/>
+  <text class="tag" x="564" y="259" text-anchor="start">候选证据</text>
+  <rect class="emphasis" x="337" y="279" width="426" height="119"/>
+  <text class="heading" x="550" y="313" text-anchor="middle">证据评估、生成与引用核验</text>
+  <text class="detail" x="550" y="346" text-anchor="middle">evaluate_evidence → generate_answer</text>
+  <text class="detail" x="550" y="376" text-anchor="middle">validate_citation · 核对陈述与原文</text>
+  <path class="edge" d="M550 399 V457"/>
+  <text class="tag" x="564" y="434" text-anchor="start">所问事实均可核实</text>
+  <rect class="box" x="337" y="460" width="426" height="82"/>
+  <text class="heading" x="550" y="495" text-anchor="middle">提交有据可查的回答</text>
+  <text class="detail" x="550" y="525" text-anchor="middle">ANSWERED · 返回结论及原文位置</text>
+  <path class="edge" d="M764 54 H816"/>
+  <rect class="human" x="819" y="12" width="271" height="117"/>
+  <text class="secondary" x="954" y="45" text-anchor="middle">范围不明，向用户澄清</text>
+  <text class="tag" x="954" y="78" text-anchor="middle">WAITING_CLARIFICATION</text>
+  <text class="detail" x="954" y="109" text-anchor="middle">用户选定项目后恢复任务</text>
+  <path class="edge" d="M764 338 H816"/>
+  <rect class="human" x="819" y="279" width="271" height="133"/>
+  <text class="secondary" x="954" y="313" text-anchor="middle">规则冲突，交负责人</text>
+  <text class="tag" x="954" y="350" text-anchor="middle">WAITING_CONFIRMATION</text>
+  <text class="detail" x="954" y="385" text-anchor="middle">裁定后从检查点恢复任务</text>
+  <path class="edge" d="M336 338 H283"/>
+  <rect class="box" x="10" y="279" width="271" height="119"/>
+  <text class="secondary" x="145" y="313" text-anchor="middle">证据不足，改写查询</text>
+  <text class="detail" x="145" y="347" text-anchor="middle">expand_query</text>
+  <text class="detail" x="145" y="376" text-anchor="middle">去重后补查，最多两轮</text>
+  <path class="edge" d="M145 278 V187 H334"/>
+  <text class="tag" x="221" y="175" text-anchor="middle">新查询</text>
+  <path class="edge" d="M145 399 V457"/>
+  <text class="tag" x="157" y="435" text-anchor="start">仍缺证且补查结束</text>
+  <rect class="box" x="10" y="460" width="271" height="82"/>
+  <text class="secondary" x="145" y="492" text-anchor="middle">部分可答或仍然缺证</text>
+  <text class="tag" x="145" y="524" text-anchor="middle">PARTIAL / INSUFFICIENT</text>
 </svg>
